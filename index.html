@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
       --sea: #0B4F6C;
@@ -121,13 +121,37 @@
     .route-arrow { color: var(--sea); font-weight: 700; }
     #trip-map {
       width: 100%;
-      height: min(62vh, 520px);
-      min-height: 340px;
+      height: min(68vh, 560px);
+      min-height: 380px;
       border-radius: 16px;
       border: 1px solid var(--line);
       z-index: 1;
+      background: #d9e7ef;
     }
     .leaflet-container { font-family: "Noto Sans TC", system-ui, sans-serif; }
+    .map-pin {
+      background: #0B4F6C;
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+      line-height: 1.2;
+    }
+    .map-pin.home { background: #8a5a2b; }
+    .map-pin.shop { background: #C45C26; }
+    .map-pin.air { background: #1a73e8; }
+    .gmap-fallback {
+      width: 100%;
+      height: min(58vh, 480px);
+      min-height: 320px;
+      border: 0;
+      border-radius: 16px;
+      background: #d9e7ef;
+    }
     .map-legend {
       display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center;
     }
@@ -322,7 +346,17 @@
           <span><i class="dot shop"></i>購物</span>
         </div>
 
-        <div id="trip-map" class="no-print" aria-label="沖繩行程互動總覽地圖"></div>
+        <iframe
+          class="gmap-fallback no-print"
+          title="Google 地圖整趟路線"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+          src="https://maps.google.com/maps?f=d&hl=zh-TW&saddr=Naha+Airport&daddr=Okinawa+Outlet+Mall+Ashibinaa+to:Nago,+Okinawa+to:Cape+Manzamo+to:Mihama+American+Village,+Chatan+to:Yomitan,+Okinawa+to:Okinawa+Churaumi+Aquarium+to:Naha+Airport&ie=UTF8&t=m&z=9&layer=t&output=embed"
+        ></iframe>
+
+        <div id="trip-map" class="no-print" aria-label="沖繩行程互動總覽地圖（含站名標籤）"></div>
+        <p class="muted" style="margin:0;font-size:.84rem;text-align:center">上方＝Google 路線圖；下方＝可點選站名的互動地圖（橘色粗線＋標籤）。</p>
 
         <div class="links" style="justify-content:center">
           <a class="btn-nav" href="https://www.google.com/maps/dir/Naha+Airport/Okinawa+Outlet+Mall+Ashibinaa/Nago+Okinawa/Cape+Manzamo/Mihama+American+Village/Yomitan+Okinawa/Okinawa+Churaumi+Aquarium/Naha+Airport" target="_blank" rel="noopener">用 Google 地圖開完整路線</a>
@@ -358,7 +392,7 @@
             <text x="24" y="36" fill="#07364A" font-size="13" font-weight="700" font-family="Noto Sans TC, sans-serif">沖繩本島 · 北↑</text>
           </svg>
         </div>
-        <p class="muted" style="margin:0;font-size:.84rem;text-align:center">上方可拖曳／縮放的是真實地圖；下方是本島位置示意圖。橘色虛線＝整趟大致移動方向。</p>
+        <p class="muted" style="margin:0;font-size:.84rem;text-align:center">最下方示意圖：本島相對位置。若互動地圖空白，以上方 Google 路線圖為準。</p>
       </div>
     </section>
 
@@ -1063,7 +1097,7 @@
     <p class="footer">沖繩家族行 · 更新含備選景點／地圖／一鍵導航／推薦菜</p>
   </main>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     document.querySelectorAll('.mapcode').forEach((el) => {
       el.title = '點一下複製';
@@ -1082,63 +1116,61 @@
 
     (function initTripMap() {
       const el = document.getElementById('trip-map');
-      if (!el || typeof L === 'undefined') return;
+      if (!el || typeof L === 'undefined') {
+        if (el) el.innerHTML = '<p style="padding:1rem;text-align:center">互動地圖載入失敗，請用上方 Google 路線圖。</p>';
+        return;
+      }
 
       const places = [
-        { name: '那霸機場', day: '16 到／23 飛', lat: 26.206, lng: 127.6465, kind: 'air' },
-        { name: '豊崎 Outlet／取還車', day: '16・23', lat: 26.1615, lng: 127.6548, kind: 'shop' },
-        { name: '名護 Airbnb', day: '16–18', lat: 26.5755, lng: 127.985, kind: 'home' },
+        { name: '那霸機場', day: '16/23', lat: 26.206, lng: 127.6465, kind: 'air' },
+        { name: '豊崎取還車', day: '16/23', lat: 26.1615, lng: 127.6548, kind: 'shop' },
+        { name: '名護住宿', day: '16–18', lat: 26.5755, lng: 127.985, kind: 'home' },
         { name: '萬座毛', day: '17', lat: 26.5048, lng: 127.8503, kind: 'spot' },
         { name: '真榮田岬', day: '17', lat: 26.4435, lng: 127.7645, kind: 'spot' },
-        { name: '北谷美國村', day: '18', lat: 26.3168, lng: 127.7565, kind: 'shop' },
-        { name: '讀谷 Airbnb', day: '19–22', lat: 26.4085, lng: 127.7428, kind: 'home' },
+        { name: '美國村', day: '18', lat: 26.3168, lng: 127.7565, kind: 'shop' },
+        { name: '讀谷住宿', day: '19–22', lat: 26.4085, lng: 127.7428, kind: 'home' },
         { name: '殘波岬', day: '19', lat: 26.4408, lng: 127.7122, kind: 'spot' },
-        { name: '都屋・海人食堂', day: '20', lat: 26.3965, lng: 127.7188, kind: 'spot' },
-        { name: '美麗海水族館', day: '21', lat: 26.6942, lng: 127.8779, kind: 'spot' }
+        { name: '海人食堂', day: '20', lat: 26.3965, lng: 127.7188, kind: 'spot' },
+        { name: '美麗海', day: '21', lat: 26.6942, lng: 127.8779, kind: 'spot' }
       ];
 
-      const route = [
-        [26.206, 127.6465],
-        [26.1615, 127.6548],
-        [26.5755, 127.985],
-        [26.5048, 127.8503],
-        [26.4435, 127.7645],
-        [26.3168, 127.7565],
-        [26.4085, 127.7428],
-        [26.4408, 127.7122],
-        [26.6942, 127.8779],
-        [26.1615, 127.6548],
-        [26.206, 127.6465]
-      ];
+      const route = places.map((p) => [p.lat, p.lng]);
 
-      const colors = { air: '#1a73e8', home: '#8a5a2b', shop: '#C45C26', spot: '#0B4F6C' };
       const map = L.map(el, { scrollWheelZoom: false });
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
         maxZoom: 18,
-        attribution: '&copy; OpenStreetMap'
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
       }).addTo(map);
 
       L.polyline(route, {
         color: '#C45C26',
-        weight: 4,
-        opacity: 0.85,
-        dashArray: '8 8'
+        weight: 6,
+        opacity: 0.95
       }).addTo(map);
 
-      const bounds = [];
+      const bounds = L.latLngBounds([]);
       places.forEach((p) => {
-        const marker = L.circleMarker([p.lat, p.lng], {
-          radius: 8,
-          color: '#fff',
-          weight: 2,
-          fillColor: colors[p.kind] || '#0B4F6C',
-          fillOpacity: 1
-        }).addTo(map);
-        marker.bindPopup(`<strong>${p.name}</strong><br>${p.day}`);
-        bounds.push([p.lat, p.lng]);
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="map-pin ${p.kind}">${p.name}<br><span style="font-weight:500;opacity:.9">${p.day}</span></div>`,
+          iconSize: [1, 1],
+          iconAnchor: [40, 12]
+        });
+        const marker = L.marker([p.lat, p.lng], { icon }).addTo(map);
+        marker.bindPopup(`<strong>${p.name}</strong><br>Day ${p.day}`);
+        bounds.extend([p.lat, p.lng]);
       });
 
-      map.fitBounds(bounds, { padding: [28, 28] });
+      function refit() {
+        map.invalidateSize();
+        map.fitBounds(bounds, { padding: [36, 36], maxZoom: 10 });
+      }
+
+      refit();
+      setTimeout(refit, 150);
+      setTimeout(refit, 600);
+      window.addEventListener('resize', refit);
+      window.addEventListener('hashchange', () => setTimeout(refit, 100));
       el.addEventListener('click', () => map.scrollWheelZoom.enable(), { once: true });
     })();
   </script>
