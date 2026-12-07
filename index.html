@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <style>
     :root {
       --sea: #0B4F6C;
@@ -102,7 +103,7 @@
     .checklist li { margin: .28rem 0; }
 
     .route-visual {
-      display: grid; gap: .7rem; padding: 1rem;
+      display: grid; gap: .85rem; padding: 1rem;
       background: linear-gradient(180deg, #eef7fa, #fff);
       border: 1px solid var(--line); border-radius: 22px;
     }
@@ -118,6 +119,39 @@
     .route-node.shop { background: var(--coral); }
     .route-node.home { background: #8a5a2b; }
     .route-arrow { color: var(--sea); font-weight: 700; }
+    #trip-map {
+      width: 100%;
+      height: min(62vh, 520px);
+      min-height: 340px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      z-index: 1;
+    }
+    .leaflet-container { font-family: "Noto Sans TC", system-ui, sans-serif; }
+    .map-legend {
+      display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center;
+    }
+    .map-legend span {
+      display: inline-flex; align-items: center; gap: .35rem;
+      background: #fff; border: 1px solid var(--line); border-radius: 999px;
+      padding: .25rem .65rem; font-size: .78rem; font-weight: 700; color: var(--sea-deep);
+    }
+    .dot {
+      width: .55rem; height: .55rem; border-radius: 50%; display: inline-block;
+    }
+    .dot.home { background: #8a5a2b; }
+    .dot.spot { background: var(--sea); }
+    .dot.shop { background: var(--coral); }
+    .dot.air { background: #1a73e8; }
+    .island-svg-wrap {
+      background: linear-gradient(180deg, #d7eef8, #f7fbff);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: .6rem;
+      overflow: hidden;
+    }
+    .island-svg-wrap svg { width: 100%; height: auto; display: block; }
+    .pin-label { font-family: "Noto Sans TC", sans-serif; font-size: 11px; font-weight: 700; fill: #07364A; }
 
     .day { scroll-margin-top: 4.2rem; margin-top: 1.1rem; overflow: hidden; }
     .day-head {
@@ -263,7 +297,7 @@
     </header>
 
     <section class="section" id="overview">
-      <h2 class="section-title">行程路線視覺</h2>
+      <h2 class="section-title">整趟路線總覽地圖</h2>
       <div class="route-visual">
         <div class="route-track">
           <div class="route-node">那霸機場<small>16 到 / 23 飛</small></div>
@@ -280,11 +314,51 @@
           <span class="route-arrow">→</span>
           <div class="route-node">本部<small>21 水族館</small></div>
         </div>
-        <div class="map-frame" style="max-height:280px">
-          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-            src="https://maps.google.com/maps?q=Nago+Okinawa+to+Yomitan+Okinawa+to+Naha+Airport&hl=zh-TW&z=9&output=embed"></iframe>
+
+        <div class="map-legend">
+          <span><i class="dot air"></i>機場／取還車</span>
+          <span><i class="dot home"></i>住宿</span>
+          <span><i class="dot spot"></i>風景／景點</span>
+          <span><i class="dot shop"></i>購物</span>
         </div>
-        <p class="muted" style="margin:0;font-size:.84rem;text-align:center">總覽地圖（可捏放）。細節請用每天的一鍵導航。</p>
+
+        <div id="trip-map" class="no-print" aria-label="沖繩行程互動總覽地圖"></div>
+
+        <div class="links" style="justify-content:center">
+          <a class="btn-nav" href="https://www.google.com/maps/dir/Naha+Airport/Okinawa+Outlet+Mall+Ashibinaa/Nago+Okinawa/Cape+Manzamo/Mihama+American+Village/Yomitan+Okinawa/Okinawa+Churaumi+Aquarium/Naha+Airport" target="_blank" rel="noopener">用 Google 地圖開完整路線</a>
+          <a class="chip" href="https://www.google.com/maps/dir/?api=1&origin=Naha+Airport&destination=Naha+Airport&waypoints=Okinawa+Outlet+Mall+Ashibinaa%7CNago+Okinawa%7CCape+Manzamo%7CMihama+American+Village%7CYomitan+Okinawa%7COkinawa+Churaumi+Aquarium&travelmode=driving" target="_blank" rel="noopener">導航模式開啟</a>
+        </div>
+
+        <div class="island-svg-wrap" aria-hidden="true">
+          <svg viewBox="0 0 360 520" role="img">
+            <title>沖繩本島行程示意圖</title>
+            <defs>
+              <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#b9dde8"/>
+                <stop offset="100%" stop-color="#e8f4f8"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="520" fill="url(#seaGrad)"/>
+            <!-- simplified Okinawa main island -->
+            <path d="M210 40 C250 70 268 120 255 170 C248 210 235 250 220 290 C205 330 195 370 185 410 C175 450 160 485 130 500 C110 470 105 430 112 390 C120 340 135 300 150 255 C168 200 180 140 190 90 C196 65 200 48 210 40Z"
+              fill="#d8efe6" stroke="#0B4F6C" stroke-width="3" opacity="0.95"/>
+            <!-- route line -->
+            <path d="M145 470 L155 455 L205 210 L175 250 L165 310 L155 285 L210 120"
+              fill="none" stroke="#C45C26" stroke-width="3" stroke-dasharray="7 6" opacity="0.9"/>
+            <!-- pins -->
+            <g>
+              <circle cx="145" cy="470" r="7" fill="#1a73e8"/><text class="pin-label" x="158" y="474">那霸機場</text>
+              <circle cx="155" cy="455" r="7" fill="#C45C26"/><text class="pin-label" x="168" y="450">豊崎 Outlet</text>
+              <circle cx="205" cy="210" r="8" fill="#8a5a2b"/><text class="pin-label" x="218" y="205">名護住宿</text>
+              <circle cx="175" cy="250" r="7" fill="#0B4F6C"/><text class="pin-label" x="80" y="254">恩納・萬座毛</text>
+              <circle cx="165" cy="310" r="7" fill="#C45C26"/><text class="pin-label" x="50" y="314">北谷美國村</text>
+              <circle cx="155" cy="285" r="8" fill="#8a5a2b"/><text class="pin-label" x="50" y="280">讀谷住宿</text>
+              <circle cx="210" cy="120" r="7" fill="#0B4F6C"/><text class="pin-label" x="222" y="116">美麗海</text>
+            </g>
+            <text x="24" y="36" fill="#07364A" font-size="13" font-weight="700" font-family="Noto Sans TC, sans-serif">沖繩本島 · 北↑</text>
+          </svg>
+        </div>
+        <p class="muted" style="margin:0;font-size:.84rem;text-align:center">上方可拖曳／縮放的是真實地圖；下方是本島位置示意圖。橘色虛線＝整趟大致移動方向。</p>
       </div>
     </section>
 
@@ -989,6 +1063,7 @@
     <p class="footer">沖繩家族行 · 更新含備選景點／地圖／一鍵導航／推薦菜</p>
   </main>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
     document.querySelectorAll('.mapcode').forEach((el) => {
       el.title = '點一下複製';
@@ -1004,6 +1079,68 @@
         }
       });
     });
+
+    (function initTripMap() {
+      const el = document.getElementById('trip-map');
+      if (!el || typeof L === 'undefined') return;
+
+      const places = [
+        { name: '那霸機場', day: '16 到／23 飛', lat: 26.206, lng: 127.6465, kind: 'air' },
+        { name: '豊崎 Outlet／取還車', day: '16・23', lat: 26.1615, lng: 127.6548, kind: 'shop' },
+        { name: '名護 Airbnb', day: '16–18', lat: 26.5755, lng: 127.985, kind: 'home' },
+        { name: '萬座毛', day: '17', lat: 26.5048, lng: 127.8503, kind: 'spot' },
+        { name: '真榮田岬', day: '17', lat: 26.4435, lng: 127.7645, kind: 'spot' },
+        { name: '北谷美國村', day: '18', lat: 26.3168, lng: 127.7565, kind: 'shop' },
+        { name: '讀谷 Airbnb', day: '19–22', lat: 26.4085, lng: 127.7428, kind: 'home' },
+        { name: '殘波岬', day: '19', lat: 26.4408, lng: 127.7122, kind: 'spot' },
+        { name: '都屋・海人食堂', day: '20', lat: 26.3965, lng: 127.7188, kind: 'spot' },
+        { name: '美麗海水族館', day: '21', lat: 26.6942, lng: 127.8779, kind: 'spot' }
+      ];
+
+      const route = [
+        [26.206, 127.6465],
+        [26.1615, 127.6548],
+        [26.5755, 127.985],
+        [26.5048, 127.8503],
+        [26.4435, 127.7645],
+        [26.3168, 127.7565],
+        [26.4085, 127.7428],
+        [26.4408, 127.7122],
+        [26.6942, 127.8779],
+        [26.1615, 127.6548],
+        [26.206, 127.6465]
+      ];
+
+      const colors = { air: '#1a73e8', home: '#8a5a2b', shop: '#C45C26', spot: '#0B4F6C' };
+      const map = L.map(el, { scrollWheelZoom: false });
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(map);
+
+      L.polyline(route, {
+        color: '#C45C26',
+        weight: 4,
+        opacity: 0.85,
+        dashArray: '8 8'
+      }).addTo(map);
+
+      const bounds = [];
+      places.forEach((p) => {
+        const marker = L.circleMarker([p.lat, p.lng], {
+          radius: 8,
+          color: '#fff',
+          weight: 2,
+          fillColor: colors[p.kind] || '#0B4F6C',
+          fillOpacity: 1
+        }).addTo(map);
+        marker.bindPopup(`<strong>${p.name}</strong><br>${p.day}`);
+        bounds.push([p.lat, p.lng]);
+      });
+
+      map.fitBounds(bounds, { padding: [28, 28] });
+      el.addEventListener('click', () => map.scrollWheelZoom.enable(), { once: true });
+    })();
   </script>
 </body>
 </html>
