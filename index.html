@@ -22,10 +22,10 @@
       --card: #ffffff;
       --ok: #1F7A4D;
       --warn: #9A5B00;
+      --alt: #5B4B8A;
       --radius: 18px;
       --shadow: 0 10px 30px rgba(7, 54, 74, 0.08);
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -38,298 +38,174 @@
         linear-gradient(180deg, #f4fafc 0%, var(--sand) 48%, #eef6f8 100%);
       line-height: 1.55;
     }
-
     a { color: var(--sea); }
-    img { max-width: 100%; }
-
-    .wrap {
-      width: min(920px, calc(100% - 1.5rem));
-      margin: 0 auto;
-      padding-bottom: 5rem;
-    }
+    .wrap { width: min(960px, calc(100% - 1.5rem)); margin: 0 auto; padding-bottom: 5rem; }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(244, 250, 252, 0.88);
+      background: rgba(244, 250, 252, 0.9);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      width: min(920px, calc(100% - 1.5rem));
+      width: min(960px, calc(100% - 1.5rem));
       margin: 0 auto;
-      display: flex;
-      gap: .5rem;
-      align-items: center;
-      justify-content: space-between;
-      padding: .7rem 0;
-      overflow-x: auto;
+      display: flex; gap: .5rem; align-items: center; justify-content: space-between;
+      padding: .7rem 0; overflow-x: auto;
     }
-    .brand-mini {
-      font-family: "Shippori Mincho", serif;
-      font-weight: 700;
-      color: var(--sea-deep);
-      white-space: nowrap;
-      font-size: .95rem;
-    }
-    .nav-days {
-      display: flex;
-      gap: .35rem;
-      flex-wrap: nowrap;
-    }
+    .brand-mini { font-family: "Shippori Mincho", serif; font-weight: 700; color: var(--sea-deep); white-space: nowrap; }
+    .nav-days { display: flex; gap: .35rem; }
     .nav-days a {
-      text-decoration: none;
-      color: var(--sea-deep);
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: .28rem .55rem;
-      font-size: .78rem;
-      white-space: nowrap;
-    }
-    .actions {
-      display: flex;
-      gap: .4rem;
+      text-decoration: none; color: var(--sea-deep); background: #fff;
+      border: 1px solid var(--line); border-radius: 999px; padding: .28rem .55rem; font-size: .78rem; white-space: nowrap;
     }
     .btn {
-      border: 0;
-      border-radius: 999px;
-      padding: .45rem .85rem;
-      font: inherit;
-      font-size: .82rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
+      border: 0; border-radius: 999px; padding: .45rem .85rem; font: inherit; font-size: .82rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem;
     }
-    .btn-primary { background: var(--sea); color: white; }
-    .btn-ghost { background: white; color: var(--sea-deep); border: 1px solid var(--line); }
+    .btn-primary { background: var(--sea); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--sea-deep); border: 1px solid var(--line); }
+    .btn-nav {
+      background: #1a73e8; color: #fff !important; text-decoration: none;
+      border-radius: 999px; padding: .45rem .9rem; font-size: .82rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: .35rem;
+    }
+    .btn-nav::before { content: "↗"; font-weight: 700; }
 
-    .hero {
-      padding: 1.6rem 0 1.2rem;
-      display: grid;
-      gap: 1rem;
-    }
+    .hero { padding: 1.6rem 0 1.2rem; display: grid; gap: 1rem; }
     .hero-card {
-      background:
-        linear-gradient(145deg, rgba(11,79,108,.92), rgba(7,54,74,.96)),
-        url("data:image/svg+xml,%3Csvg width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 80c20-10 40 10 80 0s60 10 80 0' fill='none' stroke='rgba(255,255,255,.08)' stroke-width='2'/%3E%3C/svg%3E");
-      color: white;
-      border-radius: 28px;
-      padding: 1.6rem 1.4rem 1.5rem;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(145deg, rgba(11,79,108,.92), rgba(7,54,74,.96));
+      color: #fff; border-radius: 28px; padding: 1.6rem 1.4rem; box-shadow: var(--shadow);
     }
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      right: -40px;
-      bottom: -50px;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.06);
-    }
-    .eyebrow {
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      font-size: .72rem;
-      opacity: .8;
-      margin: 0 0 .4rem;
-    }
-    .hero h1 {
-      font-family: "Shippori Mincho", serif;
-      font-size: clamp(1.8rem, 5vw, 2.6rem);
-      margin: 0 0 .4rem;
-      line-height: 1.2;
-      font-weight: 700;
-    }
-    .hero p { margin: 0; opacity: .92; max-width: 36rem; }
+    .eyebrow { letter-spacing: .12em; font-size: .72rem; opacity: .8; margin: 0 0 .4rem; }
+    .hero h1 { font-family: "Shippori Mincho", serif; font-size: clamp(1.8rem, 5vw, 2.5rem); margin: 0 0 .4rem; }
+    .hero p { margin: 0; opacity: .92; max-width: 38rem; }
     .pill-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
-    .pill {
-      background: rgba(255,255,255,.14);
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 999px;
-      padding: .28rem .7rem;
-      font-size: .78rem;
-    }
+    .pill { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: .28rem .7rem; font-size: .78rem; }
 
-    .grid-2 {
-      display: grid;
-      gap: .8rem;
-      grid-template-columns: 1fr;
-    }
-    @media (min-width: 720px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
-    }
+    .grid-2 { display: grid; gap: .8rem; grid-template-columns: 1fr; }
+    @media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1rem 1rem 1.05rem;
-      box-shadow: var(--shadow);
+    .card, .day {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
     }
-    .card h2, .card h3 {
-      font-family: "Shippori Mincho", serif;
-      margin: 0 0 .55rem;
-      color: var(--sea-deep);
+    .card { padding: 1rem 1.05rem; }
+    .card h2, .card h3, .section-title, .day-head .date, .place-name {
+      font-family: "Shippori Mincho", serif; color: var(--sea-deep);
     }
-    .card h2 { font-size: 1.25rem; }
-    .card h3 { font-size: 1.05rem; }
+    .card h2 { font-size: 1.2rem; margin: 0 0 .55rem; }
+    .card h3 { font-size: 1.02rem; margin: 0 0 .4rem; }
     .muted { color: var(--muted); font-size: .92rem; }
-    .tiny { font-size: .8rem; color: var(--muted); }
+    .section { margin-top: 1.35rem; }
+    .section-title { font-size: 1.4rem; margin: 0 0 .7rem; }
+    .checklist { margin: .2rem 0 0; padding-left: 1.1rem; }
+    .checklist li { margin: .28rem 0; }
 
-    .section {
-      margin-top: 1.4rem;
+    .route-visual {
+      display: grid; gap: .7rem; padding: 1rem;
+      background: linear-gradient(180deg, #eef7fa, #fff);
+      border: 1px solid var(--line); border-radius: 22px;
     }
-    .section-title {
-      font-family: "Shippori Mincho", serif;
-      font-size: 1.45rem;
-      color: var(--sea-deep);
-      margin: 0 0 .7rem;
-      display: flex;
-      align-items: baseline;
-      gap: .5rem;
+    .route-track {
+      display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; justify-content: center;
+      padding: .4rem 0 .2rem;
     }
-    .section-title span {
-      font-family: "Noto Sans TC", sans-serif;
-      font-size: .8rem;
-      font-weight: 500;
-      color: var(--muted);
+    .route-node {
+      background: var(--sea); color: #fff; border-radius: 14px; padding: .45rem .7rem;
+      font-size: .8rem; font-weight: 700; text-align: center; min-width: 4.8rem;
     }
+    .route-node small { display: block; font-weight: 500; opacity: .85; font-size: .68rem; }
+    .route-node.shop { background: var(--coral); }
+    .route-node.home { background: #8a5a2b; }
+    .route-arrow { color: var(--sea); font-weight: 700; }
 
-    .day {
-      scroll-margin-top: 4.2rem;
-      margin-top: 1.1rem;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
+    .day { scroll-margin-top: 4.2rem; margin-top: 1.1rem; overflow: hidden; }
     .day-head {
       padding: 1rem 1.1rem .85rem;
       background: linear-gradient(90deg, var(--foam), #fff);
       border-bottom: 1px solid var(--line);
-      display: grid;
-      gap: .35rem;
+      display: grid; gap: .35rem;
     }
-    .day-head .date {
-      font-family: "Shippori Mincho", serif;
-      font-size: 1.3rem;
-      color: var(--sea-deep);
-      margin: 0;
-    }
+    .day-head .date { font-size: 1.28rem; margin: 0; }
     .day-head .summary { margin: 0; color: var(--muted); font-size: .92rem; }
     .badge-row { display: flex; flex-wrap: wrap; gap: .35rem; }
     .badge {
-      font-size: .72rem;
-      font-weight: 700;
-      border-radius: 999px;
-      padding: .2rem .55rem;
-      background: #e7f2f6;
-      color: var(--sea);
+      font-size: .72rem; font-weight: 700; border-radius: 999px; padding: .2rem .55rem;
+      background: #e7f2f6; color: var(--sea);
     }
     .badge.home { background: #f3ebe1; color: #8a4f1d; }
     .badge.warn { background: #fff1d6; color: var(--warn); }
     .badge.ok { background: #e5f5ec; color: var(--ok); }
+    .badge.alt { background: #efeaf8; color: var(--alt); }
 
-    .day-body { padding: 0; }
     .slot {
-      display: grid;
-      grid-template-columns: 4.6rem 1fr;
-      gap: .75rem;
-      padding: .95rem 1.1rem;
-      border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: 4.6rem 1fr; gap: .75rem;
+      padding: .95rem 1.1rem; border-top: 1px solid var(--line);
     }
-    .slot:first-child { border-top: 0; }
-    .time {
-      font-weight: 700;
-      color: var(--sea);
-      font-size: .86rem;
-      padding-top: .1rem;
-    }
-    .place-name {
-      font-weight: 700;
-      margin: 0 0 .25rem;
-      font-size: 1rem;
-    }
+    .time { font-weight: 700; color: var(--sea); font-size: .86rem; padding-top: .15rem; }
+    .place-name { font-weight: 700; margin: 0 0 .3rem; font-size: 1.02rem; font-family: "Noto Sans TC", sans-serif; }
     .meta {
-      display: grid;
-      gap: .25rem;
-      margin: .45rem 0 .2rem;
-      padding: .65rem .75rem;
-      background: var(--foam);
-      border-radius: 12px;
-      font-size: .86rem;
+      display: grid; gap: .25rem; margin: .45rem 0;
+      padding: .65rem .75rem; background: var(--foam); border-radius: 12px; font-size: .86rem;
     }
     .meta div { display: grid; grid-template-columns: 4.2rem 1fr; gap: .4rem; }
     .meta b { color: var(--muted); font-weight: 500; }
     .mapcode {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      letter-spacing: .02em;
-      color: var(--sea-deep);
-      background: #fff;
-      border: 1px dashed rgba(11,79,108,.25);
-      border-radius: 8px;
-      padding: .15rem .4rem;
-      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700;
+      color: var(--sea-deep); background: #fff; border: 1px dashed rgba(11,79,108,.25);
+      border-radius: 8px; padding: .15rem .4rem; display: inline-block; cursor: pointer;
     }
-    .note {
-      margin: .45rem 0 0;
-      font-size: .86rem;
-      color: var(--muted);
+    .note { margin: .4rem 0 0; font-size: .86rem; color: var(--muted); }
+    .note strong { color: var(--coral); }
+
+    .map-frame {
+      margin: .55rem 0 .2rem; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line); background: #dfeaf0; aspect-ratio: 16 / 9; max-height: 220px;
     }
-    .note strong { color: var(--coral); font-weight: 700; }
-    .links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; align-items: center; }
     .chip {
-      text-decoration: none;
-      font-size: .78rem;
-      font-weight: 700;
-      color: var(--sea-deep);
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: .28rem .65rem;
+      text-decoration: none; font-size: .78rem; font-weight: 700; color: var(--sea-deep);
+      background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .28rem .65rem;
     }
 
-    .checklist { margin: .2rem 0 0; padding-left: 1.1rem; }
-    .checklist li { margin: .25rem 0; }
-
-    .footer {
-      margin-top: 2rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: .82rem;
-      padding-bottom: 1rem;
+    .dishes { display: flex; flex-wrap: wrap; gap: .35rem; margin: .45rem 0 .2rem; }
+    .dish {
+      background: #fff7ef; color: #8a4f1d; border: 1px solid #f0d7bd;
+      border-radius: 999px; padding: .22rem .6rem; font-size: .78rem; font-weight: 700;
     }
+
+    .alt-box {
+      margin-top: .7rem; padding: .75rem .85rem;
+      background: #f7f4fc; border: 1px solid #e4dcf3; border-radius: 14px;
+    }
+    .alt-box h4 {
+      margin: 0 0 .4rem; font-size: .88rem; color: var(--alt); font-family: "Noto Sans TC", sans-serif;
+    }
+    .alt-box ul { margin: 0; padding-left: 1.05rem; font-size: .86rem; color: var(--muted); }
+    .alt-box li { margin: .25rem 0; }
+    .alt-box a { font-weight: 700; }
+
+    .food-card {
+      margin-top: .55rem; padding: .75rem .85rem;
+      background: #fffaf4; border: 1px solid #f0dfc9; border-radius: 14px;
+    }
+    .food-card .title { font-weight: 700; margin: 0 0 .25rem; }
 
     .toc a {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      text-decoration: none;
-      color: inherit;
-      padding: .55rem 0;
-      border-bottom: 1px solid var(--line);
-      font-size: .92rem;
+      display: flex; justify-content: space-between; gap: 1rem; text-decoration: none; color: inherit;
+      padding: .55rem 0; border-bottom: 1px solid var(--line); font-size: .92rem;
     }
     .toc a:last-child { border-bottom: 0; }
     .toc .d { color: var(--sea); font-weight: 700; min-width: 3.2rem; }
 
+    .footer { margin-top: 2rem; text-align: center; color: var(--muted); font-size: .82rem; }
+
     @media print {
-      .topbar, .no-print { display: none !important; }
-      body { background: white; }
-      .wrap { width: 100%; }
-      .day, .card, .hero-card { box-shadow: none; break-inside: avoid; }
-      a { color: inherit; text-decoration: none; }
-      .slot { break-inside: avoid; }
+      .topbar, .no-print, .map-frame { display: none !important; }
+      body { background: #fff; }
+      .day, .card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
@@ -337,20 +213,13 @@
   <div class="topbar no-print">
     <div class="topbar-inner">
       <div class="brand-mini">沖繩家族行</div>
-      <nav class="nav-days" aria-label="每日快速跳轉">
-        <a href="#d16">16</a>
-        <a href="#d17">17</a>
-        <a href="#d18">18</a>
-        <a href="#d19">19</a>
-        <a href="#d20">20</a>
-        <a href="#d21">21</a>
-        <a href="#d22">22</a>
-        <a href="#d23">23</a>
+      <nav class="nav-days">
+        <a href="#overview">總覽</a>
+        <a href="#d16">16</a><a href="#d17">17</a><a href="#d18">18</a><a href="#d19">19</a>
+        <a href="#d20">20</a><a href="#d21">21</a><a href="#d22">22</a><a href="#d23">23</a>
         <a href="#shops">超市</a>
       </nav>
-      <div class="actions">
-        <button class="btn btn-ghost" type="button" onclick="window.print()">存 PDF</button>
-      </div>
+      <button class="btn btn-ghost" type="button" onclick="window.print()">存 PDF</button>
     </div>
   </div>
 
@@ -359,71 +228,86 @@
       <div class="hero-card">
         <p class="eyebrow">OKINAWA FAMILY TRIP</p>
         <h1>沖繩家族行</h1>
-        <p>2026 / 12 / 16（三）— 12 / 23（三）· 6 位成人 · 含 85 歲外婆（連續步行約 10 分鐘為上限）· 早晚自煮、中午外食</p>
+        <p>2026/12/16–23 · 6 成人（含 85 歲外婆）· 風景／岩岸優先 · 兼顧購物 · 早晚自煮、中午外食</p>
         <div class="pill-row">
-          <span class="pill">名護 → 讀谷 Airbnb</span>
           <span class="pill">HX658 15:20 到／HX657 16:20 飛</span>
-          <span class="pill">風景・岩岸・購物</span>
-          <span class="pill">20 晚 BBQ・21–22 婚禮</span>
+          <span class="pill">名護 → 讀谷</span>
+          <span class="pill">20 BBQ · 21–22 婚禮</span>
         </div>
       </div>
 
       <div class="grid-2">
         <section class="card">
-          <h2>怎麼用這個頁面</h2>
+          <h2>怎麼用</h2>
           <ul class="checklist">
-            <li>手機瀏覽器打開即可查；上方日期可快速跳轉。</li>
-            <li>按「存 PDF」可離線保存或列印。</li>
-            <li>每個景點有 <strong>Mapcode</strong>（租車導航輸入）與 Google 地圖連結。</li>
-            <li>時間為預估；塞車或外婆需要休息時，寧願少停、準時回住。</li>
+            <li>藍色 <strong>一鍵導航</strong>＝直接開 Google Maps 開車路線。</li>
+            <li>點 <span class="mapcode">Mapcode</span> 可複製到租車導航。</li>
+            <li>每天有<strong>主行程 + 備選</strong>；外婆狀態不好就換輕鬆版。</li>
+            <li>餐廳附<strong>推薦菜</strong>與 Google 連結。</li>
           </ul>
         </section>
         <section class="card">
-          <h2>全程住宿</h2>
-          <p class="place-name">名護（16 晚–19 上午）</p>
-          <div class="meta">
-            <div><b>地址</b><span>445 Yofuke, Nago, Okinawa 905-0022</span></div>
-            <div><b>導航</b><span>搜尋地址或附近「世冨慶」</span></div>
+          <h2>住宿</h2>
+          <p class="place-name">名護 16–19 上午</p>
+          <p class="muted">445 Yofuke, Nago, Okinawa 905-0022</p>
+          <div class="links">
+            <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=445+Yofuke,+Nago,+Okinawa+905-0022&travelmode=driving" target="_blank" rel="noopener">導航到名護住宿</a>
           </div>
-          <p class="place-name" style="margin-top:.8rem">讀谷（19 晚–22 晚）</p>
-          <div class="meta">
-            <div><b>地址</b><span>2753-194 Zakimi, A-21 Yomitan, Okinawa 904-0301</span></div>
-            <div><b>導航</b><span>座喜味一帶；近陶器之里／座喜味城</span></div>
+          <p class="place-name" style="margin-top:.9rem">讀谷 19–22 晚</p>
+          <p class="muted">2753-194 Zakimi, A-21 Yomitan, Okinawa 904-0301</p>
+          <div class="links">
+            <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=2753-194+Zakimi,+Yomitan,+Okinawa+904-0301&travelmode=driving" target="_blank" rel="noopener">導航到讀谷住宿</a>
           </div>
         </section>
       </div>
     </header>
 
-    <section class="section card">
-      <h2 class="section-title">行程總覽 <span>點日期可跳轉</span></h2>
-      <div class="toc">
-        <a href="#d16"><span class="d">16 三</span><span>15:20 抵那霸 → 取車 → 名護</span></a>
-        <a href="#d17"><span class="d">17 四</span><span>萬座毛 → 午餐 → 真榮田岬岩岸展望</span></a>
-        <a href="#d18"><span class="d">18 五</span><span>海邊／ガジュマル → 名護曲 → 美國村購物</span></a>
-        <a href="#d19"><span class="d">19 六</span><span>搬家：御菓子御殿 → 殘波岬岩岸 → 讀谷</span></a>
-        <a href="#d20"><span class="d">20 日</span><span>陶器之里 → 海人食堂 → 超市 → BBQ</span></a>
-        <a href="#d21"><span class="d">21 一</span><span>婚禮相關／註冊 · 美麗海水族館</span></a>
-        <a href="#d22"><span class="d">22 二</span><span>婚禮行禮日</span></a>
-        <a href="#d23"><span class="d">23 三</span><span>可選 Outlet → 還車 → HX657 16:20</span></a>
+    <section class="section" id="overview">
+      <h2 class="section-title">行程路線視覺</h2>
+      <div class="route-visual">
+        <div class="route-track">
+          <div class="route-node">那霸機場<small>16 到 / 23 飛</small></div>
+          <span class="route-arrow">→</span>
+          <div class="route-node shop">豊崎<small>取還車·Outlet</small></div>
+          <span class="route-arrow">→</span>
+          <div class="route-node home">名護<small>16–18</small></div>
+          <span class="route-arrow">→</span>
+          <div class="route-node">恩納岩岸<small>17</small></div>
+          <span class="route-arrow">→</span>
+          <div class="route-node shop">北谷<small>18 美國村</small></div>
+          <span class="route-arrow">→</span>
+          <div class="route-node home">讀谷<small>19–22</small></div>
+          <span class="route-arrow">→</span>
+          <div class="route-node">本部<small>21 水族館</small></div>
+        </div>
+        <div class="map-frame" style="max-height:280px">
+          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+            src="https://maps.google.com/maps?q=Nago+Okinawa+to+Yomitan+Okinawa+to+Naha+Airport&hl=zh-TW&z=9&output=embed"></iframe>
+        </div>
+        <p class="muted" style="margin:0;font-size:.84rem;text-align:center">總覽地圖（可捏放）。細節請用每天的一鍵導航。</p>
       </div>
     </section>
 
     <section class="section card">
-      <h2>這家人的喜好</h2>
-      <ul class="checklist">
-        <li>優先：<strong>看海、岩岸、自然風景</strong>；其次才是主題樂園。</li>
-        <li>喜歡<strong>逛街／Outlet</strong>：16 取車旁有あしびなー；18 可去北谷美國村；23 還車前可再逛 Outlet。</li>
-        <li>早晚自煮、中午外食；20 晚大型 BBQ，需提早回家。</li>
-      </ul>
+      <h2>行程總覽</h2>
+      <div class="toc">
+        <a href="#d16"><span class="d">16 三</span><span>15:20 抵那霸 → 取車 → 名護</span></a>
+        <a href="#d17"><span class="d">17 四</span><span>萬座毛 → 午餐 → 真榮田岬</span></a>
+        <a href="#d18"><span class="d">18 五</span><span>名護海邊 → 名護曲 → 美國村</span></a>
+        <a href="#d19"><span class="d">19 六</span><span>搬家 → 御菓子御殿 → 殘波岬</span></a>
+        <a href="#d20"><span class="d">20 日</span><span>陶器之里 → 海人食堂 → BBQ</span></a>
+        <a href="#d21"><span class="d">21 一</span><span>婚禮／註冊 · 美麗海</span></a>
+        <a href="#d22"><span class="d">22 二</span><span>婚禮行禮</span></a>
+        <a href="#d23"><span class="d">23 三</span><span>Outlet → 還車 → 16:20 起飛</span></a>
+      </div>
     </section>
 
     <section class="section card">
       <h2>外婆友善原則</h2>
       <ul class="checklist">
-        <li>每站目標：停車 → 短暫停留 → 回車；連續步行約 10 分鐘內。</li>
-        <li><strong>不要上：</strong>殘波燈塔 99 階、部瀨名展望塔螺旋梯、座喜味城牆階梯、真榮田下海階梯（只在停車場／展望台看海）。</li>
-        <li>21 日水族館務必借輪椅（海洋博公園 P7 等處可借），只看黑潮大水槽＋坐著看海豚秀。</li>
-        <li>風大、日曬強時縮短戶外停留；寧可提早回 Airbnb 休息。</li>
+        <li>連續步行約 10 分鐘內；停車 → 看 → 回車。</li>
+        <li>不上：殘波燈塔、部瀨名展望塔螺旋梯、座喜味城牆、真榮田下海階梯。</li>
+        <li>21 日水族館借輪椅；只看黑潮大水槽＋坐著看海豚秀。</li>
       </ul>
     </section>
 
@@ -431,11 +315,11 @@
     <article class="day" id="d16">
       <header class="day-head">
         <p class="date">12/16（三）抵達日</p>
-        <p class="summary">香港 11:50 起飛 → 那霸 <strong>15:20</strong> 抵達 → 計程車取車 → 開往名護</p>
+        <p class="summary">香港 11:50 起飛 → 那霸 <strong>15:20</strong> 到 → 計程車取車 16:00 → 名護</p>
         <div class="badge-row">
-          <span class="badge">HX658 那霸 15:20 到</span>
+          <span class="badge">HX658 15:20 到</span>
           <span class="badge home">住名護</span>
-          <span class="badge warn">取車 16:00 · 時間緊</span>
+          <span class="badge warn">取車時間緊</span>
         </div>
       </header>
       <div class="day-body">
@@ -443,43 +327,46 @@
           <div class="time">11:50</div>
           <div>
             <p class="place-name">香港起飛 · HX658</p>
-            <p class="note">日曆上的「TO1150」是<strong>香港起飛</strong>時間，不是那霸到達時間。</p>
+            <p class="note">日曆「TO1150」＝香港起飛，不是那霸到達。</p>
           </div>
         </div>
         <div class="slot">
           <div class="time">15:20</div>
           <div>
-            <p class="place-name">那霸機場抵達 · HX658</p>
-            <div class="meta">
-              <div><b>航班</b><span>HX658 香港航空 · HKG → OKA</span></div>
-              <div><b>飛時</b><span>約 2 小時 30 分</span></div>
+            <p class="place-name">那霸機場抵達</p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=Naha+Airport&hl=zh-TW&z=14&output=embed"></iframe>
             </div>
-            <p class="note">出關領行李後，盡快往<strong>近距離計程車乘車處</strong>。六人建議 2 台計程車（COLDIO 最多補助 2 台，留收據）。這天幾乎沒有空檔逛 Outlet。</p>
+            <p class="note">出關領行李 → 近距離計程車。六人建議 2 台（COLDIO 最多補助 2 台，留收據）。</p>
+            <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&origin=%E9%82%A3%E9%9C%B8%E7%A9%BA%E6%B8%AF&destination=%E7%94%9F%E5%B4%8E%E5%B8%82%E8%B1%8A%E5%B4%8E1-411+TOMITON&travelmode=driving" target="_blank" rel="noopener">機場→TOMITON 導航</a>
+            </div>
           </div>
         </div>
         <div class="slot">
-          <div class="time">約 15:40</div>
+          <div class="time">~15:40</div>
           <div>
-            <p class="place-name">計程車 → COLDIO 租車（TOMITON）</p>
+            <p class="place-name">COLDIO 租車（TOMITON）</p>
             <div class="meta">
-              <div><b>店名</b><span>COLDIO Rental Car／コルディオレンタカー那霸空港店</span></div>
               <div><b>確認號</b><span>r87332340</span></div>
-              <div><b>地址</b><span>〒901-0225 沖縄県豊見城市豊崎1-411 ライフスタイルセンター TOMITON 1F（郵局隔壁，與 Alustare 同店）</span></div>
+              <div><b>地址</b><span>豊見城市豊崎1-411 TOMITON 1F</span></div>
               <div><b>電話</b><span>050-3815-4823</span></div>
               <div><b>營業</b><span>09:00–19:00</span></div>
-              <div><b>車程</b><span>機場約 15–20 分／約 ¥3,000–3,500／台</span></div>
             </div>
-            <p class="note">跟司機說：「豊崎のライフスタイルセンター トミトン（TOMITON）」。目標在 16:00 取車時段抵達。</p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E8%B1%8A%E5%B4%8E1-411+TOMITON&hl=zh-TW&z=15&output=embed"></iframe>
+            </div>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=TOMITON+%E8%B1%8A%E5%B4%8E+1-411" target="_blank" rel="noopener">Google 地圖</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E6%B2%96%E7%B8%84%E7%9C%8C%E8%B1%8A%E8%A6%8B%E5%9F%8E%E5%B8%82%E8%B1%8A%E5%B4%8E1-411&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=TOMITON+%E8%B1%8A%E5%B4%8E" target="_blank" rel="noopener">在地圖開啟</a>
             </div>
-          </div>
-        </div>
-        <div class="slot">
-          <div class="time">16:00</div>
-          <div>
-            <p class="place-name">取車 · 設定導航</p>
-            <p class="note">旁有 <strong>沖縄アウトレットモールあしびなー</strong>（Mapcode <span class="mapcode">232 544 541*15</span>），但抵達當日時間太緊，建議<strong>先北上名護</strong>；想逛 Outlet 改到 23 日還車前，或 18 日去美國村。</p>
+            <div class="alt-box">
+              <h4>備選</h4>
+              <ul>
+                <li>若班機延誤：先打電話給 COLDIO 告知晚到。</li>
+                <li>旁有あしびなー Outlet，但<strong>今天太趕不要逛</strong>；改 23 日。</li>
+              </ul>
+            </div>
           </div>
         </div>
         <div class="slot">
@@ -487,18 +374,19 @@
           <div>
             <p class="place-name">開往名護 Airbnb</p>
             <div class="meta">
-              <div><b>路線</b><span>沖繩自動車道 → 許田 IC 下 → 世冨慶</span></div>
+              <div><b>路線</b><span>高速 → 許田 IC → 世冨慶</span></div>
               <div><b>車程</b><span>約 80–110 分</span></div>
-              <div><b>住宿</b><span>445 Yofuke, Nago, Okinawa 905-0022</span></div>
             </div>
-            <p class="note">途中在<strong>道の駅許田</strong>休息、買晚餐食材。當天不排景點。</p>
-          </div>
-        </div>
-        <div class="slot">
-          <div class="time">19:00–</div>
-          <div>
-            <p class="place-name">入住 · 自煮晚餐 · 早休息</p>
-            <p class="note">飛行＋取車＋北上，優先讓外婆恢復體力。</p>
+            <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&origin=%E8%B1%8A%E5%B4%8E1-411&destination=445+Yofuke,+Nago,+Okinawa&travelmode=driving" target="_blank" rel="noopener">TOMITON→名護住宿</a>
+            </div>
+            <p class="note">途中可停<strong>道の駅許田</strong>買晚餐食材。</p>
+            <div class="alt-box">
+              <h4>備選停留</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&travelmode=driving" target="_blank" rel="noopener">道の駅許田</a> — 休息＋便當／島蔬菜</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -507,73 +395,108 @@
     <!-- DAY 17 -->
     <article class="day" id="d17">
       <header class="day-head">
-        <p class="date">12/17（四）西海岸 · 岩岸絕景日</p>
-        <p class="summary">萬座毛崖岸 → 恩納午餐 → 真榮田岬展望 → 約 17:00 回名護</p>
+        <p class="date">12/17（四）西海岸岩岸日</p>
+        <p class="summary">萬座毛 → 午餐 → 真榮田岬展望 → 回名護</p>
         <div class="badge-row">
           <span class="badge home">住名護</span>
-          <span class="badge ok">看海・岩石・自然</span>
+          <span class="badge ok">看海・岩石</span>
+          <span class="badge warn">名護曲／なかむらそば 週四休</span>
         </div>
       </header>
       <div class="day-body">
         <div class="slot">
           <div class="time">09:00</div>
-          <div>
-            <p class="place-name">Airbnb 出發（往恩納）</p>
-            <p class="note">名護曲週四公休，午餐改恩納／道の駅一帶。</p>
-          </div>
+          <div><p class="place-name">名護出發</p></div>
         </div>
         <div class="slot">
           <div class="time">09:45–10:45</div>
           <div>
-            <p class="place-name">A｜万座毛（萬座毛）</p>
+            <p class="place-name">A｜万座毛</p>
             <div class="meta">
-              <div><b>地址</b><span>沖縄県国頭郡恩納村恩納2767</span></div>
+              <div><b>地址</b><span>恩納村恩納2767</span></div>
               <div><b>Mapcode</b><span class="mapcode">206 312 038*55</span></div>
-              <div><b>門票</b><span>¥100／人</span></div>
-              <div><b>停車</b><span>第1・第2 免費停車場</span></div>
-              <div><b>車程</b><span>名護 → 約 35–45 分</span></div>
+              <div><b>門票</b><span>¥100</span></div>
+              <div><b>車程</b><span>名護約 35–45 分</span></div>
             </div>
-            <p class="note">象鼻岩／崖岸草原。停車場到觀景很近；風大待 30–40 分即走。外婆可只到最近展望點。</p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E4%B8%87%E5%BA%A7%E6%AF%9B&hl=zh-TW&z=15&output=embed"></iframe>
+            </div>
+            <p class="note">崖岸草原／象鼻岩。風大就縮短。外婆走最近展望點即可。</p>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Cape+Manzamo" target="_blank" rel="noopener">Google 地圖</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E4%B8%87%E5%BA%A7%E6%AF%9B&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%87%E5%BA%A7%E6%AF%9B" target="_blank" rel="noopener">在地圖開啟</a>
+            </div>
+            <div class="alt-box">
+              <h4>備選 A（同類型風景）</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E9%83%A8%E7%80%AC%E5%90%8D%E6%B5%B7%E5%B2%A9&travelmode=driving" target="_blank" rel="noopener">部瀨名岬／海灘區</a> — 只看海、不上展望塔樓梯</li>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E5%96%9C%E7%80%AC%E3%83%93%E3%83%BC%E3%83%81&travelmode=driving" target="_blank" rel="noopener">喜瀨海灘</a> — 名護南邊，車程更短</li>
+              </ul>
             </div>
           </div>
         </div>
         <div class="slot">
-          <div class="time">11:30–13:15</div>
+          <div class="time">11:15–13:00</div>
           <div>
-            <p class="place-name">午餐｜恩納海岸餐廳（擇一有停車場的店）</p>
-            <div class="meta">
-              <div><b>備案</b><span>道の駅許田フードコート（若想省事回北一點）</span></div>
-              <div><b>Mapcode</b><span class="mapcode">206 476 708*78</span></div>
-              <div><b>預算</b><span>約 ¥1,000–2,000／人</span></div>
+            <p class="place-name">午餐首選｜シーサイドドライブイン</p>
+            <div class="food-card">
+              <p class="title">推薦菜</p>
+              <div class="dishes">
+                <span class="dish">元祖牛尾肉煮込み</span>
+                <span class="dish">シーサイドサンド</span>
+                <span class="dish">マッシュルームスープ</span>
+                <span class="dish">フライライス</span>
+              </div>
             </div>
-            <p class="note">優先選「門口可停車、不用走海灘」的店。可用 Google 搜「恩納村 ランチ 駐車場」看當日評價。</p>
+            <div class="meta">
+              <div><b>地址</b><span>恩納村字仲泊885</span></div>
+              <div><b>電話</b><span>098-964-2272</span></div>
+              <div><b>時間</b><span>約 08:00–24:00（以現場為準）</span></div>
+              <div><b>為何選</b><span>週四可開；海景老店；有停車場</span></div>
+            </div>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%82%A4%E3%83%B3+%E6%81%A9%E7%B4%8D&hl=zh-TW&z=15&output=embed"></iframe>
+            </div>
+            <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%82%A4%E3%83%B3+%E6%81%A9%E7%B4%8D%E6%9D%91&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%82%A4%E3%83%B3+%E6%81%A9%E7%B4%8D" target="_blank" rel="noopener">Google 店家頁</a>
+            </div>
+            <div class="alt-box">
+              <h4>午餐備選（週四可用）</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%BF%E3%82%B3%E3%83%A9%E3%82%A4%E3%82%B9cafe+%E3%81%8D%E3%81%98%E3%82%80%E3%81%AA%E3%81%81+%E6%81%A9%E7%B4%8D&travelmode=driving" target="_blank" rel="noopener">タコライス cafe きじむなぁ 恩納</a> — 推薦：<strong>オムタコ</strong>、經典塔可飯</li>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&travelmode=driving" target="_blank" rel="noopener">道の駅許田</a> — 沖繩そば／牛排／塔可；順便買菜</li>
+                <li class="muted">なかむらそば（アーサそば）很有名，但<strong>週四公休</strong>，今天不要排。</li>
+              </ul>
+            </div>
           </div>
         </div>
         <div class="slot">
-          <div class="time">13:45–15:30</div>
+          <div class="time">13:40–15:30</div>
           <div>
-            <p class="place-name">B｜真栄田岬（真榮田岬／青之洞窟上方展望）</p>
+            <p class="place-name">B｜真栄田岬（展望台看海）</p>
             <div class="meta">
-              <div><b>地址</b><span>沖縄県国頭郡恩納村真栄田469-1</span></div>
+              <div><b>地址</b><span>恩納村真栄田469-1</span></div>
               <div><b>Mapcode</b><span class="mapcode">206 062 685</span></div>
+              <div><b>停車</b><span>約 ¥100／時</span></div>
               <div><b>電話</b><span>098-982-5339</span></div>
-              <div><b>停車</b><span>有料（普通車約 ¥100／時）· 約 07:00–18:00</span></div>
-              <div><b>車程</b><span>萬座毛 → 約 20–25 分</span></div>
             </div>
-            <p class="note">岩岸＋透藍海水。<strong>外婆只在停車場／展望台看海</strong>，不要下階梯去海邊或進青之洞窟。年輕人可短走遊步道，控制時間。</p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E7%9C%9F%E6%A0%84%E7%94%B0%E5%B2%AC&hl=zh-TW&z=15&output=embed"></iframe>
+            </div>
+            <p class="note"><strong>只在停車場／展望台</strong>看岩岸與藍海。不要下階梯去青之洞窟海邊。</p>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E7%9C%9F%E6%A0%84%E7%94%B0%E5%B2%AC" target="_blank" rel="noopener">Google 地圖</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E7%9C%9F%E6%A0%84%E7%94%B0%E5%B2%AC&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
               <a class="chip" href="https://maedamisaki.jp/" target="_blank" rel="noopener">官網</a>
             </div>
-          </div>
-        </div>
-        <div class="slot">
-          <div class="time">16:30–17:30</div>
-          <div>
-            <p class="place-name">回名護 · 自煮／AEON 補貨</p>
-            <p class="note">備案：若下雨，B 改 AEON 名護室內逛街採買。</p>
+            <div class="alt-box">
+              <h4>備選 B</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88&travelmode=driving" target="_blank" rel="noopener">琉球村</a> — 文化園區，走路偏多，外婆宜少走／坐車等</li>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&travelmode=driving" target="_blank" rel="noopener">AEON 名護</a> — 雨天／太累就改逛街採買</li>
+                <li>ナゴパイナップルパーク／Neo Park — 想輕鬆坐車逛的備案</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -582,8 +505,8 @@
     <!-- DAY 18 -->
     <article class="day" id="d18">
       <header class="day-head">
-        <p class="date">12/18（五）海邊 + 購物日</p>
-        <p class="summary">名護看海／大榕樹 → 名護曲午餐 → 北谷美國村逛街 → 回名護打包</p>
+        <p class="date">12/18（五）海邊 + 美國村購物</p>
+        <p class="summary">名護看海／榕樹 → 名護曲 → 北谷美國村 → 回名護打包</p>
         <div class="badge-row">
           <span class="badge home">住名護</span>
           <span class="badge">自然 + 購物</span>
@@ -591,24 +514,26 @@
       </header>
       <div class="day-body">
         <div class="slot">
-          <div class="time">09:00</div>
-          <div>
-            <p class="place-name">Airbnb 出發</p>
-          </div>
-        </div>
-        <div class="slot">
           <div class="time">09:20–10:40</div>
           <div>
-            <p class="place-name">A｜21世紀の森ビーチ → 顺路ひんぷんガジュマル</p>
+            <p class="place-name">A｜21世紀の森ビーチ → ひんぷんガジュマル</p>
             <div class="meta">
-              <div><b>海灘</b><span>名護市宮里2-2-1 · Mapcode <span class="mapcode">206 626 415*62</span></span></div>
-              <div><b>榕樹</b><span>名護市大東1-1（免費）</span></div>
-              <div><b>車程</b><span>住宿附近，各約 10–15 分</span></div>
+              <div><b>海灘 Mapcode</b><span class="mapcode">206 626 415*62</span></div>
+              <div><b>榕樹</b><span>名護市大東1-1</span></div>
             </div>
-            <p class="note">先車旁看海，再停榕樹短拍。兩站都短，留給下午購物。</p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=21%E4%B8%96%E7%B4%80%E3%81%AE%E6%A3%AE%E3%83%93%E3%83%BC%E3%83%81&hl=zh-TW&z=14&output=embed"></iframe>
+            </div>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=21%E4%B8%96%E7%B4%80%E3%81%AE%E6%A3%AE%E3%83%93%E3%83%BC%E3%83%81" target="_blank" rel="noopener">海灘地圖</a>
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%82%93%E3%81%B7%E3%82%93%E3%82%AC%E3%82%B8%E3%83%A5%E3%83%9E%E3%83%AB+%E5%90%8D%E8%AD%B7" target="_blank" rel="noopener">榕樹地圖</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=21%E4%B8%96%E7%B4%80%E3%81%AE%E6%A3%AE%E3%83%93%E3%83%BC%E3%83%81&travelmode=driving" target="_blank" rel="noopener">導航海灘</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E3%81%B2%E3%82%93%E3%81%B7%E3%82%93%E3%82%AC%E3%82%B8%E3%83%A5%E3%83%9E%E3%83%AB+%E5%90%8D%E8%AD%B7&travelmode=driving" target="_blank" rel="noopener">導航榕樹</a>
+            </div>
+            <div class="alt-box">
+              <h4>備選 A</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E5%90%8D%E8%AD%B7%E5%B8%82%E6%B0%91%E3%83%93%E3%83%BC%E3%83%81&travelmode=driving" target="_blank" rel="noopener">名護市民海灘</a></li>
+                <li>直接晚點出門，把時間留給美國村</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -616,39 +541,72 @@
           <div class="time">11:30–13:15</div>
           <div>
             <p class="place-name">午餐｜名護曲レストラン</p>
+            <div class="food-card">
+              <p class="title">推薦菜</p>
+              <div class="dishes">
+                <span class="dish">スペシャル名護曲そば</span>
+                <span class="dish">ソーキそば</span>
+                <span class="dish">ゴーヤーチャンプルー定食</span>
+                <span class="dish">テビチ煮つけ定食</span>
+              </div>
+            </div>
             <div class="meta">
-              <div><b>地址</b><span>〒905-0022 沖縄県名護市世冨慶574</span></div>
+              <div><b>地址</b><span>名護市世冨慶574</span></div>
               <div><b>Mapcode</b><span class="mapcode">206 568 305*68</span></div>
               <div><b>電話</b><span>050-5484-5602</span></div>
-              <div><b>停車</b><span>專用約 50 台</span></div>
-              <div><b>推薦</b><span>ソーキそば、定食</span></div>
-              <div><b>預算</b><span>約 ¥800–1,500／人</span></div>
+              <div><b>停車</b><span>約 50 台</span></div>
+            </div>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E5%90%8D%E8%AD%B7%E6%9B%B2%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3&hl=zh-TW&z=15&output=embed"></iframe>
             </div>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E8%AD%B7%E6%9B%B2%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener">Google 地圖</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E5%90%8D%E8%AD%B7%E6%9B%B2%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E8%AD%B7%E6%9B%B2%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener">Google 店家頁</a>
+            </div>
+            <div class="alt-box">
+              <h4>午餐備選</h4>
+              <ul>
+                <li>道の駅許田フードコート</li>
+                <li>到美國村再吃（較晚午餐）</li>
+              </ul>
             </div>
           </div>
         </div>
         <div class="slot">
           <div class="time">14:00–17:00</div>
           <div>
-            <p class="place-name">B｜美浜アメリカンビレッジ（北谷美國村）</p>
+            <p class="place-name">B｜美浜アメリカンビレッジ</p>
             <div class="meta">
               <div><b>Mapcode</b><span class="mapcode">33 526 452*52</span></div>
-              <div><b>車程</b><span>名護 → 約 50–65 分；回名護再約 1 小時</span></div>
-              <div><b>停車</b><span>園區多處停車場（部分收費）</span></div>
+              <div><b>車程</b><span>名護約 50–65 分；回程約 1 小時</span></div>
             </div>
-            <p class="note">海邊＋逛街。車停靠近想逛的那一側，<strong>不要走完整個園區</strong>。外婆可坐咖啡店等。若太累：改 AEON 名護採買搬家食材。</p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E7%BE%8E%E6%B5%9C%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E3%83%B3%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8&hl=zh-TW&z=15&output=embed"></iframe>
+            </div>
+            <p class="note">海邊＋逛街。車停靠近要逛的區塊，不要走完全園。外婆坐咖啡店等即可。</p>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E6%B5%9C%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E3%83%B3%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8" target="_blank" rel="noopener">Google 地圖</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E7%BE%8E%E6%B5%9C%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E3%83%B3%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Mihama+American+Village" target="_blank" rel="noopener">在地圖開啟</a>
             </div>
-          </div>
-        </div>
-        <div class="slot">
-          <div class="time">18:00–</div>
-          <div>
-            <p class="place-name">回名護 · 打包明天搬家</p>
-            <p class="note">回程偏晚屬正常；明早 09:00 退房。</p>
+            <div class="food-card">
+              <p class="title">美國村可順吃（點心／早晚餐）</p>
+              <div class="dishes">
+                <span class="dish">タコライス</span>
+                <span class="dish">Burger</span>
+                <span class="dish">ブルーシール冰淇淋</span>
+              </div>
+              <div class="links" style="margin-top:.4rem">
+                <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%83%BC%E3%82%AF%E5%A4%AA%E9%99%BD%E5%A5%B3+%E5%8C%97%E8%B0%B7" target="_blank" rel="noopener">豬肉蛋飯糰 北谷</a>
+              </div>
+            </div>
+            <div class="alt-box">
+              <h4>備選 B（購物／風景）</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%83%E3%83%88%E3%83%93%E3%83%BC%E3%83%81+%E5%8C%97%E8%B0%B7&travelmode=driving" target="_blank" rel="noopener">北谷 Sunset Beach</a> — 逛街累了看夕陽</li>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&travelmode=driving" target="_blank" rel="noopener">AEON 名護</a> — 不想跑北谷時</li>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC&travelmode=driving" target="_blank" rel="noopener">あしびなー Outlet</a> — 較遠，通常留給 23 日更順</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -657,75 +615,88 @@
     <!-- DAY 19 -->
     <article class="day" id="d19">
       <header class="day-head">
-        <p class="date">12/19（六）搬家日 · 名護 → 讀谷</p>
-        <p class="summary">西海岸南下 → 御菓子御殿午餐／伴手禮 → 殘波岬岩岸 → 讀谷入住</p>
+        <p class="date">12/19（六）搬家日</p>
+        <p class="summary">名護退房 → 御菓子御殿 → 殘波岬岩岸 → 讀谷入住</p>
         <div class="badge-row">
-          <span class="badge home">名護退房 → 讀谷入住</span>
-          <span class="badge warn">行李一次上車</span>
-          <span class="badge ok">岩岸風景</span>
+          <span class="badge home">換住讀谷</span>
+          <span class="badge ok">岩岸 + 伴手禮</span>
         </div>
       </header>
       <div class="day-body">
         <div class="slot">
           <div class="time">09:00</div>
           <div>
-            <p class="place-name">名護 Airbnb 退房出發</p>
-            <p class="note">檢查瓦斯、冷氣、垃圾規則。萬座毛已在 17 日去過；今日走國道 58 南下，導航設「御菓子御殿 読谷」。</p>
-          </div>
-        </div>
-        <div class="slot">
-          <div class="time">09:15–11:00</div>
-          <div>
-            <p class="place-name">A｜西海岸開車風景（彈性短停）</p>
-            <p class="note">可依心情在路邊展望／咖啡短停 1 次（控制 20 分內）。不強迫下車。目標約 11:00 前後到讀谷午餐。</p>
+            <p class="place-name">退房出發</p>
+            <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&origin=445+Yofuke+Nago&destination=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7&travelmode=driving" target="_blank" rel="noopener">名護→御菓子御殿</a>
+            </div>
           </div>
         </div>
         <div class="slot">
           <div class="time">11:15–13:30</div>
           <div>
-            <p class="place-name">午餐｜御菓子御殿 読谷本店 · 花笠食堂</p>
-            <div class="meta">
-              <div><b>地址</b><span>〒904-0328 沖縄県読谷村字宇座657-1</span></div>
-              <div><b>Mapcode</b><span class="mapcode">1005 656 406*25</span></div>
-              <div><b>電話</b><span>098-958-7333</span></div>
-              <div><b>食堂</b><span>午餐 11:00–15:30（L.O. 15:00）</span></div>
-              <div><b>商店</b><span>約 09:00–19:00／20:00（以現場為準）</span></div>
-              <div><b>公休</b><span>花笠食堂週四休（今日六有開）</span></div>
-              <div><b>車程</b><span>名護 → 讀谷約 50–70 分（含短停）</span></div>
+            <p class="place-name">午餐｜御菓子御殿・花笠食堂</p>
+            <div class="food-card">
+              <p class="title">推薦菜／伴手禮</p>
+              <div class="dishes">
+                <span class="dish">紅いもタルト</span>
+                <span class="dish">沖縄そば</span>
+                <span class="dish">ゴーヤーチャンプルー</span>
+                <span class="dish">紅芋甜點試吃</span>
+              </div>
             </div>
-            <p class="note">先吃飯再逛紅芋塔工廠／伴手禮（也算輕量購物）。停車就在門口，適合外婆。</p>
+            <div class="meta">
+              <div><b>地址</b><span>読谷村字宇座657-1</span></div>
+              <div><b>Mapcode</b><span class="mapcode">1005 656 406*25</span></div>
+              <div><b>食堂</b><span>11:00–15:30（L.O.15:00）</span></div>
+              <div><b>電話</b><span>098-958-7333</span></div>
+            </div>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97&hl=zh-TW&z=15&output=embed"></iframe>
+            </div>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7" target="_blank" rel="noopener">Google 地圖</a>
-              <a class="chip" href="https://www.okashigoten.co.jp/" target="_blank" rel="noopener">官網</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">Google 店家頁</a>
+            </div>
+            <div class="alt-box">
+              <h4>午餐備選</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF&travelmode=driving" target="_blank" rel="noopener">座喜味茶房</a> — 沖繩そば（離新住宿近）</li>
+                <li>先入住再找讀谷餐廳</li>
+              </ul>
             </div>
           </div>
         </div>
         <div class="slot">
           <div class="time">14:00–15:00</div>
           <div>
-            <p class="place-name">B｜残波岬公園（短停）</p>
+            <p class="place-name">B｜残波岬公園</p>
             <div class="meta">
-              <div><b>地址</b><span>沖縄県読谷村字宇座1861</span></div>
               <div><b>Mapcode</b><span class="mapcode">1005 685 378*55</span></div>
-              <div><b>門票</b><span>公園免費（燈塔另計，不上）</span></div>
-              <div><b>停車</b><span>免費</span></div>
-              <div><b>車程</b><span>御菓子御殿 → 約 10–15 分</span></div>
+              <div><b>重點</b><span>大獅子＋海岸岩壁展望 · 不上燈塔</span></div>
             </div>
-            <p class="note">拍<strong>殘波大獅子</strong>＋海岸展望即可。<strong>不上燈塔 99 階。</strong></p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E6%AE%8B%E6%B3%A2%E5%B2%AC&hl=zh-TW&z=14&output=embed"></iframe>
+            </div>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E6%AE%8B%E6%B3%A2%E5%B2%AC" target="_blank" rel="noopener">Google 地圖</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E6%AE%8B%E6%B3%A2%E5%B2%AC%E5%85%AC%E5%9C%92&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+            </div>
+            <div class="alt-box">
+              <h4>備選 B</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81&travelmode=driving" target="_blank" rel="noopener">ニライビーチ</a> — 看海為主</li>
+                <li>直接去讀谷 Airbnb 休息</li>
+              </ul>
             </div>
           </div>
         </div>
         <div class="slot">
-          <div class="time">15:30–16:30</div>
+          <div class="time">15:30–</div>
           <div>
-            <p class="place-name">抵達讀谷 Airbnb 入住</p>
-            <div class="meta">
-              <div><b>地址</b><span>2753-194 Zakimi, A-21 Yomitan, Okinawa 904-0301</span></div>
-              <div><b>車程</b><span>殘波 → 約 15 分</span></div>
+            <p class="place-name">讀谷 Airbnb 入住</p>
+            <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=2753-194+Zakimi,+Yomitan&travelmode=driving" target="_blank" rel="noopener">導航到住宿</a>
             </div>
-            <p class="note">入住後休息。若還缺食材，晚上去<strong>MaxValu 座喜味</strong>（見超市區）。</p>
           </div>
         </div>
       </div>
@@ -734,35 +705,34 @@
     <!-- DAY 20 -->
     <article class="day" id="d20">
       <header class="day-head">
-        <p class="date">12/20（日）讀谷 · BBQ 準備日</p>
-        <p class="summary">陶器之里短逛 → 海人食堂 → 超市買 BBQ → <strong>15:00 前回住</strong></p>
+        <p class="date">12/20（日）BBQ 準備日</p>
+        <p class="summary">陶器之里 → 海人食堂 → 超市 → <strong>15:00 前回住</strong></p>
         <div class="badge-row">
           <span class="badge home">住讀谷</span>
-          <span class="badge warn">今晚大型 BBQ · 提早回家</span>
+          <span class="badge warn">今晚大型 BBQ</span>
         </div>
       </header>
       <div class="day-body">
-        <div class="slot">
-          <div class="time">09:00</div>
-          <div>
-            <p class="place-name">Airbnb 出發</p>
-            <p class="note">今天壓縮行程，下午要備料、生火、接待。</p>
-          </div>
-        </div>
         <div class="slot">
           <div class="time">09:15–10:45</div>
           <div>
             <p class="place-name">A｜やちむんの里（陶器之里）</p>
             <div class="meta">
-              <div><b>地址</b><span>沖縄県読谷村字座喜味2653-1 一帶</span></div>
               <div><b>Mapcode</b><span class="mapcode">33 855 411*84</span></div>
-              <div><b>時間</b><span>工房多為白天營業；不少週二休</span></div>
-              <div><b>停車</b><span>入口免費停車場</span></div>
-              <div><b>車程</b><span>從 Airbnb 約 5–10 分</span></div>
+              <div><b>玩法</b><span>只逛入口最近 1–2 間</span></div>
             </div>
-            <p class="note"><strong>只逛停車場旁 1–2 間工房</strong>，不深入石板路。年輕人可多看；外婆可坐車上等。</p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E3%82%84%E3%81%A1%E3%82%80%E3%82%93%E3%81%AE%E9%87%8C+%E8%AA%AD%E8%B0%B7&hl=zh-TW&z=15&output=embed"></iframe>
+            </div>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E3%82%84%E3%81%A1%E3%82%80%E3%82%93%E3%81%AE%E9%87%8C+%E8%AA%AD%E8%B0%B7" target="_blank" rel="noopener">Google 地圖</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%84%E3%81%A1%E3%82%80%E3%82%93%E3%81%AE%E9%87%8C&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+            </div>
+            <div class="alt-box">
+              <h4>備選 A</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=Gala+%E9%9D%92%E3%81%84%E6%B5%B7&travelmode=driving" target="_blank" rel="noopener">Gala 青い海</a> — 玻璃／鹽主題，室內成分多</li>
+                <li>睡晚一點，直接去海人食堂</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -770,44 +740,65 @@
           <div class="time">11:15–13:00</div>
           <div>
             <p class="place-name">午餐｜海人食堂（都屋漁港）</p>
+            <div class="food-card">
+              <p class="title">推薦菜</p>
+              <div class="dishes">
+                <span class="dish">海人丼</span>
+                <span class="dish">炸鮪魚墨魚汁咖哩飯</span>
+                <span class="dish">生魚片盛合</span>
+                <span class="dish">海ぶどう</span>
+              </div>
+            </div>
             <div class="meta">
-              <div><b>地址</b><span>沖縄県読谷村字都屋33</span></div>
+              <div><b>地址</b><span>読谷村字都屋33</span></div>
               <div><b>Mapcode</b><span class="mapcode">33 792 300</span></div>
               <div><b>電話</b><span>098-956-1640</span></div>
-              <div><b>時間</b><span>11:00–16:00（以現場為準）</span></div>
-              <div><b>推薦</b><span>海人丼、炸鮪魚墨魚汁咖哩飯、生魚片</span></div>
-              <div><b>預算</b><span>約 ¥1,300–2,000／人</span></div>
-              <div><b>車程</b><span>陶器之里 → 約 10–15 分</span></div>
+              <div><b>時間</b><span>約 11:00–16:00</span></div>
             </div>
-            <p class="note">人氣店，建議 <strong>11:00–11:15 到</strong> 減少排隊。二樓用餐；留意樓梯，可讓外婆慢慢上或留人陪同。</p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E6%B5%B7%E4%BA%BA%E9%A3%9F%E5%A0%82+%E9%83%BD%E5%B1%8B&hl=zh-TW&z=15&output=embed"></iframe>
+            </div>
+            <p class="note">建議 11:00–11:15 到。二樓有樓梯，陪外婆慢慢上。</p>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E4%BA%BA%E9%A3%9F%E5%A0%82+%E9%83%BD%E5%B1%8B" target="_blank" rel="noopener">Google 地圖</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E6%B5%B7%E4%BA%BA%E9%A3%9F%E5%A0%82+%E8%AA%AD%E8%B0%B7&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E4%BA%BA%E9%A3%9F%E5%A0%82+%E9%83%BD%E5%B1%8B" target="_blank" rel="noopener">Google 店家頁</a>
+            </div>
+            <div class="alt-box">
+              <h4>午餐備選</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E6%B5%9C%E8%BE%BA%E3%81%AE%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3+%E3%82%82%E3%82%81%E3%82%93%E3%81%B0%E3%82%8B&travelmode=driving" target="_blank" rel="noopener">浜辺のキッチン もめんばる</a> — 海景；推薦あぐー黑酢酢豚（建議訂位）</li>
+                <li>座喜味茶房 — 沖繩そば</li>
+              </ul>
             </div>
           </div>
         </div>
         <div class="slot">
-          <div class="time">13:20–14:20</div>
+          <div class="time">13:20–14:30</div>
           <div>
-            <p class="place-name">BBQ 採買｜マックスバリュ座喜味店</p>
+            <p class="place-name">BBQ 採買｜マックスバリュ座喜味</p>
             <div class="meta">
-              <div><b>地址</b><span>〒904-0321 沖縄県中頭郡読谷村字上地205-1</span></div>
               <div><b>Mapcode</b><span class="mapcode">33 823 857*36</span></div>
-              <div><b>電話</b><span>098-923-3027</span></div>
               <div><b>時間</b><span>24 小時</span></div>
-              <div><b>停車</b><span>約 183 台</span></div>
-              <div><b>車程</b><span>都屋 → 座喜味一帶約 10–15 分</span></div>
+              <div><b>買什麼</b><span>肉、菜、飲料、炭、鋁箔、免洗餐具、冰</span></div>
             </div>
-            <p class="note">買肉、蔬菜、飲料、木炭／點火用品、鋁箔、免洗餐具、冰塊。一次買齊，避免晚上再出門。</p>
             <div class="links">
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3" target="_blank" rel="noopener">Google 地圖</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+            </div>
+            <div class="alt-box">
+              <h4>超市備選</h4>
+              <ul>
+                <li>サンエー V21 楚辺店</li>
+              </ul>
             </div>
           </div>
         </div>
         <div class="slot">
           <div class="time">15:00</div>
           <div>
-            <p class="place-name">回讀谷 Airbnb · 開始準備 BBQ</p>
-            <p class="note"><strong>目標 15:00 前到家。</strong>醃肉、洗菜、擺桌、確認烤架與滅火／用水。今晚不排其他景點。</p>
+            <p class="place-name">回住準備 BBQ</p>
+            <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=2753-194+Zakimi,+Yomitan&travelmode=driving" target="_blank" rel="noopener">導航回家</a>
+            </div>
           </div>
         </div>
       </div>
@@ -816,11 +807,10 @@
     <!-- DAY 21 -->
     <article class="day" id="d21">
       <header class="day-head">
-        <p class="date">12/21（一）婚禮相關 · 水族館日</p>
-        <p class="summary">與親戚同行：美麗海水族館 · 註冊／POKIN（細節依表哥安排）</p>
+        <p class="date">12/21（一）婚禮／水族館</p>
+        <p class="summary">依表哥通知 · 美麗海水族館 · 註冊／POKIN</p>
         <div class="badge-row">
           <span class="badge home">住讀谷</span>
-          <span class="badge">跟婚禮行程走</span>
           <span class="badge ok">務必借輪椅</span>
         </div>
       </header>
@@ -828,29 +818,27 @@
         <div class="slot">
           <div class="time">依通知</div>
           <div>
-            <p class="place-name">沖縄美ら海水族館（美麗海）</p>
+            <p class="place-name">沖縄美ら海水族館</p>
             <div class="meta">
-              <div><b>地址</b><span>〒905-0206 沖縄県国頭郡本部町石川424（海洋博公園內）</span></div>
-              <div><b>導航</b><span>搜尋「海洋博公園」或「沖縄美ら海水族館」</span></div>
-              <div><b>時間</b><span>通常 08:30–18:30（最終入場約 17:30）</span></div>
-              <div><b>門票</b><span>大人約 ¥2,180（持身障手帳本人＋1 名陪同可能免費，以官網為準）</span></div>
-              <div><b>車程</b><span>讀谷 → 約 70–90 分；名護方向約 30–40 分</span></div>
+              <div><b>地址</b><span>本部町石川424（海洋博公園）</span></div>
+              <div><b>導航關鍵字</b><span>海洋博公園／美ら海水族館</span></div>
+              <div><b>車程</b><span>讀谷約 70–90 分</span></div>
             </div>
-            <p class="note">
-              <strong>無障礙重點：</strong>P7 立體停車場 1F 等處可借輪椅／電動輪椅（先到先得）。館內有電梯。建議路線：黑潮大水槽 → 坐著休息 → 海豚秀（坐看）→ 提早離開。<br />
-              停車場免費但可能需短距步行；盡量停靠近水族館入口的車位／詢問無障礙車位。
-            </p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E6%B2%96%E7%B8%84%E7%BE%8E%E3%82%89%E6%B5%B7%E6%B0%B4%E6%97%8F%E9%A4%A8&hl=zh-TW&z=14&output=embed"></iframe>
+            </div>
+            <p class="note">P7 可借輪椅。路線：黑潮大水槽 → 休息 → 海豚秀（坐看）→ 離開。</p>
             <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E6%B2%96%E7%B8%84%E7%BE%8E%E3%82%89%E6%B5%B7%E6%B0%B4%E6%97%8F%E9%A4%A8&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
               <a class="chip" href="https://churaumi.okinawa/" target="_blank" rel="noopener">官網</a>
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E7%BE%8E%E3%82%89%E6%B5%B7%E6%B0%B4%E6%97%8F%E9%A4%A8" target="_blank" rel="noopener">Google 地圖</a>
             </div>
-          </div>
-        </div>
-        <div class="slot">
-          <div class="time">依通知</div>
-          <div>
-            <p class="place-name">註冊／POKIN 等婚禮行程</p>
-            <p class="note">日曆標記「註冊」「POKIN」。集合時間、服裝、是否用餐以表哥通知為準。這天以婚禮行程優先，不另加景點。</p>
+            <div class="alt-box">
+              <h4>若不同行水族館</h4>
+              <ul>
+                <li>海洋博公園內只看海豚秀／海面</li>
+                <li>備瀨福木林（走路長，外婆慎選）</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -859,8 +847,8 @@
     <!-- DAY 22 -->
     <article class="day" id="d22">
       <header class="day-head">
-        <p class="date">12/22（二）婚禮行禮日</p>
-        <p class="summary">全日配合婚禮 · 不住遠門</p>
+        <p class="date">12/22（二）婚禮行禮</p>
+        <p class="summary">全日配合婚禮 · 場地待表哥通知後可補進導航</p>
         <div class="badge-row">
           <span class="badge home">住讀谷</span>
           <span class="badge warn">行禮</span>
@@ -870,15 +858,15 @@
         <div class="slot">
           <div class="time">全日</div>
           <div>
-            <p class="place-name">婚禮行禮／宴會</p>
-            <p class="note">出發時間、場地、是否需要正裝，請在出發前向表哥確認並寫在手機備忘錄。建議前一晚加滿油、準備外婆常備藥與輕便外套。</p>
-          </div>
-        </div>
-        <div class="slot">
-          <div class="time">結束後</div>
-          <div>
-            <p class="place-name">回讀谷 Airbnb 休息</p>
-            <p class="note">明天要還車趕飛機，今晚早點睡、先整理一半行李。</p>
+            <p class="place-name">婚禮行程</p>
+            <p class="note">請把場地地址傳給全家，用 Google Maps 分享「導航至此」。前一晚加滿油、備外婆藥物與外套。</p>
+            <div class="alt-box">
+              <h4>空檔備選（僅在時間許可）</h4>
+              <ul>
+                <li>讀谷住宿附近短休息</li>
+                <li>MaxValu 補水與零食</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -887,159 +875,123 @@
     <!-- DAY 23 -->
     <article class="day" id="d23">
       <header class="day-head">
-        <p class="date">12/23（三）回程日</p>
-        <p class="summary">退房 → 可選あしびなー Outlet → 還車 → HX657 <strong>16:20</strong> 起飛</p>
+        <p class="date">12/23（三）回程</p>
+        <p class="summary">退房 → あしびなー Outlet → 還車 → HX657 <strong>16:20</strong></p>
         <div class="badge-row">
-          <span class="badge">HX657 那霸 16:20 飛</span>
-          <span class="badge warn">建議 14:00–14:20 到機場</span>
+          <span class="badge">HX657 16:20 飛</span>
+          <span class="badge warn">約 14:00–14:20 到機場</span>
         </div>
       </header>
       <div class="day-body">
         <div class="slot">
-          <div class="time">09:00–10:00</div>
+          <div class="time">09:00</div>
           <div>
-            <p class="place-name">讀谷 Airbnb 退房</p>
-            <p class="note">行李箱一次上車。可先在 MaxValu 買機場零食／水。</p>
-          </div>
-        </div>
-        <div class="slot">
-          <div class="time">10:00–12:00</div>
-          <div>
-            <p class="place-name">開往豊崎（TOMITON／Outlet）</p>
-            <div class="meta">
-              <div><b>車程</b><span>讀谷 → 豊崎約 60–90 分</span></div>
-              <div><b>目標</b><span>約 12:00 前後到 Outlet／還車區</span></div>
+            <p class="place-name">讀谷退房南下</p>
+            <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&origin=2753-194+Zakimi+Yomitan&destination=%E6%B2%96%E7%B8%84%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC&travelmode=driving" target="_blank" rel="noopener">讀谷→あしびなー</a>
             </div>
-            <p class="note">還車前加滿油（依合約）。</p>
           </div>
         </div>
         <div class="slot">
           <div class="time">12:00–13:30</div>
           <div>
-            <p class="place-name">可選｜沖縄アウトレットモールあしびなー</p>
+            <p class="place-name">沖縄アウトレットモールあしびなー</p>
             <div class="meta">
-              <div><b>地址</b><span>〒901-0225 沖縄県豊見城市豊崎1-188</span></div>
+              <div><b>地址</b><span>豊崎1-188</span></div>
               <div><b>Mapcode</b><span class="mapcode">232 544 541*15</span></div>
               <div><b>時間</b><span>10:00–20:00</span></div>
-              <div><b>停車</b><span>免費約 1,000 台</span></div>
-              <div><b>與租車</b><span>就在 COLDIO／TOMITON 旁邊</span></div>
             </div>
-            <p class="note">最後採買／午餐的好時機。控制在 13:30 前結束，去還車。外婆可坐休息區等。</p>
+            <div class="map-frame">
+              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC&hl=zh-TW&z=15&output=embed"></iframe>
+            </div>
+            <div class="food-card">
+              <p class="title">Outlet 內可簡單吃</p>
+              <div class="dishes">
+                <span class="dish">各品牌午餐</span>
+                <span class="dish">フードテラス</span>
+              </div>
+            </div>
             <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E6%B2%96%E7%B8%84%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
               <a class="chip" href="https://www.ashibinaa.com/" target="_blank" rel="noopener">官網</a>
-              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%96%E7%B8%84%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC" target="_blank" rel="noopener">Google 地圖</a>
+            </div>
+            <div class="alt-box">
+              <h4>備選</h4>
+              <ul>
+                <li>不想逛街：直接還車，機場內用餐／買伴手禮</li>
+                <li>還車前記得依合約加油</li>
+              </ul>
             </div>
           </div>
         </div>
         <div class="slot">
-          <div class="time">13:30–14:00</div>
+          <div class="time">13:30–14:20</div>
           <div>
-            <p class="place-name">COLDIO 還車 → 免費接送機場</p>
-            <div class="meta">
-              <div><b>地址</b><span>豊見城市豊崎1-411 TOMITON 1F</span></div>
-              <div><b>確認號</b><span>r87332340</span></div>
+            <p class="place-name">COLDIO 還車 → 接送機場</p>
+            <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E8%B1%8A%E5%B4%8E1-411+TOMITON&travelmode=driving" target="_blank" rel="noopener">導航還車點</a>
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E9%82%A3%E9%9C%B8%E7%A9%BA%E6%B8%AF&travelmode=driving" target="_blank" rel="noopener">導航機場</a>
             </div>
-            <p class="note">現場跟職員說要送機場。國際線建議起飛前約 2 小時到航廈 → <strong>約 14:00–14:20 進機場</strong>。</p>
           </div>
         </div>
         <div class="slot">
           <div class="time">16:20</div>
           <div>
-            <p class="place-name">HX657 起飛（那霸 → 香港）</p>
-            <div class="meta">
-              <div><b>起飛</b><span>那霸 16:20（JST）</span></div>
-              <div><b>抵達</b><span>香港約 18:35（HKT）</span></div>
-              <div><b>飛時</b><span>約 3 小時 15 分</span></div>
-            </div>
-            <p class="note">日曆「TO1600」接近起飛時段；正式時刻表為 <strong>16:20</strong>。出發前請再跟航空公司／App 確認。</p>
+            <p class="place-name">HX657 起飛 → 香港約 18:35</p>
+            <p class="note">出發前再用航空 App 確認閘口與是否延誤。</p>
           </div>
         </div>
       </div>
     </article>
 
-    <section class="section card">
-      <h2>逛街／Outlet 選項</h2>
-      <ul class="checklist">
-        <li><strong>あしびなー Outlet</strong>（豊崎）— 取還車旁邊；建議 <strong>23 日還車前</strong>逛，16 日抵達太趕。</li>
-        <li><strong>北谷美國村</strong> — 安排在 <strong>18 日下午</strong>；海邊＋店舖。</li>
-        <li><strong>御菓子御殿／陶器之里</strong> — 伴手禮型購物（19、20）。</li>
-        <li><strong>AEON 名護／MaxValu 座喜味</strong> — 日常採買＋簡易逛街。</li>
-      </ul>
-    </section>
-
-    <!-- SUPERMARKETS -->
     <section class="section" id="shops">
-      <h2 class="section-title">超市推薦 <span>早晚自煮用</span></h2>
+      <h2 class="section-title">超市與購物</h2>
       <div class="grid-2">
         <article class="card">
-          <h3>名護期間</h3>
-          <p class="place-name">イオン名護店（AEON）</p>
-          <div class="meta">
-            <div><b>地址</b><span>名護市字名護見取川原4472</span></div>
-            <div><b>食品</b><span>約 08:00–23:00</span></div>
-            <div><b>電話</b><span>0980-54-8000</span></div>
-            <div><b>停車</b><span>約 1,400 台</span></div>
-            <div><b>車程</b><span>世冨慶一帶約 10–15 分</span></div>
+          <h3>名護</h3>
+          <p class="place-name">イオン名護店</p>
+          <p class="muted">見取川原4472 · 食品約 08:00–23:00</p>
+          <div class="links">
+            <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
           </div>
-          <p class="note">大型超市，食材最齊，適合 16／17 晚上大採買。</p>
-          <p class="place-name" style="margin-top:.9rem">道の駅許田</p>
-          <p class="note">生鮮、島野菜、便當、伴手禮；不當純超市但很適合補貨。</p>
-          <p class="place-name" style="margin-top:.9rem">マックスバリュなご店（備案）</p>
-          <p class="note">名護市宮里一帶，部分時段較長，可當 AEON 備案。</p>
+          <p class="place-name" style="margin-top:.8rem">道の駅許田</p>
+          <div class="links">
+            <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+          </div>
         </article>
         <article class="card">
-          <h3>讀谷期間</h3>
-          <p class="place-name">マックスバリュ座喜味店 ★首選</p>
-          <div class="meta">
-            <div><b>地址</b><span>読谷村字上地205-1</span></div>
-            <div><b>Mapcode</b><span class="mapcode">33 823 857*36</span></div>
-            <div><b>時間</b><span>24 小時</span></div>
-            <div><b>電話</b><span>098-923-3027</span></div>
+          <h3>讀谷</h3>
+          <p class="place-name">マックスバリュ座喜味 ★BBQ</p>
+          <p class="muted">上地205-1 · 24H · <span class="mapcode">33 823 857*36</span></p>
+          <div class="links">
+            <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
           </div>
-          <p class="note">離座喜味 Airbnb 近，<strong>20 日 BBQ 主力採買點</strong>。</p>
-          <p class="place-name" style="margin-top:.9rem">サンエー V21 食品館 楚辺店</p>
-          <div class="meta">
-            <div><b>地址</b><span>読谷村楚辺1279-13</span></div>
-            <div><b>電話</b><span>098-956-3000</span></div>
-            <div><b>時間</b><span>約 09:00–23:00（以現場為準）</span></div>
+          <p class="place-name" style="margin-top:.8rem">サンエー V21 楚辺</p>
+          <div class="links">
+            <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%B5%E3%83%B3%E3%82%A8%E3%83%BCV21+%E6%A5%9A%E8%BE%BA&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
           </div>
-          <p class="note">品項豐富，可當第二選擇。</p>
         </article>
       </div>
     </section>
 
     <section class="section card">
-      <h2>租車／導航小抄</h2>
-      <ul class="checklist">
-        <li>導航優先輸入 <strong>Mapcode</strong>；不行再貼地址或店名。</li>
-        <li>沖繩多為左駕；注意逆向來車與觀光巴士。</li>
-        <li>高速公路：那霸 ↔ 許田 IC 常用；現金／ETC 依車輛為準。</li>
-        <li>加油：還車前依合約加滿；市區／國道 58 加油站多。</li>
-        <li>COLDIO 取車確認號：<strong>r87332340</strong>；機場計程車收據留好報銷（最多 2 台）。</li>
-      </ul>
-    </section>
-
-    <section class="section card">
-      <h2>緊急／實用電話</h2>
+      <h2>實用電話</h2>
       <div class="meta">
         <div><b>報警</b><span>110</span></div>
-        <div><b>救護／消防</b><span>119</span></div>
+        <div><b>急救</b><span>119</span></div>
         <div><b>COLDIO</b><span>050-3815-4823</span></div>
         <div><b>海人食堂</b><span>098-956-1640</span></div>
         <div><b>名護曲</b><span>050-5484-5602</span></div>
         <div><b>御菓子御殿</b><span>098-958-7333</span></div>
       </div>
-      <p class="tiny" style="margin-top:.8rem">營業時間與票價可能變動；出發前可再掃一眼官網或 Google。21–22 日細節以表哥婚禮通知為準。</p>
     </section>
 
-    <p class="footer">沖繩家族行 · 2026.12.16–23 · 此頁可離線收藏或另存 PDF</p>
+    <p class="footer">沖繩家族行 · 更新含備選景點／地圖／一鍵導航／推薦菜</p>
   </main>
 
   <script>
-    // Make mapcodes easy to copy on tap
     document.querySelectorAll('.mapcode').forEach((el) => {
-      el.style.cursor = 'pointer';
-      el.title = '點一下複製 Mapcode';
+      el.title = '點一下複製';
       el.addEventListener('click', async () => {
         const text = el.textContent.trim();
         try {
@@ -1048,7 +1000,7 @@
           el.textContent = '已複製';
           setTimeout(() => { el.textContent = old; }, 900);
         } catch (e) {
-          prompt('複製這個 Mapcode：', text);
+          prompt('複製 Mapcode：', text);
         }
       });
     });
