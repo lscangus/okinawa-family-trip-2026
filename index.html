@@ -1038,6 +1038,39 @@
     .grandma-wc-tip strong { display: block; margin-bottom: .25rem; color: #8a4b1a; }
     .grandma-wc-tip ul { margin: 0; padding-left: 1.1rem; }
     .grandma-wc-tip li { margin: .15rem 0; }
+    .wc-price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: .55rem 0 .35rem;
+      font-size: .78rem;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .wc-price-table th,
+    .wc-price-table td {
+      border: 1px solid #f0d2b8;
+      padding: .35rem .5rem;
+      text-align: left;
+    }
+    .wc-price-table th {
+      background: #fff1e6;
+      color: #8a4b1a;
+      font-weight: 800;
+    }
+    .wc-price-table tr.is-plan td {
+      background: #fff8f0;
+      font-weight: 700;
+      color: var(--sea-deep);
+    }
+    .wc-reserve-row {
+      display: flex; flex-wrap: wrap; gap: .45rem;
+      margin: .55rem 0 .25rem;
+      align-items: center;
+    }
+    .wc-reserve-row .btn-nav {
+      min-height: var(--touch);
+    }
 
     @media print {
       body.view-overview article.day,
@@ -1090,6 +1123,7 @@
 <div class="home-hero-actions no-print">
 <button class="btn btn-primary" id="btn-home-today" type="button">開啟今日</button>
 <button class="btn btn-ghost" id="btn-open-map" type="button">整趟地圖</button>
+<button class="btn btn-ghost" id="btn-open-wc" type="button">輪椅價目／預約</button>
 </div>
 </header>
 <div class="home-toolbar no-print">
@@ -1097,7 +1131,7 @@
 <button aria-pressed="false" class="mode-toggle" id="mode-rain" title="開啟後會改選室內備選，並在地圖更新車程" type="button">雨天模式</button>
 <button aria-pressed="false" class="mode-toggle" id="mode-remind" title="截止前 15 分鐘推播提醒（需允許通知；iPhone/iPad 建議加到主畫面）" type="button">提前提醒</button>
 <p class="remind-hint no-print" data-remind-hint="" hidden="">提醒已開：每個時段／關鍵截止前約 15 分鐘通知。iPhone／iPad 請用 Safari「分享 → 加到主畫面」後從圖示開啟，並允許通知。</p>
-<p class="updated home-updated">最後更新：<strong>2026-12-08 13:55</strong>（香港時間）</p>
+<p class="updated home-updated">最後更新：<strong>2026-12-08 15:12</strong>（香港時間）</p>
 </div>
 <div class="home-days" id="home-days">
 <a class="home-tile" data-home-day="d16" href="#d16">
@@ -1201,31 +1235,84 @@
 <p class="home-section-label">行程天氣一覽</p>
 <div class="week-weather-grid" data-week-wx="">載入中…</div>
 </div>
+<details class="home-drawer" id="wc-rental-drawer">
+<summary>外婆輪椅全部資訊 · 價目 · 預約 · 各地點</summary>
+<div class="home-drawer-body">
+<div class="grandma-wc-tip" id="home-wc-rental" style="margin:0">
+<strong>一、過夜／整趟外借（建議）— 那霸機場</strong>
+<p style="margin:.35rem 0">バリアフリーツアーセンター · 可過夜帶走 · 建議 <b>12/16 取 → 12/23 還</b></p>
+<p class="muted" style="margin:0 0 .45rem;font-size:.78rem">取還：國內線旅客航廈 <b>1F 到達大廳</b>中央電梯對面「しょうがい者・こうれい者観光案内所」。10:00–18:00（16 日 15:20 到可當場取；時間外須事先約且加收）。現金取件時付。手推約 14 kg、可折疊放後備箱。</p>
+<table class="wc-price-table" aria-label="輪椅價目">
+<thead><tr><th>期間</th><th>手推輪椅</th><th>電動 WHILL Model F</th></tr></thead>
+<tbody>
+<tr><td>當日</td><td>¥1,000</td><td>¥5,000</td></tr>
+<tr><td>1 泊 2 日</td><td>¥1,700</td><td>¥10,000</td></tr>
+<tr><td>2 泊 3 日</td><td>¥3,300</td><td>¥15,000</td></tr>
+<tr class="is-plan"><td>3 泊 4 日～約 1 個月（本團）</td><td>¥5,000</td><td>¥20,000 起</td></tr>
+<tr><td>4 泊 5 日（電動）</td><td>—</td><td>¥25,000</td></tr>
+</tbody>
+</table>
+<p class="muted" style="margin:.25rem 0 .45rem;font-size:.78rem">電動價為 2026/4 起。預約至少 <b>3 天前</b>。FAX 098-857-9058 · email jimukyoku@barifuri-okinawa.org</p>
+<div class="wc-reserve-row">
+<a class="btn-nav" href="https://barifuri-okinawa.org/wbfntc/rental-contact/" rel="noopener" target="_blank">網上預約（日文）</a>
+<a class="btn-nav" href="https://barifuri-okinawa.org/wbfnao/booking/" rel="noopener" target="_blank">Reserve（English）</a>
+<a class="btn btn-ghost" href="tel:0988587760">電話 098-858-7760</a>
+</div>
+<p class="muted" style="margin:.55rem 0 .75rem;font-size:.78rem">注意：航廈 3F／航空公司「免費輪椅」只限機場內，不能整趟帶走。</p>
+
+<strong>二、各地當日借用（通常不可過夜帶走）</strong>
+<ul style="margin:.35rem 0 .55rem">
+<li><b>美麗海水族館（21）</b>：P7 立體停車場 1F「車いす・ベビーカー貸出所」免費電動；館內不借；需證件；閉園前 30 分還。<b>不可預約、無網上</b>，先到先得。</li>
+<li><b>Hotel Nikko Alivila（22）</b>：酒店免費借，數量少。<b>無網上</b> — 事前電話 <a href="tel:0989829111">098-982-9111</a>／住宿預約課 <a href="tel:0989829612">098-982-9612</a>。</li>
+<li><b>讀谷役所（21）</b>：窗口免費借（098-982-9201）。</li>
+<li><b>万座毛（17）</b>：活性化設施免費約 3 台，先到先得。</li>
+<li><b>あしびなー（23）</b>：1F Info 免費，先到先得、不可預約。</li>
+<li><b>美國村（18）</b>：園區不免費；北谷町観光情報センター（美浜）¥500／日，電話可約 098-926-4455。</li>
+</ul>
+
+<strong>三、本團行動清單</strong>
+<ul style="margin:.35rem 0 0">
+<li>出發前：網上／電話約機場過夜輪椅（手推約 ¥5,000）</li>
+<li>16 日：出關 → 國內線 1F 案内所取件 → 放租車後備箱</li>
+<li>21 日：可繼續用過夜椅，或另借 P7 免費電動</li>
+<li>22 日：Alivila 另電話預留酒店椅</li>
+<li>23 日：還車後到同一案内所歸還過夜椅，再用航廈內免費椅到閘口</li>
+</ul>
+</div>
+</div>
+</details>
 <details class="home-drawer" id="trip-map-drawer">
 <summary>整趟路線地圖 · 住宿 · 用法 · 外婆原則</summary>
 <div class="home-drawer-body">
 <div class="home-drawer-block" id="overview">
 <h2 class="section-title">整趟路線</h2>
 <div class="route-visual">
-<p class="updated">最後更新：<strong>2026-12-08 13:55</strong>（香港時間）</p>
+<p class="updated">最後更新：<strong>2026-12-08 15:12</strong>（香港時間）</p>
+<p class="muted" style="margin:.2rem 0 .55rem;font-size:.82rem">依日程順序：抵達取車 → 名護 → 西海岸／美國村 → 讀谷 → 水族館／行禮 → Outlet 還車飛回</p>
 <div class="route-track">
-<div class="route-node">那霸機場<small>16 到 / 23 飛</small></div>
+<div class="route-node">那霸機場<small>16 到</small></div>
 <span class="route-arrow">→</span>
-<div class="route-node shop">豊崎<small>取還車·Outlet</small></div>
+<div class="route-node shop">豊崎<small>16 取車 TOMITON</small></div>
 <span class="route-arrow">→</span>
-<div class="route-node home">名護<small>16–18</small></div>
+<div class="route-node home">名護<small>住 16–18</small></div>
 <span class="route-arrow">→</span>
 <div class="route-node">恩納岩岸<small>17</small></div>
 <span class="route-arrow">→</span>
 <div class="route-node shop">北谷<small>18 美國村</small></div>
 <span class="route-arrow">→</span>
-<div class="route-node home">讀谷<small>19–22</small></div>
+<div class="route-node home">讀谷<small>住 19–22</small></div>
 <span class="route-arrow">→</span>
 <div class="route-node">本部<small>21 水族館</small></div>
+<span class="route-arrow">→</span>
+<div class="route-node">Alivila<small>22 行禮</small></div>
+<span class="route-arrow">→</span>
+<div class="route-node shop">あしびなー<small>23 Outlet</small></div>
+<span class="route-arrow">→</span>
+<div class="route-node">那霸機場<small>23 飛</small></div>
 </div>
-<iframe allowfullscreen="" class="gmap-overview no-print" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?f=d&amp;hl=zh-TW&amp;saddr=Naha+Airport&amp;daddr=Okinawa+Outlet+Mall+Ashibinaa+to:Nago,+Okinawa+to:Cape+Manzamo+to:Mihama+American+Village,+Chatan+to:Yomitan,+Okinawa+to:Okinawa+Churaumi+Aquarium+to:Naha+Airport&amp;ie=UTF8&amp;t=m&amp;z=9&amp;output=embed" title="Google 地圖整趟路線"></iframe>
+<iframe allowfullscreen="" class="gmap-overview no-print" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?f=d&amp;hl=zh-TW&amp;saddr=Naha+Airport&amp;daddr=TOMITON+Toyosaki,+Tomigusuku+to:Nago,+Okinawa+to:Cape+Manzamo+to:Mihama+American+Village,+Chatan+to:Yomitan,+Okinawa+to:Okinawa+Churaumi+Aquarium+to:Hotel+Nikko+Alivila+to:Okinawa+Outlet+Mall+Ashibinaa+to:Naha+Airport&amp;ie=UTF8&amp;t=m&amp;z=9&amp;output=embed" title="Google 地圖整趟路線"></iframe>
 <div class="links" style="justify-content:center">
-<a class="btn-nav" href="https://www.google.com/maps/dir/Naha+Airport/Okinawa+Outlet+Mall+Ashibinaa/Nago+Okinawa/Cape+Manzamo/Mihama+American+Village/Yomitan+Okinawa/Okinawa+Churaumi+Aquarium/Naha+Airport" rel="noopener" target="_blank">用 Google 地圖開完整路線</a>
+<a class="btn-nav" href="https://www.google.com/maps/dir/Naha+Airport/TOMITON+Toyosaki+Tomigusuku/Nago+Okinawa/Cape+Manzamo/Mihama+American+Village/Yomitan+Okinawa/Okinawa+Churaumi+Aquarium/Hotel+Nikko+Alivila/Okinawa+Outlet+Mall+Ashibinaa/Naha+Airport" rel="noopener" target="_blank">用 Google 地圖開完整路線</a>
 </div>
 </div>
 </div>
@@ -1237,12 +1324,12 @@
 </section>
 <section class="card">
 <h2>住宿</h2>
-<p class="place-name">名護 16–19 上午</p>
+<p class="place-name">名護 · 住 16–18 晚（19 上午退房）</p>
 <p class="muted">445 Yofuke, Nago, Okinawa 905-0022</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=445+Yofuke,+Nago,+Okinawa+905-0022&amp;travelmode=driving" rel="noopener" target="_blank">導航到名護住宿</a>
 </div>
-<p class="place-name" style="margin-top:.9rem">讀谷 19–22 晚</p>
+<p class="place-name" style="margin-top:.9rem">讀谷 · 住 19–22 晚（23 上午出發）</p>
 <p class="muted">2753-194 Zakimi, A-21 Yomitan, Okinawa 904-0301</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=2753-194+Zakimi,+Yomitan,+Okinawa+904-0301&amp;travelmode=driving" rel="noopener" target="_blank">導航到讀谷住宿</a>
@@ -1255,7 +1342,8 @@
 <ul class="checklist">
 <li>連續步行約 10 分鐘內；停車 → 看 → 回車。</li>
 <li>不上：殘波燈塔、部瀨名展望塔螺旋梯、座喜味城牆、真榮田下海階梯。</li>
-<li>21 日水族館借輪椅；只看黑潮大水槽＋坐著看海豚秀。</li>
+<li>21 日水族館少走：黑潮大水槽＋坐著看海豚秀。</li>
+<li>輪椅價目／預約／各地點 → 打開上方抽屜「外婆輪椅全部資訊」。</li>
 </ul>
 </div>
 </div>
@@ -1279,6 +1367,14 @@
 <button class="btn btn-ghost btn-copy-day" data-day="d16" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d16">0/0 完成</span>
 </div>
+<div class="grandma-wc-tip no-print">
+<strong>抵達日 · 過夜輪椅取件</strong>
+<p style="margin:.25rem 0">出關 → 國內線 1F 到達大廳案内所取件（手推整趟約 ¥5,000）。完整價目／預約見總覽「輪椅」抽屜。</p>
+<div class="wc-reserve-row">
+<button class="btn btn-ghost" data-open-wc-drawer="" type="button">打開輪椅抽屜</button>
+<a class="btn-nav" href="https://barifuri-okinawa.org/wbfnao/booking/" rel="noopener" target="_blank">Reserve</a>
+</div>
+</div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
 <div class="slot is-critical" data-critical="flight" data-critical-label="航班準時" data-drive-mins="0" data-fixed-time="11:50" data-live="1" data-plan-mins="0" data-tz="HKT">
 <div class="time" data-base="11:50 香港時間">11:50 香港時間</div>
@@ -1292,7 +1388,7 @@
 <div class="time" data-base="15:20 日本時間">15:20 日本時間</div>
 <div><div class="slot-top"><p class="place-name">那霸機場抵達</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
-</div><div class="critical-tag">⚠ 航班 · 那霸 15:20 到達</div><div class="meta"><div class="park-row"><b>停車</b><span>機場／租車點周邊客用停車；取車後再出發</span></div><div class="wc-row"><b>輪椅</b><span>機場內免費借輪椅（3F／航空公司櫃檯，僅航廈用）。整趟外借：國內線1F バリアフリーツアーセンター有料租借（當日¥500起），建議先電話預約 098-858-7760（10:00–18:00）</span></div></div>
+</div><div class="critical-tag">⚠ 航班 · 那霸 15:20 到達</div><div class="meta"><div class="park-row"><b>停車</b><span>機場／租車點周邊客用停車；取車後再出發</span></div><div class="wc-row"><b>輪椅</b><span>3F／航空公司免費椅僅航廈用。整趟過夜外借：國內線1F 到達大廳案内所（バリアフリー），可網上約；16→23 手推約 ¥5,000；098-858-7760；現金取件</span></div></div>
 <p class="note">出關領行李 → 近距離計程車。六人建議 2 台（COLDIO 最多補助 2 台，留收據）。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%82%A3%E9%9C%B8%E7%A9%BA%E6%B8%AF&amp;destination=%E7%94%9F%E5%B4%8E%E5%B8%82%E8%B1%8A%E5%B4%8E1-411+TOMITON&amp;travelmode=driving" rel="noopener" target="_blank">機場→TOMITON 導航</a>
@@ -2005,13 +2101,9 @@
 <span class="day-progress" data-progress-for="d21">0/0 完成</span>
 </div>
 <div class="grandma-wc-tip no-print">
-<strong>外婆輪椅速記</strong>
-<ul>
-<li>水族館：P7 一樓免費電動輪椅（先到先得）</li>
-<li>Alivila 行禮：酒店免費借，要事前電話預約</li>
-<li>讀谷役所：役場有免費輪椅可問窗口</li>
-<li>整趟外借可選那霸機場バリアフリーセンター（有料、要預約）</li>
-</ul>
+<strong>輪椅提醒</strong>
+<p style="margin:.25rem 0">詳情（價目／預約／各地點）集中在總覽「輪椅」抽屜。</p>
+<button class="btn btn-ghost" data-open-wc-drawer="" type="button">打開輪椅抽屜</button>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
 <div class="slot is-critical" data-critical="register" data-critical-label="註冊準時" data-drive-mins="0" data-fixed-time="10:00" data-live="1" data-plan-mins="90" data-route-slot="d21-s1">
@@ -2110,13 +2202,9 @@
 <span class="day-progress" data-progress-for="d22">0/0 完成</span>
 </div>
 <div class="grandma-wc-tip no-print">
-<strong>外婆輪椅速記</strong>
-<ul>
-<li>水族館：P7 一樓免費電動輪椅（先到先得）</li>
-<li>Alivila 行禮：酒店免費借，要事前電話預約</li>
-<li>讀谷役所：役場有免費輪椅可問窗口</li>
-<li>整趟外借可選那霸機場バリアフリーセンター（有料、要預約）</li>
-</ul>
+<strong>輪椅提醒</strong>
+<p style="margin:.25rem 0">詳情（價目／預約／各地點）集中在總覽「輪椅」抽屜。</p>
+<button class="btn btn-ghost" data-open-wc-drawer="" type="button">打開輪椅抽屜</button>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
 <div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="60">
@@ -2226,6 +2314,11 @@
 <button class="btn btn-ghost btn-copy-day" data-day="d23" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d23">0/0 完成</span>
 </div>
+<div class="grandma-wc-tip no-print">
+<strong>回程 · 過夜輪椅歸還</strong>
+<p style="margin:.25rem 0">還車後到國內線 1F 到達大廳案内所歸還（10:00–18:00）。完整說明見總覽「輪椅」抽屜。</p>
+<button class="btn btn-ghost" data-open-wc-drawer="" type="button">打開輪椅抽屜</button>
+</div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
 <div class="slot is-critical" data-critical="checkout" data-critical-label="退房出發" data-deadline="10:00" data-drive-mins="0" data-live="1" data-plan-mins="20">
 <div class="time" data-base="08:30">08:30</div>
@@ -2280,7 +2373,7 @@
 <div class="time" data-base="13:10–14:15">13:10–14:15</div>
 <div><div class="slot-top"><p class="place-name">COLDIO 還車 → 接送機場</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
-</div><div class="critical-tag">⚠ 關鍵 · 最遲 14:15 到機場（起飛前 2 小時）</div><div class="meta"><div class="park-row"><b>停車</b><span>還車點客用停車；還完依接送安排</span></div><div class="wc-row"><b>輪椅</b><span>航廈內可再借免費輪椅至櫃檯／閘口；外借輪椅須先還到バリアフリーツアーセンター</span></div></div><p class="note">あしびなー很近還車點。預留加油＋還車＋接送；目標 <strong>14:15 前到機場</strong>（國際線建議起飛前 2 小時）。</p>
+</div><div class="critical-tag">⚠ 關鍵 · 最遲 14:15 到機場（起飛前 2 小時）</div><div class="meta"><div class="park-row"><b>停車</b><span>還車點客用停車；還完依接送安排</span></div><div class="wc-row"><b>輪椅</b><span>若有過夜外借椅：還車後到國內線1F 到達大廳案内所歸還（10:00–18:00）。之後航廈內可再借免費椅到櫃檯／閘口</span></div></div><p class="note">あしびなー很近還車點。預留加油＋還車＋<strong>還過夜輪椅</strong>＋接送；目標 <strong>14:15 前到機場</strong>（國際線建議起飛前 2 小時）。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E8%B1%8A%E5%B4%8E1-411+TOMITON&amp;travelmode=driving" rel="noopener" target="_blank">導航還車點</a>
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%82%A3%E9%9C%B8%E7%A9%BA%E6%B8%AF&amp;travelmode=driving" rel="noopener" target="_blank">導航機場</a>
@@ -2344,6 +2437,7 @@
 <div class="meta">
 <div><b>報警</b><span>110</span></div>
 <div><b>急救</b><span>119</span></div>
+<div><b>機場輪椅外借</b><span>098-858-7760</span></div>
 <div><b>COLDIO</b><span>050-3815-4823</span></div>
 <div><b>海人食堂</b><span>098-956-1640</span></div>
 <div><b>名護曲</b><span>050-5484-5602</span></div>
@@ -2352,7 +2446,7 @@
 <div><b>御菓子御殿</b><span>098-958-7333</span></div>
 </div>
 </section>
-<p class="footer">沖繩家族行 · 最後更新 2026-12-08 13:55（香港時間）</p>
+<p class="footer">沖繩家族行 · 最後更新 2026-12-08 15:12（香港時間）</p>
 </main>
 <script>
   (function () {
@@ -3362,15 +3456,21 @@
       // From overview, open today's day page (not just scroll)
       goToday(true);
     });
-    document.getElementById('btn-open-map')?.addEventListener('click', () => {
-      // Stay on overview; expand map drawer
+    function openHomeDrawer(id) {
       if (location.hash && location.hash !== '#home') location.hash = '#home';
       setAppView('#home');
-      const d = document.getElementById('trip-map-drawer');
+      const d = document.getElementById(id);
       if (d) {
         d.open = true;
         requestAnimationFrame(() => d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       }
+    }
+    document.getElementById('btn-open-map')?.addEventListener('click', () => openHomeDrawer('trip-map-drawer'));
+    document.getElementById('btn-open-wc')?.addEventListener('click', () => openHomeDrawer('wc-rental-drawer'));
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-open-wc-drawer]');
+      if (!btn) return;
+      openHomeDrawer('wc-rental-drawer');
     });
     // Mark today on tiles/dock without forcing day view on first load
     goToday(false);

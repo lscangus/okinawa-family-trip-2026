@@ -1,5 +1,5 @@
 /* Okinawa trip guide — local reminder notifications */
-const CACHE = 'okinawa-trip-2026-v5';
+const CACHE = 'okinawa-trip-2026-v10';
 const ASSETS = ['./manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
