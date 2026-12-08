@@ -1,0 +1,26 @@
+{
+  "name": "沖繩家族行 2026",
+  "short_name": "沖繩行程",
+  "description": "家族沖繩行程現場指南：日程、導航、雨天備選與截止提醒",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EAF4F7",
+  "theme_color": "#0B4F6C",
+  "lang": "zh-Hant",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

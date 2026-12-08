@@ -6,6 +6,10 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#0B4F6C" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="沖繩行程" name="apple-mobile-web-app-title"/>
+<link href="./manifest.webmanifest" rel="manifest"/>
+<link href="./icon-192.png" rel="apple-touch-icon"/>
 <title>沖繩家族行｜16–23 Dec 2026</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -109,6 +113,15 @@
     }
     .mode-toggle.on-grandma { background: #f3ebe1; border-color: #e2c9ad; color: #8a4f1d; }
     .mode-toggle.on-rain { background: #e7f0f8; border-color: #c5d7e8; color: var(--sea); }
+    .mode-toggle.on-remind { background: #fff1e6; border-color: #f0d2b8; color: #9a3b1a; }
+    .remind-hint {
+      flex: 1 1 100%;
+      margin: .15rem 0 0;
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .remind-hint[hidden] { display: none !important; }
     .hero-card .muted { color: rgba(255,255,255,.78); }
     .hero-card .mode-toggle {
       background: rgba(255,255,255,.12);
@@ -117,6 +130,7 @@
     }
     .hero-card .mode-toggle.on-grandma { background: #f3ebe1; border-color: #e2c9ad; color: #8a4f1d; }
     .hero-card .mode-toggle.on-rain { background: #e7f0f8; border-color: #c5d7e8; color: var(--sea); }
+    .hero-card .mode-toggle.on-remind { background: #fff1e6; border-color: #f0d2b8; color: #9a3b1a; }
 
     .btn {
       border: 0; border-radius: 999px; padding: .55rem 1rem;
@@ -279,6 +293,36 @@
     @media (min-width: 600px) {
       .slot { grid-template-columns: 5rem 1fr; }
     }
+
+    .slot.is-critical {
+      background: #fff6f2;
+      box-shadow: inset 4px 0 0 var(--coral);
+    }
+    .slot.is-critical .time {
+      color: var(--coral);
+    }
+    .critical-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+      margin: .2rem 0 .35rem;
+      padding: .15rem .5rem;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: #9a3b1a;
+      background: #ffe8de;
+      border: 1px solid #f0c2b0;
+    }
+    .slot.is-critical .note strong { color: var(--coral); }
+    .day-critical-legend {
+      margin-top: .5rem;
+      font-size: .78rem;
+      color: #9a3b1a;
+      font-weight: 600;
+    }
+
     .slot.is-done { opacity: .55; }
     .slot.is-done .place-name { text-decoration: line-through; }
     .time { font-weight: 700; color: var(--sea); font-size: .86rem; }
@@ -433,12 +477,101 @@
 
     .footer { margin-top: 1.6rem; text-align: center; color: var(--muted); font-size: .8rem; }
 
+
+    .live-schedule {
+      margin-top: .65rem;
+      padding: .7rem .8rem;
+      border-radius: 12px;
+      background: #f0f7fa;
+      border: 1px solid #c5dde6;
+      display: grid;
+      gap: .45rem;
+      font-size: .86rem;
+    }
+    .live-schedule-row {
+      display: flex; flex-wrap: wrap; gap: .45rem .75rem; align-items: center;
+    }
+    .live-schedule label { font-weight: 700; color: var(--sea-deep); }
+    .live-schedule select {
+      min-height: 2.4rem; border-radius: 10px; border: 1px solid #b7cfd8;
+      padding: .35rem .55rem; font: inherit; background: #fff;
+    }
+    .live-schedule-status { margin: 0; color: var(--muted); font-size: .8rem; }
+    .live-schedule-status.is-warn { color: var(--coral); font-weight: 700; }
+    .live-schedule-status.is-ok { color: var(--ok); font-weight: 700; }
+    .time.is-live { color: #0a4d66; }
+    .time.is-live::after {
+      content: "動態";
+      margin-left: .3rem;
+      font-size: .65rem;
+      font-weight: 800;
+      color: #0a4d66;
+      background: #d7eef6;
+      border-radius: 999px;
+      padding: .05rem .35rem;
+      vertical-align: middle;
+    }
+    .time.is-done-stamp { color: var(--muted); }
+    .time.is-warn { color: var(--coral); }
+    .slot.is-next .time { outline: 2px solid rgba(10,77,102,.25); outline-offset: 2px; border-radius: 6px; }
+
     /* Modes */
     body.mode-grandma .note strong,
     body.mode-grandma .grandma-flag { outline: 2px solid #e2c9ad; outline-offset: 2px; border-radius: 4px; }
     body.mode-grandma .walk-heavy { opacity: .45; }
-    body.mode-rain .rain-prefer { box-shadow: 0 0 0 2px rgba(10,77,102,.22); }
-    body.mode-rain .cliff-spot { opacity: .5; }
+    body.mode-rain .rain-prefer {
+      box-shadow: 0 0 0 2px rgba(10,77,102,.35);
+      background: #eef7fb !important;
+      border-color: #9ec9d8 !important;
+      position: relative;
+    }
+    body.mode-rain .cliff-spot,
+    body.mode-rain .outdoor-spot { opacity: .42; }
+    body.mode-rain .cliff-spot.rain-prefer,
+    body.mode-rain .outdoor-spot.rain-prefer,
+    body.mode-rain .rain-prefer.cliff-spot { opacity: 1; }
+    body.mode-rain .rain-prefer .pick-title::after,
+    body.mode-rain li.rain-prefer .pick-title::after {
+      content: "雨天推薦";
+      display: inline-block;
+      margin-left: .35rem;
+      padding: .08rem .4rem;
+      border-radius: 999px;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: #0a4d66;
+      background: #d7eef6;
+      vertical-align: middle;
+    }
+    body.mode-rain .alt-box:has(.rain-prefer) h4::after {
+      content: " · 雨天請選亮起項目";
+      color: #0a4d66;
+      font-weight: 700;
+    }
+    .rain-suggest {
+      display: none;
+      margin-top: .65rem;
+      padding: .7rem .8rem;
+      border-radius: 12px;
+      background: #e8f4f8;
+      border: 1px solid #b7d7e3;
+      color: #0a4d66;
+      font-size: .86rem;
+      line-height: 1.45;
+    }
+    body.mode-rain .rain-suggest { display: block; }
+    .rain-suggest strong { display: block; margin-bottom: .2rem; }
+    .mode-toggle.on-rain {
+      background: #0a4d66;
+      color: #fff;
+      border-color: #0a4d66;
+    }
+    .mode-toggle.on-remind {
+      background: #9a3b1a;
+      color: #fff;
+      border-color: #9a3b1a;
+    }
 
 
     /* Phone: map above schedule. iPad+: schedule left, sticky map right */
@@ -767,6 +900,25 @@
     .park-row b { color: var(--sea-deep); }
     .park-row span { color: var(--ink); }
 
+
+    .wc-row {
+      grid-column: 1 / -1;
+    }
+    .wc-row b { color: #8a4b1a; }
+    .wc-row span { color: var(--ink); }
+    .grandma-wc-tip {
+      margin-top: .65rem;
+      padding: .65rem .75rem;
+      border-radius: 12px;
+      background: #fff7ef;
+      border: 1px solid #f0d2b8;
+      font-size: .82rem;
+      color: var(--ink);
+    }
+    .grandma-wc-tip strong { display: block; margin-bottom: .25rem; color: #8a4b1a; }
+    .grandma-wc-tip ul { margin: 0; padding-left: 1.1rem; }
+    .grandma-wc-tip li { margin: .15rem 0; }
+
     @media print {
       .dock, .no-print, .day-map, .day-actions, .route-pick-main, .done-check, .day-weather, .week-weather, .home-toolbar, .home-wx-strip, .home-hero-actions { display: none !important; }
       body { background: #fff; padding-bottom: 0; }
@@ -809,8 +961,10 @@
 </header>
 <div class="home-toolbar no-print">
 <button aria-pressed="false" class="mode-toggle" id="mode-grandma" type="button">外婆模式</button>
-<button aria-pressed="false" class="mode-toggle" id="mode-rain" type="button">雨天模式</button>
-<p class="updated home-updated">最後更新：<strong>2026-12-08 11:20</strong>（香港時間）</p>
+<button aria-pressed="false" class="mode-toggle" id="mode-rain" title="開啟後會改選室內備選，並在地圖更新車程" type="button">雨天模式</button>
+<button aria-pressed="false" class="mode-toggle" id="mode-remind" title="截止前 15 分鐘推播提醒（需允許通知；iPhone/iPad 建議加到主畫面）" type="button">提前提醒</button>
+<p class="remind-hint no-print" data-remind-hint hidden>提醒已開：每個時段／關鍵截止前約 15 分鐘通知。iPhone／iPad 請用 Safari「分享 → 加到主畫面」後從圖示開啟，並允許通知。</p>
+<p class="updated home-updated">最後更新：<strong>2026-12-08 13:20</strong>（香港時間）</p>
 </div>
 <div class="home-days" id="home-days">
 <a class="home-tile" data-home-day="d16" href="#d16">
@@ -876,9 +1030,9 @@
 <a class="home-tile" data-home-day="d21" href="#d21">
 <div class="home-tile-top">
 <span class="home-tile-day">21<small>一</small></span>
-<span class="home-tile-tag">婚禮</span>
+<span class="home-tile-tag">註冊</span>
 </div>
-<p class="home-tile-blurb">美麗海水族館 · 註冊／POKIN</p>
+<p class="home-tile-blurb">10:00 讀谷役所註冊 → 兩家水族館</p>
 <div class="home-tile-wx" data-home-wx="d21"><span class="wx-loading">天氣…</span></div>
 <div class="home-tile-foot">
 <span class="home-tile-progress" data-home-progress="d21">0/0</span>
@@ -890,7 +1044,7 @@
 <span class="home-tile-day">22<small>二</small></span>
 <span class="home-tile-tag">行禮</span>
 </div>
-<p class="home-tile-blurb">全日配合婚禮</p>
+<p class="home-tile-blurb">14:00 行禮＠Alivila · 敬茶／晚宴</p>
 <div class="home-tile-wx" data-home-wx="d22"><span class="wx-loading">天氣…</span></div>
 <div class="home-tile-foot">
 <span class="home-tile-progress" data-home-progress="d22">0/0</span>
@@ -902,7 +1056,7 @@
 <span class="home-tile-day">23<small>三</small></span>
 <span class="home-tile-tag">回程</span>
 </div>
-<p class="home-tile-blurb">Outlet → 還車 → 16:20 起飛</p>
+<p class="home-tile-blurb">早出發多逛 Outlet → 還車 → 16:20 飛</p>
 <div class="home-tile-wx" data-home-wx="d23"><span class="wx-loading">天氣…</span></div>
 <div class="home-tile-foot">
 <span class="home-tile-progress" data-home-progress="d23">0/0</span>
@@ -920,7 +1074,7 @@
 <div class="home-drawer-block" id="overview">
 <h2 class="section-title">整趟路線</h2>
 <div class="route-visual">
-<p class="updated">最後更新：<strong>2026-12-08 11:20</strong>（香港時間）</p>
+<p class="updated">最後更新：<strong>2026-12-08 13:20</strong>（香港時間）</p>
 <div class="route-track">
 <div class="route-node">那霸機場<small>16 到 / 23 飛</small></div>
 <span class="route-arrow">→</span>
@@ -946,7 +1100,7 @@
 <div class="grid-2">
 <section class="card">
 <h2>怎麼用</h2>
-<ul class="checklist"><li>主頁八格是整趟行程；點一天進入當日工作區。</li><li>當日可選主行程／備選，右側（iPad）地圖即時更新。</li><li>一鍵導航開 Google Maps；點 Mapcode 可複製。</li><li>勾「完成」追進度；「複製今日」可貼到 WhatsApp。</li><li>外婆模式／雨天模式可一鍵強調輕鬆或室內備選。</li></ul>
+<ul class="checklist"><li>主頁八格是整趟行程；點一天進入當日工作區。</li><li>當日可選主行程／備選，右側（iPad）地圖即時更新。</li><li>一鍵導航開 Google Maps；點 Mapcode 可複製。</li><li>勾「完成」追進度；「複製今日」可貼到 WhatsApp。</li><li>外婆模式強調少走路；雨天模式會改選室內備選並更新地圖車程。</li><li>「提前提醒」可在時段／關鍵截止前約 15 分鐘通知（iPhone／iPad 建議加到主畫面）。</li></ul>
 </section>
 <section class="card">
 <h2>住宿</h2>
@@ -975,45 +1129,45 @@
 </details>
 </section>
 <!-- DAY 16 -->
-<article class="day" data-fixed-start="Naha Airport|豊崎1-411 TOMITON|445 Yofuke, Nago, Okinawa" data-home="" data-home-end="" data-wx-date="2026-12-16" data-wx-label="名護" data-wx-place="nago" id="d16">
+<article class="day" data-day-start="11:50" data-fixed-start="Naha Airport|豊崎1-411 TOMITON|445 Yofuke, Nago, Okinawa" data-home="" data-home-end="" data-rain-hint="雨天建議：晚餐改 AEON 名護 food court／超市熟食，少走路、可順便買明早食材。" data-schedule="live" data-wx-date="2026-12-16" data-wx-label="名護" data-wx-place="nago" id="d16">
 <header class="day-head">
 <p class="date">12/16（三）抵達日</p>
-<p class="summary">香港 11:50 起飛 → 那霸 <strong>15:20</strong> 到 → 取車 → 名護 · <strong>晚上外食不自煮</strong></p>
+<p class="summary">香港 <strong>11:50</strong>（港時）起飛 → 那霸 <strong>15:20</strong>（日時）到 → 取車 → 名護 · <strong>晚上外食不自煮</strong></p>
 <div class="badge-row">
 <span class="badge">HX658 15:20 到</span>
 <span class="badge home">住名護</span>
 <span class="badge warn">取車時間緊</span>
 <span class="badge ok">晚餐外食</span>
-</div>
+</div><p class="day-critical-legend no-print">關鍵節點：航班 · 香港 11:50 起飛（不可改） · 航班 · 那霸 15:20 到達</p>
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：晚餐改 AEON 名護 food court／超市熟食，少走路、可順便買明早食材。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
 <button class="btn btn-ghost btn-copy-day" data-day="d16" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d16">0/0 完成</span>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot">
-<div class="time">11:50</div>
+<div class="slot is-critical" data-critical="flight" data-critical-label="航班準時" data-drive-mins="0" data-fixed-time="11:50" data-live="1" data-plan-mins="0" data-tz="HKT">
+<div class="time" data-base="11:50 香港時間">11:50 香港時間</div>
 <div><div class="slot-top"><p class="place-name">香港起飛 · HX658</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
+</div><div class="critical-tag">⚠ 航班 · 香港 11:50 起飛（不可改）</div>
+<p class="note">HX658 香港 <strong>11:50</strong>（香港時間）起飛 → 那霸 <strong>15:20</strong>（日本時間）到達。日曆「TO1150」＝香港起飛，不是那霸到。</p>
 </div>
-<p class="note">日曆「TO1150」＝香港起飛，不是那霸到達。</p>
 </div>
-</div>
-<div class="slot">
-<div class="time">15:20</div>
+<div class="slot is-critical" data-critical="flight" data-critical-label="航班抵達" data-drive-mins="0" data-fixed-time="15:20" data-live="1" data-plan-mins="0" data-tz="JST">
+<div class="time" data-base="15:20 日本時間">15:20 日本時間</div>
 <div><div class="slot-top"><p class="place-name">那霸機場抵達</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
-</div><div class="meta"><div class="park-row"><b>停車</b><span>機場／租車點周邊客用停車；取車後再出發</span></div></div>
+</div><div class="critical-tag">⚠ 航班 · 那霸 15:20 到達</div><div class="meta"><div class="park-row"><b>停車</b><span>機場／租車點周邊客用停車；取車後再出發</span></div><div class="wc-row"><b>輪椅</b><span>機場內免費借輪椅（3F／航空公司櫃檯，僅航廈用）。整趟外借：國內線1F バリアフリーツアーセンター有料租借（當日¥500起），建議先電話預約 098-858-7760（10:00–18:00）</span></div></div>
 <p class="note">出關領行李 → 近距離計程車。六人建議 2 台（COLDIO 最多補助 2 台，留收據）。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%82%A3%E9%9C%B8%E7%A9%BA%E6%B8%AF&amp;destination=%E7%94%9F%E5%B4%8E%E5%B8%82%E8%B1%8A%E5%B4%8E1-411+TOMITON&amp;travelmode=driving" rel="noopener" target="_blank">機場→TOMITON 導航</a>
 </div>
 </div>
 </div>
-<div class="slot">
-<div class="time">~15:40</div>
+<div class="slot" data-drive-mins="20" data-live="1" data-plan-mins="60">
+<div class="time" data-base="~15:40">~15:40</div>
 <div><div class="slot-top"><p class="place-name">COLDIO 租車（TOMITON）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1036,8 +1190,8 @@
 </div>
 </div>
 </div>
-<div class="slot">
-<div class="time">16:20–18:40</div>
+<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="140">
+<div class="time" data-base="16:20–18:40">16:20–18:40</div>
 <div><div class="slot-top"><p class="place-name">開往名護 Airbnb</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1057,8 +1211,8 @@
 </div>
 </div>
 </div>
-<div class="slot" data-route-slot="d16-s1">
-<div class="time">~19:00</div>
+<div class="slot" data-drive-mins="20" data-live="1" data-plan-mins="60" data-route-slot="d16-s1">
+<div class="time" data-base="~19:00">~19:00</div>
 <div><div class="slot-top"><p class="place-name">晚餐首選｜Ryukyu Dining 家守家（YAMORIYA）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1098,7 +1252,7 @@
 <h4>晚餐備選</h4>
 <ul>
 <li class="walk-heavy"><label class="route-pick"><input data-label="うふや" data-lat="26.60350" data-lng="128.00800" name="d16-s1" type="radio" value="古民家うふや 名護"/><span class="pick-body"><span class="pick-title">うふや</span><span class="pick-note">Tabelog ★3.49 · 阿古豬しゃぶ · 有停車但下車後走斜坡</span></span></label><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4702/A470201/47000122/" rel="noopener" target="_blank">Tabelog</a><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%8F%A4%E6%B0%91%E5%AE%B6%E3%81%86%E3%81%B5%E3%82%84+%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" name="d16-s1" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">太累就 food court／超市熟食，順手買明早自煮食材 · 停車：大型免費停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d16-s1" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">太累就 food court／超市熟食，順手買明早自煮食材 · 停車：大型免費停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
 </ul>
 </div>
 </div>
@@ -1119,7 +1273,7 @@
 </div></div>
 </article>
 <!-- DAY 17 -->
-<article class="day" data-home="445 Yofuke, Nago, Okinawa" data-home-end="445 Yofuke, Nago, Okinawa" data-wx-date="2026-12-17" data-wx-label="名護" data-wx-place="nago" id="d17">
+<article class="day" data-day-start="09:00" data-home="445 Yofuke, Nago, Okinawa" data-home-end="445 Yofuke, Nago, Okinawa" data-rain-hint="雨天建議：岬角改 Orion 啤酒工廠（需預約）或 AEON 名護；午餐改道の駅許田較穩。地圖會自動切到雨天備選。" data-schedule="live" data-wx-date="2026-12-17" data-wx-label="名護" data-wx-place="nago" id="d17">
 <header class="day-head">
 <p class="date">12/17（四）西海岸岩岸日</p>
 <p class="summary">萬座毛 → 午餐 → 真榮田岬展望 → 回名護</p>
@@ -1131,19 +1285,19 @@
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：岬角改 Orion 啤酒工廠（需預約）或 AEON 名護；午餐改道の駅許田較穩。地圖會自動切到雨天備選。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
 <button class="btn btn-ghost btn-copy-day" data-day="d17" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d17">0/0 完成</span>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot">
-<div class="time">09:00</div>
+<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="30">
+<div class="time" data-base="09:00">09:00</div>
 <div><div class="slot-top"><p class="place-name">名護出發</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div></div>
 </div>
-<div class="slot cliff-spot" data-route-slot="d17-s1">
-<div class="time">09:45–10:45</div>
+<div class="slot cliff-spot" data-drive-mins="15" data-live="1" data-plan-mins="60" data-route-slot="d17-s1">
+<div class="time" data-base="09:45–10:45">09:45–10:45</div>
 <div><div class="slot-top"><p class="place-name">A｜万座毛</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1152,7 +1306,7 @@
 <div><b>Mapcode</b><span class="mapcode">206 312 038*55</span></div>
 <div><b>門票</b><span>¥100</span></div>
 <div><b>車程</b><span>名護約 35–45 分</span></div>
-<div class="park-row"><b>停車</b><span>展望台下有停車場；高峰易滿，可先卸外婆再找位</span></div></div>
+<div class="park-row"><b>停車</b><span>展望台下有停車場；高峰易滿，可先卸外婆再找位</span></div><div class="wc-row"><b>輪椅</b><span>萬座毛周邊活性化設施免費借輪椅／嬰兒車（各約 3 台，先到先得）。遊歩道無障礙約 10 分；3F 展望台有電梯</span></div></div>
 <p class="note">崖岸草原／象鼻岩。風大就縮短。外婆走最近展望點即可。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E4%B8%87%E5%BA%A7%E6%AF%9B&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
@@ -1168,16 +1322,16 @@
 </label>
 </div>
 <div class="alt-box">
-<h4>備選 A（同類型風景）</h4>
+<h4>備選（風景／雨天室內）</h4>
 <ul>
 <li class="cliff-spot"><label class="route-pick"><input data-label="部瀨名岬" data-lat="26.53800" data-lng="127.93700" name="d17-s1" type="radio" value="Busena Cape Nago"/><span class="pick-body"><span class="pick-title">部瀨名岬</span><span class="pick-note">只看海、不上展望塔樓梯 · 停車：飯店／岬角周邊停車（部分收費）</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%83%A8%E7%80%AC%E5%90%8D%E6%B5%B7%E5%B2%A9&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
 <li><label class="route-pick"><input data-label="喜瀨海灘" data-lat="26.54000" data-lng="127.96000" name="d17-s1" type="radio" value="Kise Beach Nago"/><span class="pick-body"><span class="pick-title">喜瀨海灘</span><span class="pick-note">名護南邊，車程更短 · 停車：海灘周邊公共停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%96%9C%E7%80%AC%E3%83%93%E3%83%BC%E3%83%81&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-</ul>
+<li class="rain-prefer"><label class="route-pick"><input data-label="Orion工廠" data-lat="26.58850" data-lng="127.99000" data-rain="1" name="d17-s1" type="radio" value="オリオンビール名護工場 ハッピーパーク"/><span class="pick-body"><span class="pick-title">Orion 啤酒工廠</span><span class="pick-note">雨天室內首選 · 需預約 · 停車：工廠訪客停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%AA%E3%83%AA%E3%82%AA%E3%83%B3%E3%83%93%E3%83%BC%E3%83%AB%E5%90%8D%E8%AD%B7%E5%B7%A5%E5%A0%B4&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip" href="https://happypark.orionbeer.co.jp/?lng=zh-TW" rel="noopener" target="_blank">預約</a></li><li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s1" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">雨天逛街採買 · 大型免費停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li></ul>
 </div>
 </div>
 </div>
-<div class="slot" data-route-slot="d17-s2">
-<div class="time">11:15–13:00</div>
+<div class="slot" data-drive-mins="30" data-live="1" data-plan-mins="105" data-route-slot="d17-s2">
+<div class="time" data-base="11:15–13:00">11:15–13:00</div>
 <div><div class="slot-top"><p class="place-name">午餐首選｜シーサイドドライブイン</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1213,16 +1367,12 @@
 </div>
 <div class="alt-box">
 <h4>午餐備選（週四可用）</h4>
-<ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="きじむなぁ" data-lat="26.49700" data-lng="127.84300" name="d17-s2" type="radio" value="Taco rice cafe kijimuna Onna"/><span class="pick-body"><span class="pick-title">きじむなぁ</span><span class="pick-note">推薦：オムタコ、經典塔可飯 · 停車：店附近／路邊（較小）</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%BF%E3%82%B3%E3%83%A9%E3%82%A4%E3%82%B9cafe+%E3%81%8D%E3%81%98%E3%82%80%E3%81%AA%E3%81%81+%E6%81%A9%E7%B4%8D&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" name="d17-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田</span><span class="pick-note">沖繩そば／牛排／塔可；順便買菜 · 停車：道の駅免費大停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li class="muted">なかむらそば（アーサそば）很有名，但<strong>週四公休</strong>，今天不要排。</li>
-</ul>
+<ul><li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" data-rain="1" name="d17-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田</span><span class="pick-note">沖繩そば／牛排／塔可；順便買菜 · 停車：道の駅免費大停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li><li class="rain-prefer"><label class="route-pick"><input data-label="きじむなぁ" data-lat="26.49700" data-lng="127.84300" data-rain="1" name="d17-s2" type="radio" value="Taco rice cafe kijimuna Onna"/><span class="pick-body"><span class="pick-title">きじむなぁ</span><span class="pick-note">推薦：オムタコ、經典塔可飯 · 停車：店附近／路邊（較小）</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%BF%E3%82%B3%E3%83%A9%E3%82%A4%E3%82%B9cafe+%E3%81%8D%E3%81%98%E3%82%80%E3%81%AA%E3%81%81+%E6%81%A9%E7%B4%8D&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li><li class="muted">なかむらそば（アーサそば）很有名，但<strong>週四公休</strong>，今天不要排。</li></ul>
 </div>
 </div>
 </div>
-<div class="slot cliff-spot grandma-flag" data-route-slot="d17-s3">
-<div class="time">13:40–15:30</div>
+<div class="slot cliff-spot grandma-flag" data-drive-mins="40" data-live="1" data-plan-mins="110" data-route-slot="d17-s3">
+<div class="time" data-base="13:40–15:30">13:40–15:30</div>
 <div><div class="slot-top"><p class="place-name">B｜真栄田岬（展望台看海）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1230,7 +1380,7 @@
 <div><b>地址</b><span>恩納村真栄田469-1</span></div>
 <div><b>Mapcode</b><span class="mapcode">206 062 685</span></div>
 <div><b>電話</b><span>098-982-5339</span></div>
-<div class="park-row"><b>停車</b><span>展望台旁有停車場；只看海停展望台即可</span></div></div>
+<div class="park-row"><b>停車</b><span>展望台旁有停車場；只看海停展望台即可</span></div><div class="wc-row"><b>輪椅</b><span>展望台短距可看海；未確認貸出—只停展望台、不上青之洞窟階梯</span></div></div>
 <p class="note"><strong>只在停車場／展望台</strong>看岩岸與藍海。不要下階梯去青之洞窟海邊。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%9C%9F%E6%A0%84%E7%94%B0%E5%B2%AC&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
@@ -1248,11 +1398,7 @@
 <div class="alt-box">
 <h4>備選 B</h4>
 <ul>
-<li class="walk-heavy"><label class="route-pick"><input data-label="琉球村" data-lat="26.45000" data-lng="127.78000" name="d17-s3" type="radio" value="Ryukyu Mura Onna"/><span class="pick-body"><span class="pick-title">琉球村</span><span class="pick-note">文化園區，走路偏多，外婆宜少走／坐車等 · 停車：園區大型停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="Orion工廠" data-lat="26.58850" data-lng="127.99000" name="d17-s3" type="radio" value="オリオンビール名護工場 ハッピーパーク"/><span class="pick-body"><span class="pick-title">Orion 啤酒工廠</span><span class="pick-note">雨天室內首選；約 1 小時；需預約；開車者不能試飲 · 停車：工廠／Happy Park 訪客停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%AA%E3%83%AA%E3%82%AA%E3%83%B3%E3%83%93%E3%83%BC%E3%83%AB%E5%90%8D%E8%AD%B7%E5%B7%A5%E5%A0%B4&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip" href="https://happypark.orionbeer.co.jp/?lng=zh-TW" rel="noopener" target="_blank">預約</a></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" name="d17-s3" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">雨天／太累就改逛街採買 · 停車：大型免費停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li>ナゴパイナップルパーク／Neo Park — 想輕鬆坐車逛的備案</li>
-</ul>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s3" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">雨天／太累就改逛街採買 · 停車：大型免費停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li><li class="rain-prefer"><label class="route-pick"><input data-label="Orion工廠" data-lat="26.58850" data-lng="127.99000" data-rain="1" name="d17-s3" type="radio" value="オリオンビール名護工場 ハッピーパーク"/><span class="pick-body"><span class="pick-title">Orion 啤酒工廠</span><span class="pick-note">雨天室內首選；約 1 小時；需預約；開車者不能試飲 · 停車：工廠／Happy Park 訪客停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%AA%E3%83%AA%E3%82%AA%E3%83%B3%E3%83%93%E3%83%BC%E3%83%AB%E5%90%8D%E8%AD%B7%E5%B7%A5%E5%A0%B4&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip" href="https://happypark.orionbeer.co.jp/?lng=zh-TW" rel="noopener" target="_blank">預約</a></li><li class="walk-heavy"><label class="route-pick"><input data-label="琉球村" data-lat="26.45000" data-lng="127.78000" name="d17-s3" type="radio" value="Ryukyu Mura Onna"/><span class="pick-body"><span class="pick-title">琉球村</span><span class="pick-note">文化園區，走路偏多，外婆宜少走／坐車等 · 停車：園區大型停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%AA%E3%83%A5%E3%83%BC%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li><li>ナゴパイナップルパーク／Neo Park — 想輕鬆坐車逛的備案</li></ul>
 </div>
 </div>
 </div>
@@ -1272,7 +1418,7 @@
 </div></div>
 </article>
 <!-- DAY 18 -->
-<article class="day" data-home="445 Yofuke, Nago, Okinawa" data-home-end="445 Yofuke, Nago, Okinawa" data-wx-date="2026-12-18" data-wx-label="名護" data-wx-place="nago" id="d18">
+<article class="day" data-day-start="09:20" data-home="445 Yofuke, Nago, Okinawa" data-home-end="445 Yofuke, Nago, Okinawa" data-rain-hint="雨天建議：海邊改 Orion 工廠；購物改 AEON 或あしびなー（室內）。" data-schedule="live" data-wx-date="2026-12-18" data-wx-label="名護" data-wx-place="nago" id="d18">
 <header class="day-head">
 <p class="date">12/18（五）海邊 + 美國村購物</p>
 <p class="summary">名護看海／榕樹（或 Orion 工廠）→ 名護曲 → 北谷美國村 → 回名護打包</p>
@@ -1284,13 +1430,13 @@
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：海邊改 Orion 工廠；購物改 AEON 或あしびなー（室內）。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
 <button class="btn btn-ghost btn-copy-day" data-day="d18" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d18">0/0 完成</span>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot" data-route-slot="d18-s1">
-<div class="time">09:20–10:40</div>
+<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="80" data-route-slot="d18-s1">
+<div class="time" data-base="09:20–10:40">09:20–10:40</div>
 <div><div class="slot-top"><p class="place-name">A｜21世紀の森ビーチ → ひんぷんガジュマル</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1314,7 +1460,7 @@
 <div class="alt-box">
 <h4>備選 A</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="Orion工廠" data-lat="26.58850" data-lng="127.99000" name="d18-s1" type="radio" value="オリオンビール名護工場 ハッピーパーク"/><span class="pick-body"><span class="pick-title">Orion 啤酒工廠</span><span class="pick-note">約 1 小時；需預約；開車者不能試飲；週一休 · 停車：工廠／Happy Park 訪客停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%AA%E3%83%AA%E3%82%AA%E3%83%B3%E3%83%93%E3%83%BC%E3%83%AB%E5%90%8D%E8%AD%B7%E5%B7%A5%E5%A0%B4&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip" href="https://happypark.orionbeer.co.jp/?lng=zh-TW" rel="noopener" target="_blank">預約</a></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="Orion工廠" data-lat="26.58850" data-lng="127.99000" data-rain="1" name="d18-s1" type="radio" value="オリオンビール名護工場 ハッピーパーク"/><span class="pick-body"><span class="pick-title">Orion 啤酒工廠</span><span class="pick-note">約 1 小時；需預約；開車者不能試飲；週一休 · 停車：工廠／Happy Park 訪客停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%AA%E3%83%AA%E3%82%AA%E3%83%B3%E3%83%93%E3%83%BC%E3%83%AB%E5%90%8D%E8%AD%B7%E5%B7%A5%E5%A0%B4&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip" href="https://happypark.orionbeer.co.jp/?lng=zh-TW" rel="noopener" target="_blank">預約</a></li>
 <li><label class="route-pick"><input data-label="名護市民海灘" data-lat="26.58200" data-lng="127.99200" name="d18-s1" type="radio" value="名護市民ビーチ"/><span class="pick-body"><span class="pick-title">名護市民海灘</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%90%8D%E8%AD%B7%E5%B8%82%E6%B0%91%E3%83%93%E3%83%BC%E3%83%81&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
 <li>直接晚點出門，把時間留給美國村</li>
 </ul>
@@ -1322,8 +1468,8 @@
 </div>
 </div>
 </div>
-<div class="slot" data-route-slot="d18-s2">
-<div class="time">11:30–13:15</div>
+<div class="slot" data-drive-mins="50" data-live="1" data-plan-mins="105" data-route-slot="d18-s2">
+<div class="time" data-base="11:30–13:15">11:30–13:15</div>
 <div><div class="slot-top"><p class="place-name">午餐｜名護曲レストラン</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1359,21 +1505,21 @@
 <div class="alt-box">
 <h4>午餐備選</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" name="d18-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田</span></span></label></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" data-rain="1" name="d18-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田</span></span></label></li>
 <li>到美國村再吃（較晚午餐）</li>
 </ul>
 </div>
 </div>
 </div>
-<div class="slot" data-route-slot="d18-s3">
-<div class="time">14:00–17:00</div>
+<div class="slot" data-drive-mins="45" data-live="1" data-plan-mins="180" data-route-slot="d18-s3">
+<div class="time" data-base="14:00–17:00">14:00–17:00</div>
 <div><div class="slot-top"><p class="place-name">B｜美浜アメリカンビレッジ</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
 <div><b>Mapcode</b><span class="mapcode">33 526 452*52</span></div>
 <div><b>車程</b><span>名護約 50–65 分；回程約 1 小時</span></div>
-<div class="park-row"><b>停車</b><span>館內／周邊多層停車場（部分收費）；停靠近要逛的區塊</span></div></div>
+<div class="park-row"><b>停車</b><span>館內／周邊多層停車場（部分收費）；停靠近要逛的區塊</span></div><div class="wc-row"><b>輪椅</b><span>園區本身不免費借。北谷町観光情報センター（美浜）輪椅 1 日 ¥500，可電話預約 098-926-4455（9:00–17:45）</span></div></div>
 <p class="note">海邊＋逛街。車停靠近要逛的區塊，不要走完全園。外婆坐咖啡店等即可。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%BE%8E%E6%B5%9C%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E3%83%B3%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
@@ -1403,8 +1549,8 @@
 <h4>備選 B（購物／風景）</h4>
 <ul>
 <li><label class="route-pick"><input data-label="Sunset Beach" data-lat="26.32000" data-lng="127.75000" name="d18-s3" type="radio" value="Sunset Beach Chatan"/><span class="pick-body"><span class="pick-title">Sunset Beach</span><span class="pick-note">逛街累了看夕陽 · 停車：海灘周邊公共／付費停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%83%E3%83%88%E3%83%93%E3%83%BC%E3%83%81+%E5%8C%97%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" name="d18-s3" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">不想跑北谷時 · 停車：大型免費停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="あしびなー" data-lat="26.16100" data-lng="127.65500" name="d18-s3" type="radio" value="沖縄アウトレットモールあしびなー"/><span class="pick-body"><span class="pick-title">あしびなー</span><span class="pick-note">較遠，通常留給 23 日更順 · 停車：Outlet 大型免費停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d18-s3" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">不想跑北谷時 · 停車：大型免費停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="あしびなー" data-lat="26.16100" data-lng="127.65500" data-rain="1" name="d18-s3" type="radio" value="沖縄アウトレットモールあしびなー"/><span class="pick-body"><span class="pick-title">あしびなー</span><span class="pick-note">較遠，通常留給 23 日更順 · 停車：Outlet 大型免費停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
 </ul>
 </div>
 </div>
@@ -1425,34 +1571,34 @@
 </div></div>
 </article>
 <!-- DAY 19 -->
-<article class="day" data-home="445 Yofuke, Nago, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-wx-date="2026-12-19" data-wx-label="讀谷" data-wx-place="yomitan" id="d19">
+<article class="day" data-day-start="09:00" data-home="445 Yofuke, Nago, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="雨天建議：御菓子御殿本身偏室內；殘波岬改座喜味茶房／MaxValu 或先入住休息。" data-schedule="live" data-wx-date="2026-12-19" data-wx-label="讀谷" data-wx-place="yomitan" id="d19">
 <header class="day-head">
 <p class="date">12/19（六）搬家日</p>
 <p class="summary">名護退房 → 御菓子御殿 → 殘波岬岩岸 → 讀谷入住</p>
 <div class="badge-row">
 <span class="badge home">換住讀谷</span>
 <span class="badge ok">岩岸 + 伴手禮</span>
-</div>
+</div><p class="day-critical-legend no-print">關鍵節點：關鍵 · 最遲 10:00 前退房出發</p>
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：御菓子御殿本身偏室內；殘波岬改座喜味茶房／MaxValu 或先入住休息。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
 <button class="btn btn-ghost btn-copy-day" data-day="d19" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d19">0/0 完成</span>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot">
-<div class="time">09:00</div>
+<div class="slot is-critical" data-critical="checkout" data-critical-label="退房時限" data-deadline="10:00" data-drive-mins="0" data-fixed-time="09:00" data-live="1" data-plan-mins="0">
+<div class="time" data-base="09:00">09:00</div>
 <div><div class="slot-top"><p class="place-name">退房出發</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
-</div>
+</div><div class="critical-tag">⚠ 關鍵 · 最遲 10:00 前退房出發</div>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;origin=445+Yofuke+Nago&amp;destination=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">名護→御菓子御殿</a>
 </div>
 </div>
 </div>
-<div class="slot rain-prefer" data-route-slot="d19-s1">
-<div class="time">11:15–13:30</div>
+<div class="slot rain-prefer" data-drive-mins="135" data-live="1" data-plan-mins="135" data-route-slot="d19-s1">
+<div class="time" data-base="11:15–13:30">11:15–13:30</div>
 <div><div class="slot-top"><p class="place-name">午餐｜御菓子御殿・花笠食堂</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1472,14 +1618,14 @@
 <div><b>Mapcode</b><span class="mapcode">1005 656 406*25</span></div>
 <div><b>食堂</b><span>11:00–15:30（L.O.15:00）</span></div>
 <div><b>電話</b><span>098-958-7333</span></div>
-<div class="park-row"><b>停車</b><span>本店大型免費停車場；伴手禮＋食堂同一地</span></div></div>
+<div class="park-row"><b>停車</b><span>本店大型免費停車場；伴手禮＋食堂同一地</span></div><div class="wc-row"><b>輪椅</b><span>大型停車場；店內／園區是否借輪椅請到場詢問—通常短停可攙扶或自備摺疊輪椅較穩</span></div></div>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97" rel="noopener" target="_blank">Google 店家頁</a>
 </div>
 <div class="route-pick-main no-print">
 <label class="route-pick">
-<input checked="" data-label="御菓子御殿" data-lat="26.40100" data-lng="127.74400" name="d19-s1" type="radio" value="御菓子御殿 読谷本店"/>
+<input checked="" data-label="御菓子御殿" data-lat="26.40100" data-lng="127.74400" data-rain="1" name="d19-s1" type="radio" value="御菓子御殿 読谷本店"/>
 <span class="pick-body">
 <span class="pick-title">主行程 · 御菓子御殿</span>
 <span class="pick-note">加入今日地圖路線 · 停車：本店大型免費停車場</span>
@@ -1489,21 +1635,21 @@
 <div class="alt-box">
 <h4>午餐備選</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" name="d19-s1" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば（離新住宿近） · 停車：城跡／茶房周邊停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d19-s1" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば（離新住宿近） · 停車：城跡／茶房周邊停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
 <li>先入住再找讀谷餐廳</li>
 </ul>
 </div>
 </div>
 </div>
-<div class="slot cliff-spot grandma-flag" data-route-slot="d19-s2">
-<div class="time">14:00–15:00</div>
+<div class="slot cliff-spot grandma-flag" data-drive-mins="30" data-live="1" data-plan-mins="60" data-route-slot="d19-s2">
+<div class="time" data-base="14:00–15:00">14:00–15:00</div>
 <div><div class="slot-top"><p class="place-name">B｜残波岬公園</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
 <div><b>Mapcode</b><span class="mapcode">1005 685 378*55</span></div>
 <div><b>重點</b><span>大獅子＋海岸岩壁展望 · 不上燈塔</span></div>
-<div class="park-row"><b>停車</b><span>岬角公園有大型公共停車場；燈塔區另有車位</span></div></div>
+<div class="park-row"><b>停車</b><span>岬角公園有大型公共停車場；燈塔區另有車位</span></div><div class="wc-row"><b>輪椅</b><span>公園／燈塔區坡道與距離偏長；未確認固定貸出—建議自備或只停展望／短走</span></div></div>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%AE%8B%E6%B3%A2%E5%B2%AC%E5%85%AC%E5%9C%92&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
 </div>
@@ -1517,16 +1663,16 @@
 </label>
 </div>
 <div class="alt-box">
-<h4>備選 B</h4>
-<ul>
+<h4>備選 B（含雨天）</h4>
+<ul><li class="rain-prefer"><label class="route-pick"><input data-label="MaxValu" data-lat="26.41050" data-lng="127.74400" data-rain="1" name="d19-s2" type="radio" value="マックスバリュ座喜味"/><span class="pick-body"><span class="pick-title">MaxValu 座喜味</span><span class="pick-note">雨天採買／休息 · 超市大停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li><li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d19-s2" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">雨天室內 · 沖繩そば · 近新住宿</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
 <li><label class="route-pick"><input data-label="ニライビーチ" data-lat="26.42100" data-lng="127.71800" name="d19-s2" type="radio" value="ニライビーチ 読谷"/><span class="pick-body"><span class="pick-title">ニライビーチ</span><span class="pick-note">看海為主 · 停車：海灘周邊停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
 <li>直接去讀谷 Airbnb 休息</li>
 </ul>
 </div>
 </div>
 </div>
-<div class="slot">
-<div class="time">15:30–</div>
+<div class="slot" data-drive-mins="30" data-live="1" data-plan-mins="60">
+<div class="time" data-base="15:30–">15:30–</div>
 <div><div class="slot-top"><p class="place-name">讀谷 Airbnb 入住</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div><div class="meta"><div class="park-row"><b>停車</b><span>Airbnb 指定車位／門口停，入住前向房東確認</span></div></div>
@@ -1551,7 +1697,7 @@
 </div></div>
 </article>
 <!-- DAY 20 -->
-<article class="day" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-wx-date="2026-12-20" data-wx-label="讀谷" data-wx-place="yomitan" id="d20">
+<article class="day" data-day-start="09:15" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="雨天建議：陶器之里改 Gala青い海（室內多）；午餐改座喜味茶房。採買 BBQ 本來就在超市室內。" data-schedule="live" data-wx-date="2026-12-20" data-wx-label="讀谷" data-wx-place="yomitan" id="d20">
 <header class="day-head">
 <p class="date">12/20（日）BBQ 準備日</p>
 <p class="summary">陶器之里 → 海人食堂 → 超市 → <strong>15:00 前回住</strong></p>
@@ -1562,20 +1708,20 @@
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：陶器之里改 Gala青い海（室內多）；午餐改座喜味茶房。採買 BBQ 本來就在超市室內。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
 <button class="btn btn-ghost btn-copy-day" data-day="d20" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d20">0/0 完成</span>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot" data-route-slot="d20-s1">
-<div class="time">09:15–10:45</div>
+<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="90" data-route-slot="d20-s1">
+<div class="time" data-base="09:15–10:45">09:15–10:45</div>
 <div><div class="slot-top"><p class="place-name">A｜やちむんの里（陶器之里）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
 <div><b>Mapcode</b><span class="mapcode">33 855 411*84</span></div>
 <div><b>玩法</b><span>只逛入口最近 1–2 間</span></div>
-<div class="park-row"><b>停車</b><span>窯場街沿線訪客停車；建議逐店挪車少走</span></div></div>
+<div class="park-row"><b>停車</b><span>窯場街沿線訪客停車；建議逐店挪車少走</span></div><div class="wc-row"><b>輪椅</b><span>窯場街多為店門口短停；未確認貸出—建議逐店挪車、少走路</span></div></div>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%84%E3%81%A1%E3%82%80%E3%82%93%E3%81%AE%E9%87%8C&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
 </div>
@@ -1591,14 +1737,14 @@
 <div class="alt-box">
 <h4>備選 A</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="Gala青い海" data-lat="26.44800" data-lng="127.78200" name="d20-s1" type="radio" value="Gala青い海 恩納"/><span class="pick-body"><span class="pick-title">Gala青い海</span><span class="pick-note">玻璃／鹽主題，室內成分多 · 停車：園區停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gala+%E9%9D%92%E3%81%84%E6%B5%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="Gala青い海" data-lat="26.44800" data-lng="127.78200" data-rain="1" name="d20-s1" type="radio" value="Gala青い海 恩納"/><span class="pick-body"><span class="pick-title">Gala青い海</span><span class="pick-note">玻璃／鹽主題，室內成分多 · 停車：園區停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gala+%E9%9D%92%E3%81%84%E6%B5%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
 <li>睡晚一點，直接去海人食堂</li>
 </ul>
 </div>
 </div>
 </div>
-<div class="slot grandma-flag" data-route-slot="d20-s2">
-<div class="time">11:15–13:00</div>
+<div class="slot grandma-flag" data-drive-mins="30" data-live="1" data-plan-mins="105" data-route-slot="d20-s2">
+<div class="time" data-base="11:15–13:00">11:15–13:00</div>
 <div><div class="slot-top"><p class="place-name">午餐｜海人食堂（都屋漁港）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1618,7 +1764,7 @@
 <div><b>Mapcode</b><span class="mapcode">33 792 300</span></div>
 <div><b>電話</b><span>098-956-1640</span></div>
 <div><b>時間</b><span>約 11:00–16:00</span></div>
-<div class="park-row"><b>停車</b><span>漁港／食堂周邊有停車場；建議早到搶位</span></div></div>
+<div class="park-row"><b>停車</b><span>漁港／食堂周邊有停車場；建議早到搶位</span></div><div class="wc-row"><b>輪椅</b><span>二樓有樓梯；未確認貸出—陪外婆慢慢上，或改一樓／備選店</span></div></div>
 <p class="note">建議 11:00–11:15 到。二樓有樓梯，陪外婆慢慢上。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B5%B7%E4%BA%BA%E9%A3%9F%E5%A0%82+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
@@ -1637,13 +1783,13 @@
 <h4>午餐備選</h4>
 <ul>
 <li><label class="route-pick"><input data-label="もめんばる" data-lat="26.39600" data-lng="127.73200" name="d20-s2" type="radio" value="浜辺のキッチン もめんばる"/><span class="pick-body"><span class="pick-title">もめんばる</span><span class="pick-note">Tabelog ★3.08 · 海景中華／あぐー黑酢酢豚 · 停車約15台（建議訂位）</span></span></label><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4703/A470304/47009115/" rel="noopener" target="_blank">Tabelog</a><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B5%9C%E8%BE%BA%E3%81%AE%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3+%E3%82%82%E3%82%81%E3%82%93%E3%81%B0%E3%82%8B&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" name="d20-s2" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば · 停車：城跡／茶房周邊停車</span></span></label></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d20-s2" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば · 停車：城跡／茶房周邊停車</span></span></label></li>
 </ul>
 </div>
 </div>
 </div>
-<div class="slot rain-prefer" data-route-slot="d20-s3">
-<div class="time">13:20–14:30</div>
+<div class="slot rain-prefer" data-drive-mins="20" data-live="1" data-plan-mins="70" data-route-slot="d20-s3">
+<div class="time" data-base="13:20–14:30">13:20–14:30</div>
 <div><div class="slot-top"><p class="place-name">BBQ 採買｜マックスバリュ座喜味</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1657,7 +1803,7 @@
 </div>
 <div class="route-pick-main no-print">
 <label class="route-pick">
-<input checked="" data-label="MaxValu座喜味" data-lat="26.41050" data-lng="127.74400" name="d20-s3" type="radio" value="マックスバリュ座喜味"/>
+<input checked="" data-label="MaxValu座喜味" data-lat="26.41050" data-lng="127.74400" data-rain="1" name="d20-s3" type="radio" value="マックスバリュ座喜味"/>
 <span class="pick-body">
 <span class="pick-title">主行程 · MaxValu座喜味</span>
 <span class="pick-note">加入今日地圖路線 · 停車：超市大型免費停車場</span>
@@ -1683,8 +1829,8 @@
 </div>
 </div>
 </div>
-<div class="slot">
-<div class="time">15:00</div>
+<div class="slot" data-drive-mins="30" data-live="1" data-plan-mins="30">
+<div class="time" data-base="15:00">15:00</div>
 <div><div class="slot-top"><p class="place-name">回住準備 BBQ</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div><div class="meta"><div class="park-row"><b>停車</b><span>住家車位</span></div></div>
@@ -1709,40 +1855,79 @@
 </div></div>
 </article>
 <!-- DAY 21 -->
-<article class="day" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-wx-date="2026-12-21" data-wx-label="本部／讀谷" data-wx-place="motobu" id="d21">
+<article class="day" data-day-start="10:00" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="雨天建議：水族館本身室內，可照去；若風大浪大或太累，改 AEON／讀谷近處室內。" data-schedule="live" data-wx-date="2026-12-21" data-wx-label="讀谷／本部" data-wx-place="yomitan" id="d21">
 <header class="day-head">
-<p class="date">12/21（一）婚禮／水族館</p>
-<p class="summary">依表哥通知 · 美麗海水族館 · 註冊／POKIN</p>
+<p class="date">12/21（一）註冊日 · 兩家同遊</p>
+<p class="summary">10:00 讀谷役所註冊（約 1.5 小時）→ 完成後兩家人一齊玩（預計水族館）</p>
 <div class="badge-row">
 <span class="badge home">住讀谷</span>
-<span class="badge ok">務必借輪椅</span>
-</div>
+<span class="badge ok">註冊優先</span>
+<span class="badge">務必借輪椅</span>
+</div><p class="day-critical-legend no-print">關鍵節點：關鍵 · 10:00 註冊準時到</p>
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：水族館本身室內，可照去；若風大浪大或太累，改 AEON／讀谷近處室內。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
 <button class="btn btn-ghost btn-copy-day" data-day="d21" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d21">0/0 完成</span>
 </div>
+<div class="grandma-wc-tip no-print">
+<strong>外婆輪椅速記</strong>
+<ul>
+<li>水族館：P7 一樓免費電動輪椅（先到先得）</li>
+<li>Alivila 行禮：酒店免費借，要事前電話預約</li>
+<li>讀谷役所：役場有免費輪椅可問窗口</li>
+<li>整趟外借可選那霸機場バリアフリーセンター（有料、要預約）</li>
+</ul>
+</div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot rain-prefer grandma-flag" data-route-slot="d21-s1">
-<div class="time">依通知</div>
-<div><div class="slot-top"><p class="place-name">沖縄美ら海水族館</p>
+<div class="slot is-critical" data-critical="register" data-critical-label="註冊準時" data-drive-mins="0" data-fixed-time="10:00" data-live="1" data-plan-mins="90" data-route-slot="d21-s1">
+<div class="time" data-base="10:00–11:30">10:00–11:30</div>
+<div><div class="slot-top"><p class="place-name">讀谷役所｜結婚註冊</p>
+<label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
+</div><div class="critical-tag">⚠ 關鍵 · 10:00 註冊準時到</div>
+<div class="meta">
+<div><b>地址</b><span>沖縄県中頭郡読谷村字座喜味2901（読谷村役場）</span></div>
+<div><b>需時</b><span>約 1.5 小時</span></div>
+<div><b>車程</b><span>讀谷住附近，通常 10 分內</span></div>
+<div class="park-row"><b>停車</b><span>役場平面停車場約 100 台（含無障礙車位）</span></div>
+<div class="wc-row"><b>輪椅</b><span>役場有免費輪椅（沖縄バリアフリーマップ）；無障礙電梯／多功能廁所。到場向窗口／總務確認；電話 098-982-9201</span></div></div>
+<p class="note">早上 10 點註冊；帶齊所需證件。完成後再出發與雙方家人同遊。</p>
+<div class="links">
+<a class="btn-nav" href="https://maps.app.goo.gl/vSXjc42HSsjyp6vS8?g_st=ic" rel="noopener" target="_blank">一鍵導航（讀谷役所）</a>
+<a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E8%AA%AD%E8%B0%B7%E6%9D%91%E5%BD%B9%E5%A0%B4&amp;travelmode=driving" rel="noopener" target="_blank">Google 導航</a>
+<a class="chip" href="https://www.vill.yomitan.okinawa.jp/" rel="noopener" target="_blank">役場官網</a>
+</div>
+<div class="route-pick-main no-print">
+<label class="route-pick">
+<input checked="" data-label="讀谷役所" data-lat="26.39616" data-lng="127.74420" name="d21-s1" type="radio" value="読谷村役場"/>
+<span class="pick-body">
+<span class="pick-title">主行程 · 讀谷役所註冊</span>
+<span class="pick-note">10:00 開始 · 役場大停車場</span>
+</span>
+</label>
+</div>
+</div>
+</div>
+<div class="slot rain-prefer grandma-flag" data-drive-mins="150" data-live="1" data-plan-mins="60" data-route-slot="d21-s2">
+<div class="time" data-base="~12:30 起">~12:30 起</div>
+<div><div class="slot-top"><p class="place-name">兩家人同遊｜沖縄美ら海水族館（預計）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
 <div><b>地址</b><span>本部町石川424（海洋博公園）</span></div>
 <div><b>導航關鍵字</b><span>海洋博公園／美ら海水族館</span></div>
-<div><b>車程</b><span>讀谷約 70–90 分</span></div>
-<div class="park-row"><b>停車</b><span>水族館大型停車場（收費）；人多時可能排隊</span></div></div>
-<p class="note">P7 可借輪椅。路線：黑潮大水槽 → 休息 → 海豚秀（坐看）→ 離開。</p>
+<div><b>車程</b><span>讀谷役所／住宿 → 水族館約 70–90 分</span></div>
+<div class="park-row"><b>停車</b><span>水族館大型停車場（收費）；人多時可能排隊</span></div>
+<div class="wc-row"><b>輪椅</b><span>免費（電動為主）：停 P7 立體停車場 1F「車いす・ベビーカー貸出所」先到先得、不可預約；需證件＋申請書。館內不另借。閉園 30 分前須還。官方：churaumi.okinawa/guide/accessibility/</span></div></div>
+<p class="note">註冊完成後安排兩家人一齊玩，預計水族館。P7 一樓免費借電動輪椅（先到先得、需證件）。路線建議：黑潮大水槽 → 休息 → 海豚秀（坐看）→ 離開。若體力或時間不足，可改讀谷近處短遊。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B2%96%E7%B8%84%E7%BE%8E%E3%82%89%E6%B5%B7%E6%B0%B4%E6%97%8F%E9%A4%A8&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
 <a class="chip" href="https://churaumi.okinawa/" rel="noopener" target="_blank">官網</a>
 </div>
 <div class="route-pick-main no-print">
 <label class="route-pick">
-<input checked="" data-label="美麗海水族館" data-lat="26.69420" data-lng="127.87790" name="d21-s1" type="radio" value="沖縄美ら海水族館"/>
+<input checked="" data-label="美麗海水族館" data-lat="26.69420" data-lng="127.87790" data-rain="1" name="d21-s2" type="radio" value="沖縄美ら海水族館"/>
 <span class="pick-body">
 <span class="pick-title">主行程 · 美麗海水族館</span>
 <span class="pick-note">大型收費停車場；建議早到</span>
@@ -1750,10 +1935,11 @@
 </label>
 </div>
 <div class="alt-box">
-<h4>若不同行水族館</h4>
+<h4>同遊備選（若改近處／雨天）</h4>
 <ul>
-<li>海洋博公園內只看海豚秀／海面</li>
-<li>備瀨福木林（走路長，外婆慎選）</li>
+<li><label class="route-pick"><input data-label="海洋博公園輕遊" data-lat="26.69420" data-lng="127.87790" data-rain="1" name="d21-s2" type="radio" value="沖縄美ら海水族館"/><span class="pick-body"><span class="pick-title">只看海豚秀／海面</span><span class="pick-note">少走路；同園區停車</span></span></label></li>
+<li class="outdoor-spot"><label class="route-pick"><input data-label="殘波岬" data-lat="26.44080" data-lng="127.71220" data-rain="1" name="d21-s2" type="radio" value="残波岬公園"/><span class="pick-body"><span class="pick-title">殘波岬短遊</span><span class="pick-note">讀谷近；公園大停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%AE%8B%E6%B3%A2%E5%B2%AC%E5%85%AC%E5%9C%92&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d21-s2" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON／室內逛</span><span class="pick-note">雨天或太累；大型免費停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
 </ul>
 </div>
 </div>
@@ -1774,45 +1960,102 @@
 </div></div>
 </article>
 <!-- DAY 22 -->
-<article class="day" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="" data-wx-date="2026-12-22" data-wx-label="讀谷" data-wx-place="yomitan" id="d22">
+<article class="day" data-day-start="12:00" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="婚禮日：Alivila 室內為主，照時間軸；雨天注意下車點與室內動線，輪椅請先預約。" data-schedule="live" data-wx-date="2026-12-22" data-wx-label="讀谷" data-wx-place="yomitan" id="d22">
 <header class="day-head">
-<p class="date">12/22（二）婚禮行禮</p>
-<p class="summary">全日配合婚禮 · 場地待表哥通知後可補進導航</p>
+<p class="date">12/22（二）婚禮當天</p>
+<p class="summary">約 12:00 敬茶 → 14:00 行禮＠Lazor Garden Alivila → 約 18:00 雙方親友晚宴</p>
 <div class="badge-row">
 <span class="badge home">住讀谷</span>
-<span class="badge warn">行禮</span>
-</div>
+<span class="badge warn">行禮日</span>
+<span class="badge ok">Hotel Nikko Alivila 內</span>
+</div><p class="day-critical-legend no-print">關鍵節點：關鍵 · 14:00 行禮（不可遲到）</p>
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>婚禮日：Alivila 室內為主，照時間軸；雨天注意下車點與室內動線，輪椅請先預約。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
 <button class="btn btn-ghost btn-copy-day" data-day="d22" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d22">0/0 完成</span>
 </div>
+<div class="grandma-wc-tip no-print">
+<strong>外婆輪椅速記</strong>
+<ul>
+<li>水族館：P7 一樓免費電動輪椅（先到先得）</li>
+<li>Alivila 行禮：酒店免費借，要事前電話預約</li>
+<li>讀谷役所：役場有免費輪椅可問窗口</li>
+<li>整趟外借可選那霸機場バリアフリーセンター（有料、要預約）</li>
+</ul>
+</div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot">
-<div class="time">全日</div>
-<div><div class="slot-top"><p class="place-name">婚禮行程</p>
+<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="60">
+<div class="time" data-base="~12:00">~12:00</div>
+<div><div class="slot-top"><p class="place-name">敬茶給長輩</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
-</div><div class="meta"><div class="park-row"><b>停車</b><span>依場地指示停車</span></div></div>
-<p class="note">請把場地地址傳給全家，用 Google Maps 分享「導航至此」。前一晚加滿油、備外婆藥物與外套。</p>
+</div>
+<div class="meta">
+<div><b>時間</b><span>大概中午 12 點</span></div>
+<div><b>地點</b><span>待確認（若同場則為 Alivila／儀間）</span></div>
+<div class="park-row"><b>停車</b><span>若在 Alivila：酒店免費停車約 250 台</span></div>
+<div class="wc-row"><b>輪椅</b><span>若在 Alivila：可與行禮共用酒店預約輪椅。場地另確認</span></div></div>
+<p class="note">兩家敬茶給長輩。請提早到場，幫外婆預留座位與少走路路線。敬茶場地若另有地址再補導航。</p>
+</div>
+</div>
+<div class="slot grandma-flag is-critical" data-critical="ceremony" data-critical-label="行禮準時" data-drive-mins="0" data-fixed-time="14:00" data-live="1" data-plan-mins="0" data-route-slot="d22-s1">
+<div class="time" data-base="14:00">14:00</div>
+<div><div class="slot-top"><p class="place-name">正式行禮｜Lazor Garden Alivila</p>
+<label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
+</div><div class="critical-tag">⚠ 關鍵 · 14:00 行禮（不可遲到）</div>
+<div class="meta">
+<div><b>時間</b><span>下午 2 點</span></div>
+<div><b>地址</b><span>沖縄県中頭郡読谷村字儀間614（ホテル日航アリビラ內）</span></div>
+<div><b>車程</b><span>讀谷住（座喜味）→ 儀間約 15–25 分</span></div>
+<div class="park-row"><b>停車</b><span>酒店免費停車場約 250 台；建議提早到，先卸外婆再停車</span></div>
+<div class="wc-row"><b>輪椅</b><span>Hotel Nikko Alivila 免費借輪椅，數量有限，務必事前預約（098-982-9111／住宿預約課）。館內無障礙廁所；先卸外婆再停車</span></div></div>
+<p class="note">正式婚禮儀式。前一晚加滿油、備外婆藥物與外套；把導航連結分享給全家。 輪椅請提前向酒店預約。</p>
+<div class="links">
+<a class="btn-nav" href="https://maps.app.goo.gl/UgvmfhkRHhRXV8rW8?g_st=ic" rel="noopener" target="_blank">一鍵導航（行禮場地）</a>
+<a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lazor+Garden+Alivila,+614+Gima,+Yomitan,+Okinawa&amp;travelmode=driving" rel="noopener" target="_blank">Google 導航</a>
+<a class="chip" href="https://www.alivila.co.jp/" rel="noopener" target="_blank">Nikko Alivila</a>
+</div>
+<div class="route-pick-main no-print">
+<label class="route-pick">
+<input checked="" data-label="Alivila 行禮" data-lat="26.41588" data-lng="127.71456" name="d22-s1" type="radio" value="Lazor Garden Alivila Yomitan"/>
+<span class="pick-body">
+<span class="pick-title">主行程 · Lazor Garden Alivila</span>
+<span class="pick-note">酒店免費大停車場 · 約 250 台</span>
+</span>
+</label>
+</div>
+</div>
+</div>
+<div class="slot" data-drive-mins="30" data-live="1" data-plan-mins="60">
+<div class="time" data-base="~18:00">~18:00</div>
+<div><div class="slot-top"><p class="place-name">雙方親友晚宴</p>
+<label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
+</div>
+<div class="meta">
+<div><b>時間</b><span>晚上大概 6 點</span></div>
+<div><b>用意</b><span>答謝大家參加婚禮，招待雙方親友</span></div>
+<div><b>地點</b><span>待確認（若同場則為 Alivila）</span></div>
+<div class="park-row"><b>停車</b><span>若同場：酒店免費停車；晚宴後回讀谷住</span></div>
+<div class="wc-row"><b>輪椅</b><span>若在 Alivila：沿用酒店預約之輪椅；晚宴後協助回車</span></div></div>
+<p class="note">晚宴後若有人喝酒請安排代駕／拼車。回住宿路線可先存進手機離線地圖。</p>
 <div class="alt-box">
-<h4>空檔備選（僅在時間許可）</h4>
+<h4>空檔／緩衝（僅時間許可）</h4>
 <ul>
 <li>讀谷住宿附近短休息</li>
-<li>MaxValu 補水與零食</li>
+<li>MaxValu 座喜味補水與零食</li>
 </ul>
 </div>
 </div>
 </div>
 </div></div><div class="day-map no-print">
-<p class="day-map-title">今日路線 · 左欄選點，地圖即時更新</p>
+<p class="day-map-title">今日路線 · 行禮場地已鎖定</p>
 <p class="day-route-text" data-route-text="">載入中…</p>
 <div aria-live="polite" class="day-timing no-print" data-day-timing="">
 <p class="day-timing-title">車程試算</p>
 <p class="day-timing-summary">選點後計算中…</p>
 <ul class="day-timing-legs"></ul>
-<p class="day-timing-note">以公開路網估算（非即時路況）；僅供比較不同選點的相對差異。 各停點「停車」欄可對照有無車位。</p>
+<p class="day-timing-note">以公開路網估算（非即時路況）。敬茶／晚宴若另有地址再補進路線。</p>
 </div>
 <iframe allowfullscreen="" class="gmap-day" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank" title="d22 路線"></iframe>
 <div class="links">
@@ -1821,43 +2064,57 @@
 </div></div>
 </article>
 <!-- DAY 23 -->
-<article class="day" data-fixed-mid="豊崎1-411 TOMITON" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="Naha Airport" data-wx-date="2026-12-23" data-wx-label="那霸／豊崎" data-wx-place="naha" id="d23">
+<article class="day" data-day-start="08:30" data-deadline="14:15" data-fixed-mid="豊崎1-411 TOMITON" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="Naha Airport" data-rain-hint="雨天建議：あしびなー Outlet 本身室內，適合回程逛街；準時還車去機場即可。" data-schedule="live" data-wx-date="2026-12-23" data-wx-label="那霸／豊崎" data-wx-place="naha" id="d23">
 <header class="day-head">
 <p class="date">12/23（三）回程</p>
-<p class="summary">退房 → あしびなー Outlet → 還車 → HX657 <strong>16:20</strong></p>
+<p class="summary">可早出發多逛街：退房 → <strong>あしびなー</strong>（拉長）→ 還車 → HX657 <strong>16:20</strong></p>
 <div class="badge-row">
 <span class="badge">HX657 16:20 飛</span>
-<span class="badge warn">約 14:00–14:20 到機場</span>
-</div>
+<span class="badge warn">最遲約 14:15 到機場</span>
+<span class="badge ok">Outlet 10:00 開門</span>
+</div><p class="day-critical-legend no-print">關鍵節點：建議早退房 · 可多留時間逛街 · 關鍵 · 最遲 14:15 到機場（起飛前 2 小時） · 航班 · HX657 16:20 起飛（不可改）</p>
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
+</div>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：あしびなー Outlet 本身室內，適合回程逛街；準時還車去機場即可。</span></div>
+<div class="live-schedule no-print" data-live-schedule="">
+<div class="live-schedule-row">
+<label for="d23-start">出發時間</label>
+<select data-start-select="" id="d23-start">
+<option value="08:00">08:00 超早（多逛）</option>
+<option selected="" value="08:30">08:30 建議</option>
+<option value="09:00">09:00 普通</option>
+</select>
+<button class="btn btn-ghost" data-schedule-now="" style="min-height:2.4rem;padding:.35rem .7rem" type="button">用現在時間重排</button>
+</div>
+<p class="live-schedule-status" data-schedule-status="">勾選「完成」後，後面時段會依實際進度重算。</p>
 </div>
 <div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
 <button class="btn btn-ghost btn-copy-day" data-day="d23" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d23">0/0 完成</span>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot">
-<div class="time">09:00</div>
+<div class="slot is-critical" data-critical="checkout" data-critical-label="退房出發" data-deadline="10:00" data-drive-mins="0" data-live="1" data-plan-mins="20">
+<div class="time" data-base="08:30">08:30</div>
 <div><div class="slot-top"><p class="place-name">讀谷退房南下</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
-</div>
-<div class="links">
+</div><div class="critical-tag">⚠ 建議早退房 · 可多留時間逛街</div>
+<p class="note">可更早收拾出發；あしびなー <strong>10:00</strong> 才開門，太早到就在附近加油／早餐。</p><div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;origin=2753-194+Zakimi+Yomitan&amp;destination=%E6%B2%96%E7%B8%84%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC&amp;travelmode=driving" rel="noopener" target="_blank">讀谷→あしびなー</a>
 </div>
 </div>
 </div>
-<div class="slot rain-prefer" data-route-slot="d23-s1">
-<div class="time">12:00–13:30</div>
+<div class="slot rain-prefer" data-drive-mins="80" data-leave-by="13:00" data-live="1" data-open-at="10:00" data-plan-mins="180" data-route-slot="d23-s1">
+<div class="time" data-base="10:00–13:00">10:00–13:00</div>
 <div><div class="slot-top"><p class="place-name">沖縄アウトレットモールあしびなー</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
 <div><b>地址</b><span>豊崎1-188</span></div>
 <div><b>Mapcode</b><span class="mapcode">232 544 541*15</span></div>
-<div><b>時間</b><span>10:00–20:00</span></div>
-<div class="park-row"><b>停車</b><span>Outlet 大型免費停車場</span></div></div>
-<div class="food-card">
+<div><b>時間</b><span>10:00–20:00（建議逛到約 13:00 出發還車）</span></div>
+<div class="park-row"><b>停車</b><span>Outlet 大型免費停車場</span></div><div class="wc-row"><b>輪椅</b><span>1F インフォメーション免費借輪椅／嬰兒車（先到先得、不可預約、數量有限）</span></div></div>
+<p class="note">想多逛街就選較早出發；勾「完成」退房後，這裡會依到達時間重算可逛到幾點。</p><div class="food-card">
 <p class="title">Outlet 內可簡單吃</p>
 <div class="dishes">
 <span class="dish">各品牌午餐</span>
@@ -1870,7 +2127,7 @@
 </div>
 <div class="route-pick-main no-print">
 <label class="route-pick">
-<input checked="" data-label="あしびなー" data-lat="26.16100" data-lng="127.65500" name="d23-s1" type="radio" value="沖縄アウトレットモールあしびなー"/>
+<input checked="" data-label="あしびなー" data-lat="26.16100" data-lng="127.65500" data-rain="1" name="d23-s1" type="radio" value="沖縄アウトレットモールあしびなー"/>
 <span class="pick-body">
 <span class="pick-title">主行程 · あしびなー</span>
 <span class="pick-note">加入今日地圖路線 · 停車：Outlet 大型免費停車場</span>
@@ -1886,22 +2143,22 @@
 </div>
 </div>
 </div>
-<div class="slot">
-<div class="time">13:30–14:20</div>
+<div class="slot is-critical" data-arrive-deadline="14:15" data-critical="airport" data-critical-label="起飛前 2 小時到機場" data-drive-mins="10" data-live="1" data-plan-mins="60">
+<div class="time" data-base="13:10–14:15">13:10–14:15</div>
 <div><div class="slot-top"><p class="place-name">COLDIO 還車 → 接送機場</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
-</div><div class="meta"><div class="park-row"><b>停車</b><span>還車點客用停車；還完依接送安排</span></div></div>
+</div><div class="critical-tag">⚠ 關鍵 · 最遲 14:15 到機場（起飛前 2 小時）</div><div class="meta"><div class="park-row"><b>停車</b><span>還車點客用停車；還完依接送安排</span></div><div class="wc-row"><b>輪椅</b><span>航廈內可再借免費輪椅至櫃檯／閘口；外借輪椅須先還到バリアフリーツアーセンター</span></div></div><p class="note">あしびなー很近還車點。預留加油＋還車＋接送；目標 <strong>14:15 前到機場</strong>（國際線建議起飛前 2 小時）。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E8%B1%8A%E5%B4%8E1-411+TOMITON&amp;travelmode=driving" rel="noopener" target="_blank">導航還車點</a>
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%82%A3%E9%9C%B8%E7%A9%BA%E6%B8%AF&amp;travelmode=driving" rel="noopener" target="_blank">導航機場</a>
 </div>
 </div>
 </div>
-<div class="slot">
-<div class="time">16:20</div>
+<div class="slot is-critical" data-critical="flight" data-critical-label="航班起飛" data-drive-mins="0" data-fixed-time="16:20" data-live="1" data-plan-mins="0">
+<div class="time" data-base="16:20">16:20</div>
 <div><div class="slot-top"><p class="place-name">HX657 起飛 → 香港約 18:35</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
-</div>
+</div><div class="critical-tag">⚠ 航班 · HX657 16:20 起飛（不可改）</div><div class="meta"><div class="wc-row"><b>輪椅</b><span>出發層航空公司櫃檯可借航廈內免費輪椅</span></div></div>
 <p class="note">出發前再用航空 App 確認閘口與是否延誤。</p>
 </div>
 </div>
@@ -1962,12 +2219,12 @@
 <div><b>御菓子御殿</b><span>098-958-7333</span></div>
 </div>
 </section>
-<p class="footer">沖繩家族行 · 最後更新 2026-12-08 11:20（香港時間）</p>
+<p class="footer">沖繩家族行 · 最後更新 2026-12-08 13:20（香港時間）</p>
 </main>
 <script>
   (function () {
     const STORE = 'okinawaTrip2026';
-    const PLACE_LL = {"Naha Airport": [26.206, 127.6465], "豊崎1-411 TOMITON": [26.1615, 127.6548], "445 Yofuke, Nago, Okinawa": [26.5755, 127.985], "2753-194 Zakimi, Yomitan, Okinawa": [26.4085, 127.7428], "Ryukyu Dining YAMORIYA Nago": [26.5882, 127.9855], "古民家うふや 名護": [26.6035, 128.008], "イオン名護店": [26.591, 127.9775], "Cape Manzamo": [26.5048, 127.8503], "Busena Cape Nago": [26.538, 127.937], "Kise Beach Nago": [26.54, 127.96], "Seaside Drive-in Onna": [26.4765, 127.841], "Taco rice cafe kijimuna Onna": [26.497, 127.843], "道の駅許田": [26.543, 127.972], "Cape Maeda Onna": [26.4435, 127.7645], "Ryukyu Mura Onna": [26.45, 127.78], "オリオンビール名護工場 ハッピーパーク": [26.5885, 127.99], "21世紀の森ビーチ 名護": [26.5905, 127.978], "名護市民ビーチ": [26.582, 127.992], "名護曲レストラン": [26.5748, 127.9885], "Mihama American Village": [26.3168, 127.7565], "Sunset Beach Chatan": [26.32, 127.75], "沖縄アウトレットモールあしびなー": [26.161, 127.655], "御菓子御殿 読谷本店": [26.401, 127.744], "座喜味茶房": [26.4088, 127.7435], "残波岬公園": [26.4408, 127.7122], "ニライビーチ 読谷": [26.421, 127.718], "やちむんの里 読谷": [26.4015, 127.751], "Gala青い海 恩納": [26.448, 127.782], "海人食堂 都屋": [26.3965, 127.7188], "浜辺のキッチン もめんばる": [26.396, 127.732], "マックスバリュ座喜味": [26.4105, 127.744], "沖縄美ら海水族館": [26.6942, 127.8779]};
+    const PLACE_LL = {"Naha Airport": [26.206, 127.6465], "豊崎1-411 TOMITON": [26.1615, 127.6548], "445 Yofuke, Nago, Okinawa": [26.5755, 127.985], "2753-194 Zakimi, Yomitan, Okinawa": [26.4085, 127.7428], "Ryukyu Dining YAMORIYA Nago": [26.5882, 127.9855], "古民家うふや 名護": [26.6035, 128.008], "イオン名護店": [26.591, 127.9775], "Cape Manzamo": [26.5048, 127.8503], "Busena Cape Nago": [26.538, 127.937], "Kise Beach Nago": [26.54, 127.96], "Seaside Drive-in Onna": [26.4765, 127.841], "Taco rice cafe kijimuna Onna": [26.497, 127.843], "道の駅許田": [26.543, 127.972], "Cape Maeda Onna": [26.4435, 127.7645], "Ryukyu Mura Onna": [26.45, 127.78], "オリオンビール名護工場 ハッピーパーク": [26.5885, 127.99], "21世紀の森ビーチ 名護": [26.5905, 127.978], "名護市民ビーチ": [26.582, 127.992], "名護曲レストラン": [26.5748, 127.9885], "Mihama American Village": [26.3168, 127.7565], "Sunset Beach Chatan": [26.32, 127.75], "沖縄アウトレットモールあしびなー": [26.161, 127.655], "御菓子御殿 読谷本店": [26.401, 127.744], "座喜味茶房": [26.4088, 127.7435], "残波岬公園": [26.4408, 127.7122], "ニライビーチ 読谷": [26.421, 127.718], "やちむんの里 読谷": [26.4015, 127.751], "Gala青い海 恩納": [26.448, 127.782], "海人食堂 都屋": [26.3965, 127.7188], "浜辺のキッチン もめんばる": [26.396, 127.732], "マックスバリュ座喜味": [26.4105, 127.744], "沖縄美ら海水族館": [26.6942, 127.8779], "読谷村役場": [26.39616, 127.7442], "Lazor Garden Alivila Yomitan": [26.41588, 127.71456]};
 
     function llForPoint(query, radio) {
       if (radio && radio.dataset.lat && radio.dataset.lng) {
@@ -2067,6 +2324,9 @@
     state.done = state.done || {};
     state.bbq = state.bbq || {};
     state.modes = state.modes || {};
+    state.doneAt = state.doneAt || {};
+    state.scheduleStart = state.scheduleStart || {};
+    state.preRainPicks = state.preRainPicks || {};
 
     function enc(s) { return encodeURIComponent(s); }
 
@@ -2143,6 +2403,290 @@
       updateTiming(day);
     }
 
+
+    function parseHM(str) {
+      const m = String(str || '').match(/(\d{1,2}):(\d{2})/);
+      if (!m) return null;
+      return (+m[1]) * 60 + (+m[2]);
+    }
+    function fmtHM(mins) {
+      const m = ((Math.round(mins) % (24 * 60)) + (24 * 60)) % (24 * 60);
+      const h = Math.floor(m / 60);
+      const mm = m % 60;
+      return `${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const mo = String(d.getMonth() + 1).padStart(2, '0');
+      const da = String(d.getDate()).padStart(2, '0');
+      return `${y}-${mo}-${da}`;
+    }
+    function nowMins() {
+      const d = new Date();
+      return d.getHours() * 60 + d.getMinutes();
+    }
+
+    function slotDuration(slot) {
+      if (slot.dataset.planMins) return parseInt(slot.dataset.planMins, 10) || 0;
+      const base = slot.querySelector('.time')?.dataset.base || '';
+      const range = base.match(/(\d{1,2}:\d{2})\s*[–\-〜~]\s*(\d{1,2}:\d{2})/);
+      if (range) {
+        const a = parseHM(range[1]);
+        const b = parseHM(range[2]);
+        if (a != null && b != null) return Math.max(15, b - a);
+      }
+      return 45;
+    }
+    function slotDrive(slot) {
+      return parseInt(slot.dataset.driveMins || '0', 10) || 0;
+    }
+
+    function buildDayPlan(day, slots, startMins, deadline) {
+      let cursor = startMins;
+      return slots.map((slot, idx) => {
+        const fixed = slot.dataset.fixedTime;
+        if (fixed) {
+          const fm = parseHM(fixed);
+          if (fm != null) cursor = fm;
+          return { start: fm, end: fm, fixed: true };
+        }
+        const drive = slotDrive(slot);
+        const dwell = slotDuration(slot);
+        const openAt = parseHM(slot.dataset.openAt || '');
+        const leaveBy = parseHM(slot.dataset.leaveBy || '');
+        let arrive = cursor + drive;
+        if (openAt != null) arrive = Math.max(arrive, openAt);
+        let end = arrive + dwell;
+        if (leaveBy != null) end = Math.min(end, leaveBy);
+        const remainAfter = slots.slice(idx + 1).reduce((acc, s) => {
+          if (s.dataset.fixedTime) return acc;
+          return acc + slotDrive(s) + slotDuration(s);
+        }, 0);
+        let tight = false;
+        if (deadline != null) {
+          const mustEnd = deadline - remainAfter;
+          if (end > mustEnd) {
+            end = mustEnd;
+            tight = true;
+          }
+        }
+        if (end < arrive + 20) {
+          end = arrive + 20;
+          tight = true;
+        }
+        cursor = end;
+        return { start: arrive, end, fixed: false, tight };
+      });
+    }
+
+    function formatSlotTime(plan) {
+      if (!plan || plan.start == null) return '';
+      if (plan.fixed || plan.start === plan.end) return fmtHM(plan.start);
+      return `${fmtHM(plan.start)}–${fmtHM(plan.end)}`;
+    }
+
+
+    function restoreBaseTimes(day) {
+      day.querySelectorAll('.time[data-base]').forEach((t) => {
+        t.textContent = t.dataset.base;
+        t.classList.remove('is-live', 'is-warn');
+        if (!t.closest('.slot')?.classList.contains('is-done')) t.classList.remove('is-done-stamp');
+      });
+      day.querySelectorAll('.slot').forEach((s) => s.classList.remove('is-next'));
+    }
+
+    function nextAnchorMins(slots, fromIdx) {
+      for (let i = fromIdx + 1; i < slots.length; i++) {
+        const s = slots[i];
+        if (s.dataset.fixedTime) return parseHM(s.dataset.fixedTime);
+        if (s.dataset.arriveDeadline) return parseHM(s.dataset.arriveDeadline);
+        if (s.dataset.deadline && s.dataset.critical) return parseHM(s.dataset.deadline);
+      }
+      return null;
+    }
+
+    function updateLiveSchedule(day) {
+      const slots = [...day.querySelectorAll('.day-body > .slot')];
+      if (!slots.length) return;
+
+      const startSel = day.querySelector('[data-start-select]');
+      const status = day.querySelector('[data-schedule-status]');
+      const startMins = parseHM(startSel?.value || day.dataset.dayStart || '') ?? parseHM(slots[0]?.querySelector('.time')?.dataset.base || '') ?? 9 * 60;
+      const isTripDay = day.dataset.wxDate && day.dataset.wxDate === todayISO();
+      const dayDeadline = parseHM(day.dataset.deadline || '');
+      const anyDone = slots.some((_, i) => !!state.done[`${day.id}:${i}`]);
+      const hasStartControl = !!startSel;
+
+      // No progress and no start control: keep authored plan, only style critical
+      if (!anyDone && !hasStartControl) {
+        restoreBaseTimes(day);
+        slots.forEach((slot, idx) => {
+          if (!slot.classList.contains('is-done') && idx === 0) slot.classList.add('is-next');
+        });
+        if (status) {
+          status.classList.remove('is-warn', 'is-ok');
+          status.textContent = '勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。';
+        }
+        return;
+      }
+
+      const plan = buildDayPlan(day, slots, startMins, dayDeadline);
+      let cursor = startMins;
+      let adjusted = false;
+      let nextMarked = false;
+      let warn = false;
+
+      slots.forEach((slot, idx) => {
+        const key = `${day.id}:${idx}`;
+        const timeEl = slot.querySelector('.time');
+        if (!timeEl) return;
+        if (!timeEl.dataset.base) timeEl.dataset.base = timeEl.textContent.trim();
+
+        const done = !!state.done[key];
+        const fixed = slot.dataset.fixedTime;
+        const drive = slotDrive(slot);
+        const dwell = slotDuration(slot);
+        const openAt = parseHM(slot.dataset.openAt || '');
+        const leaveBy = parseHM(slot.dataset.leaveBy || '');
+        const arriveDeadline = parseHM(slot.dataset.arriveDeadline || '');
+        const slotDeadline = parseHM(slot.dataset.deadline || '');
+
+        slot.classList.remove('is-next');
+
+        if (fixed) {
+          const fm = parseHM(fixed);
+          timeEl.textContent = timeEl.dataset.base || fixed;
+          timeEl.classList.remove('is-live', 'is-warn');
+          timeEl.classList.toggle('is-done-stamp', done);
+          if (fm != null) cursor = Math.max(cursor, fm);
+          return;
+        }
+
+        if (done) {
+          let startM = cursor + drive;
+          if (openAt != null) startM = Math.max(startM, openAt);
+          const stamped = state.doneAt?.[key];
+          let endM = stamped != null ? stamped : startM + Math.max(dwell, 15);
+          if (endM < startM + 5) endM = startM + Math.max(dwell, 15);
+          timeEl.textContent = `${fmtHM(startM)}–${fmtHM(endM)} · 完成`;
+          timeEl.classList.remove('is-live', 'is-warn');
+          timeEl.classList.add('is-done-stamp');
+          cursor = endM;
+          return;
+        }
+
+        let arrive = cursor + drive;
+        if (!nextMarked) {
+          slot.classList.add('is-next');
+          nextMarked = true;
+          const prevDone = idx > 0 && state.done[`${day.id}:${idx - 1}`];
+          if (prevDone) {
+            adjusted = true;
+            if (isTripDay) arrive = Math.max(arrive, nowMins());
+          } else if (hasStartControl) {
+            adjusted = true;
+          }
+        } else {
+          adjusted = true;
+        }
+
+        if (openAt != null && arrive < openAt) arrive = openAt;
+
+        let end = arrive + dwell;
+        if (leaveBy != null) end = Math.min(end, leaveBy);
+
+        // Clamp to next mission-critical anchor
+        const anchor = nextAnchorMins(slots, idx);
+        const remainAfter = slots.slice(idx + 1).reduce((acc, s, j) => {
+          const absIdx = idx + 1 + j;
+          // stop counting at next fixed/critical airport
+          if (s.dataset.fixedTime || s.dataset.arriveDeadline) return acc;
+          return acc + slotDrive(s) + slotDuration(s);
+        }, 0);
+
+        let clampAt = null;
+        if (arriveDeadline != null) clampAt = arriveDeadline; // this slot must end by arriving
+        if (slotDeadline != null) clampAt = clampAt == null ? slotDeadline : Math.min(clampAt, slotDeadline);
+        if (dayDeadline != null) clampAt = clampAt == null ? dayDeadline - remainAfter : Math.min(clampAt, dayDeadline - remainAfter);
+        if (anchor != null) clampAt = clampAt == null ? anchor - remainAfter : Math.min(clampAt, anchor - remainAfter);
+
+        if (clampAt != null && end > clampAt) {
+          end = clampAt;
+          warn = true;
+        }
+        if (end < arrive + 15) {
+          end = arrive + 15;
+          warn = true;
+        }
+
+        // Critical airport slot: show deadline clearly
+        if (slot.dataset.critical === 'airport' && arriveDeadline != null) {
+          timeEl.textContent = `${fmtHM(arrive)}–${fmtHM(Math.min(end, arriveDeadline))}（最遲 ${fmtHM(arriveDeadline)} 到機場）`;
+        } else if (slot.dataset.critical === 'checkout' && slotDeadline != null) {
+          timeEl.textContent = `${fmtHM(arrive)} 前出發（退房限 ${fmtHM(slotDeadline)}）`;
+        } else {
+          timeEl.textContent = arrive === end ? fmtHM(arrive) : `${fmtHM(arrive)}–${fmtHM(end)}`;
+        }
+
+        timeEl.classList.toggle('is-live', adjusted);
+        timeEl.classList.toggle('is-warn', warn && adjusted);
+        timeEl.classList.remove('is-done-stamp');
+        cursor = end;
+      });
+
+      if (status) {
+        status.classList.remove('is-warn', 'is-ok');
+        if (warn) {
+          status.textContent = '進度偏緊：後面時段已壓縮；請優先保住紅標關鍵節點（退房／機場／航班）。';
+          status.classList.add('is-warn');
+        } else if (adjusted) {
+          status.textContent = '已依完成進度重排後面時段（標「動態」）。紅標關鍵節點時間不變。取消勾選可回到原計劃。';
+          status.classList.add('is-ok');
+        } else {
+          status.textContent = '勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。';
+        }
+      }
+    }
+
+    function stampDoneAt(day, idx, checked) {
+      state.doneAt = state.doneAt || {};
+      const key = `${day.id}:${idx}`;
+      if (!checked) {
+        delete state.doneAt[key];
+        // If nothing left done today, clear leftover stamps
+        const still = Object.keys(state.done).some((k) => k.startsWith(`${day.id}:`) && state.done[k]);
+        if (!still) {
+          Object.keys(state.doneAt).forEach((k) => {
+            if (k.startsWith(`${day.id}:`)) delete state.doneAt[k];
+          });
+        }
+        return;
+      }
+      const isTripDay = day.dataset.wxDate && day.dataset.wxDate === todayISO();
+      if (isTripDay) {
+        state.doneAt[key] = nowMins();
+        return;
+      }
+      // Planning: treat check as "finished now / leaving this stop" using the
+      // currently shown start (+5分), so later soft stops shift earlier.
+      const slots = [...day.querySelectorAll('.day-body > .slot')];
+      const slot = slots[idx];
+      const timeEl = slot?.querySelector('.time');
+      const shown = timeEl?.textContent || timeEl?.dataset.base || '';
+      const start = parseHM(shown);
+      if (start != null) {
+        state.doneAt[key] = start + 5;
+        return;
+      }
+      const startSel = day.querySelector('[data-start-select]');
+      const startMins = parseHM(startSel?.value || day.dataset.dayStart || '09:00') ?? 9 * 60;
+      const deadline = parseHM(day.dataset.deadline || '');
+      const plan = buildDayPlan(day, slots, startMins, deadline);
+      const p = plan[idx];
+      state.doneAt[key] = p?.start != null ? p.start + 5 : nowMins();
+    }
+
     function updateProgress(day) {
       const checks = [...day.querySelectorAll('.stop-done')];
       const done = checks.filter((c) => c.checked).length;
@@ -2151,13 +2695,207 @@
       if (el) el.textContent = `${done}/${total} 完成`;
       const homeProg = document.querySelector(`[data-home-progress="${day.id}"]`);
       if (homeProg) homeProg.textContent = `${done}/${total}`;
+      updateLiveSchedule(day);
+    }
+
+
+    function isRainRadio(radio) {
+      if (!radio) return false;
+      if (radio.dataset.rain === '1') return true;
+      return !!radio.closest('.rain-prefer');
+    }
+
+    function findRainRadios(slot) {
+      return [...slot.querySelectorAll('input[type=radio]')].filter(isRainRadio);
+    }
+
+    function applyRainSuggestions(enable) {
+      state.preRainPicks = state.preRainPicks || {};
+      document.querySelectorAll('article.day').forEach((day) => {
+        day.querySelectorAll('[data-route-slot]').forEach((slot) => {
+          const key = slot.dataset.routeSlot;
+          const rainRadios = findRainRadios(slot);
+          if (!rainRadios.length) return;
+          const current = slot.querySelector('input[type=radio]:checked');
+          if (enable) {
+            if (!state.preRainPicks[key] && current) state.preRainPicks[key] = current.value;
+            // Slot itself is rain-friendly (e.g. aquarium / outlet): keep main if already rain or slot.rain-prefer
+            if (slot.classList.contains('rain-prefer') && current && current.closest('.route-pick-main')) {
+              markSelected(slot);
+              return;
+            }
+            if (current && isRainRadio(current)) {
+              markSelected(slot);
+              return;
+            }
+            const used = new Set(
+              [...day.querySelectorAll('[data-route-slot] input[type=radio]:checked')]
+                .filter((r) => r.closest('[data-route-slot]') !== slot)
+                .map((r) => r.value)
+            );
+            const pick = rainRadios.find((r) => !used.has(r.value)) || rainRadios[0];
+            pick.checked = true;
+            state.picks[key] = pick.value;
+            markSelected(slot);
+          } else if (state.preRainPicks[key]) {
+            const prev = [...slot.querySelectorAll('input[type=radio]')].find((r) => r.value === state.preRainPicks[key]);
+            if (prev) {
+              prev.checked = true;
+              state.picks[key] = prev.value;
+            }
+            markSelected(slot);
+          }
+        });
+        refreshDay(day);
+      });
+      if (!enable) state.preRainPicks = {};
+      save(state);
+    }
+
+    const REMIND_LEAD_MIN = 15;
+    let remindTimer = null;
+
+    function registerTripServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    async function ensureNotifyPermission() {
+      if (!('Notification' in window)) return false;
+      if (Notification.permission === 'granted') return true;
+      if (Notification.permission === 'denied') return false;
+      const res = await Notification.requestPermission();
+      return res === 'granted';
+    }
+
+    async function showReminderNotification(title, body, tag, url) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        if (navigator.serviceWorker) {
+          const reg = await navigator.serviceWorker.ready;
+          if (reg && reg.active) {
+            const hashUrl = url && url.startsWith('#') ? (location.pathname + location.search + url) : (url || location.href);
+            reg.active.postMessage({
+              type: 'show-reminder',
+              title,
+              body,
+              tag,
+              url: hashUrl
+            });
+            return;
+          }
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, {
+              body,
+              tag,
+              renotify: true,
+              data: { url: url || location.href }
+            });
+            return;
+          }
+        }
+        const n = new Notification(title, { body, tag });
+        n.onclick = () => {
+          window.focus();
+          if (url) location.hash = url.replace(/^.*#/, '#');
+          n.close();
+        };
+      } catch (e) {}
+    }
+
+    function slotReminderTargetMins(slot) {
+      if (slot.dataset.arriveDeadline) return parseHM(slot.dataset.arriveDeadline);
+      if (slot.dataset.deadline) return parseHM(slot.dataset.deadline);
+      if (slot.dataset.fixedTime) return parseHM(slot.dataset.fixedTime);
+      const t = slot.querySelector('.time')?.textContent || '';
+      // Prefer start of window for soft sections
+      return parseHM(t);
+    }
+
+    function collectReminderEvents() {
+      const events = [];
+      const today = todayISO();
+      const allDays = [...document.querySelectorAll('article.day')];
+      let days = allDays.filter((d) => d.dataset.wxDate === today);
+      // Before/after trip dates: use focused day so you can still test reminders
+      if (!days.length) {
+        const hash = (location.hash || '').replace(/^#/, '');
+        const focused = (hash && document.getElementById(hash)) || null;
+        if (focused && focused.matches('article.day')) days = [focused];
+      }
+      days.forEach((day) => {
+        day.querySelectorAll('.day-body > .slot').forEach((slot, idx) => {
+          const key = `${day.id}:${idx}`;
+          if (state.done[key]) return;
+          const target = slotReminderTargetMins(slot);
+          if (target == null) return;
+          const name = slot.querySelector('.place-name')?.textContent?.trim() || '行程';
+          const critical = slot.dataset.critical || '';
+          const label = slot.dataset.criticalLabel || (critical ? '關鍵節點' : '時段');
+          events.push({
+            id: `${key}:${target}`,
+            dayId: day.id,
+            idx,
+            target,
+            name,
+            critical,
+            label,
+            lead: REMIND_LEAD_MIN
+          });
+        });
+      });
+      return events.sort((a, b) => a.target - b.target);
+    }
+
+    async function tickReminders() {
+      if (!state.modes.remind) return;
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      state.reminded = state.reminded || {};
+      const now = nowMins();
+      const events = collectReminderEvents();
+      for (const ev of events) {
+        const minsLeft = ev.target - now;
+        // Fire in the window [lead, lead-1] roughly once; also catch if tab woke late within 0..lead
+        if (minsLeft > ev.lead || minsLeft < 0) continue;
+        if (state.reminded[ev.id]) continue;
+        state.reminded[ev.id] = true;
+        save(state);
+        const when = minsLeft <= 0 ? '現在到點' : `還有約 ${minsLeft} 分鐘`;
+        const title = ev.critical ? `⚠ ${ev.label}` : '行程提醒';
+        const body = `${ev.name}｜${fmtHM(ev.target)}（${when}）`;
+        await showReminderNotification(title, body, ev.id, `#${ev.dayId}`);
+      }
+    }
+
+    function startReminderLoop() {
+      stopReminderLoop();
+      tickReminders();
+      remindTimer = setInterval(tickReminders, 30000);
+    }
+    function stopReminderLoop() {
+      if (remindTimer) {
+        clearInterval(remindTimer);
+        remindTimer = null;
+      }
+    }
+
+    function fireTestReminder() {
+      showReminderNotification(
+        '提醒已開啟',
+        `之後每個時段／關鍵截止前約 ${REMIND_LEAD_MIN} 分鐘會通知（網頁或主畫面 App 開著較穩）。`,
+        'okinawa-remind-on',
+        '#home'
+      );
     }
 
     function applyModes() {
       document.body.classList.toggle('mode-grandma', !!state.modes.grandma);
       document.body.classList.toggle('mode-rain', !!state.modes.rain);
+      document.body.classList.toggle('mode-remind', !!state.modes.remind);
       const g = document.getElementById('mode-grandma');
       const r = document.getElementById('mode-rain');
+      const rem = document.getElementById('mode-remind');
+      const hint = document.querySelector('[data-remind-hint]');
       if (g) {
         g.classList.toggle('on-grandma', !!state.modes.grandma);
         g.setAttribute('aria-pressed', state.modes.grandma ? 'true' : 'false');
@@ -2166,6 +2904,11 @@
         r.classList.toggle('on-rain', !!state.modes.rain);
         r.setAttribute('aria-pressed', state.modes.rain ? 'true' : 'false');
       }
+      if (rem) {
+        rem.classList.toggle('on-remind', !!state.modes.remind);
+        rem.setAttribute('aria-pressed', state.modes.remind ? 'true' : 'false');
+      }
+      if (hint) hint.hidden = !state.modes.remind;
     }
 
     function markSelected(slot) {
@@ -2207,6 +2950,7 @@
           state.done[key] = input.checked;
           slot.classList.toggle('is-done', input.checked);
           if (label) label.classList.toggle('is-on', input.checked);
+          stampDoneAt(day, idx, input.checked);
           save(state);
           updateProgress(day);
         });
@@ -2277,15 +3021,39 @@
     // modes
     const gBtn = document.getElementById('mode-grandma');
     const rBtn = document.getElementById('mode-rain');
+    const remBtn = document.getElementById('mode-remind');
     if (gBtn) gBtn.addEventListener('click', () => {
       state.modes.grandma = !state.modes.grandma;
       save(state); applyModes();
     });
     if (rBtn) rBtn.addEventListener('click', () => {
-      state.modes.rain = !state.modes.rain;
-      save(state); applyModes();
+      const turningOn = !state.modes.rain;
+      state.modes.rain = turningOn;
+      applyModes();
+      applyRainSuggestions(turningOn);
+    });
+    if (remBtn) remBtn.addEventListener('click', async () => {
+      if (!state.modes.remind) {
+        const ok = await ensureNotifyPermission();
+        if (!ok) {
+          alert('需要允許通知才能提醒。iPhone／iPad 請先用 Safari 加到主畫面，再從主畫面圖示開啟後允許通知。');
+          return;
+        }
+        state.modes.remind = true;
+        save(state);
+        applyModes();
+        startReminderLoop();
+        fireTestReminder();
+      } else {
+        state.modes.remind = false;
+        save(state);
+        applyModes();
+        stopReminderLoop();
+      }
     });
     applyModes();
+    if (state.modes.rain) applyRainSuggestions(true);
+    if (state.modes.remind) startReminderLoop();
 
     // copy day
     document.querySelectorAll('.btn-copy-day').forEach((btn) => {
@@ -2509,10 +3277,59 @@
     }
 
     function syncAllHomeProgress() {
-      document.querySelectorAll('article.day').forEach(updateProgress);
+      
+    // live schedule controls
+    document.querySelectorAll('[data-start-select]').forEach((sel) => {
+      const day = sel.closest('article.day');
+      if (!day) return;
+      if (state.scheduleStart[day.id]) sel.value = state.scheduleStart[day.id];
+      else if (day.dataset.dayStart) sel.value = day.dataset.dayStart;
+      sel.addEventListener('change', () => {
+        state.scheduleStart[day.id] = sel.value;
+        day.dataset.dayStart = sel.value;
+        save(state);
+        updateLiveSchedule(day);
+      });
+    });
+    document.querySelectorAll('[data-schedule-now]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const day = btn.closest('article.day');
+        if (!day) return;
+        const sel = day.querySelector('[data-start-select]');
+        const hm = fmtHM(nowMins());
+        if (sel) {
+          // snap to nearest option or inject
+          let best = [...sel.options].map((o) => o.value).sort((a, b) => Math.abs(parseHM(a) - nowMins()) - Math.abs(parseHM(b) - nowMins()))[0];
+          if (![...sel.options].some((o) => o.value === hm)) {
+            const opt = document.createElement('option');
+            opt.value = hm;
+            opt.textContent = `${hm} 現在`;
+            sel.appendChild(opt);
+            best = hm;
+          } else best = hm;
+          sel.value = best;
+          state.scheduleStart[day.id] = best;
+          day.dataset.dayStart = best;
+        }
+        save(state);
+        updateLiveSchedule(day);
+      });
+    });
+
+    document.querySelectorAll('article.day').forEach(updateProgress);
     }
     syncAllHomeProgress();
     loadWeatherForecasts();
+    registerTripServiceWorker();
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        const data = event.data || {};
+        if (data.type === 'reminder-click' && data.url) {
+          const hash = String(data.url).includes('#') ? String(data.url).split('#')[1] : '';
+          if (hash) location.hash = '#' + hash;
+        }
+      });
+    }
 
 
     // Highlight dock on scroll
