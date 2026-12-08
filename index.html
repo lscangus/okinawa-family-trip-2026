@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
       --sea: #0B4F6C;
@@ -119,32 +118,7 @@
     .route-node.shop { background: var(--coral); }
     .route-node.home { background: #8a5a2b; }
     .route-arrow { color: var(--sea); font-weight: 700; }
-    #trip-map {
-      width: 100%;
-      height: min(68vh, 560px);
-      min-height: 380px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      z-index: 1;
-      background: #d9e7ef;
-    }
-    .leaflet-container { font-family: "Noto Sans TC", system-ui, sans-serif; }
-    .map-pin {
-      background: #0B4F6C;
-      color: #fff;
-      border: 2px solid #fff;
-      border-radius: 999px;
-      padding: 3px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0,0,0,.25);
-      line-height: 1.2;
-    }
-    .map-pin.home { background: #8a5a2b; }
-    .map-pin.shop { background: #C45C26; }
-    .map-pin.air { background: #1a73e8; }
-    .gmap-fallback {
+    .gmap-overview {
       width: 100%;
       height: min(58vh, 480px);
       min-height: 320px;
@@ -152,30 +126,13 @@
       border-radius: 16px;
       background: #d9e7ef;
     }
-    .map-legend {
-      display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center;
+    .updated {
+      margin: 0;
+      text-align: center;
+      font-size: .82rem;
+      color: var(--muted);
     }
-    .map-legend span {
-      display: inline-flex; align-items: center; gap: .35rem;
-      background: #fff; border: 1px solid var(--line); border-radius: 999px;
-      padding: .25rem .65rem; font-size: .78rem; font-weight: 700; color: var(--sea-deep);
-    }
-    .dot {
-      width: .55rem; height: .55rem; border-radius: 50%; display: inline-block;
-    }
-    .dot.home { background: #8a5a2b; }
-    .dot.spot { background: var(--sea); }
-    .dot.shop { background: var(--coral); }
-    .dot.air { background: #1a73e8; }
-    .island-svg-wrap {
-      background: linear-gradient(180deg, #d7eef8, #f7fbff);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: .6rem;
-      overflow: hidden;
-    }
-    .island-svg-wrap svg { width: 100%; height: auto; display: block; }
-    .pin-label { font-family: "Noto Sans TC", sans-serif; font-size: 11px; font-weight: 700; fill: #07364A; }
+    .updated strong { color: var(--sea-deep); font-weight: 700; }
 
     .day { scroll-margin-top: 4.2rem; margin-top: 1.1rem; overflow: hidden; }
     .day-head {
@@ -321,8 +278,9 @@
     </header>
 
     <section class="section" id="overview">
-      <h2 class="section-title">整趟路線總覽地圖</h2>
+      <h2 class="section-title">整趟路線總覽</h2>
       <div class="route-visual">
+        <p class="updated">最後更新：<strong>2026-12-08 09:56</strong>（香港時間）</p>
         <div class="route-track">
           <div class="route-node">那霸機場<small>16 到 / 23 飛</small></div>
           <span class="route-arrow">→</span>
@@ -339,60 +297,18 @@
           <div class="route-node">本部<small>21 水族館</small></div>
         </div>
 
-        <div class="map-legend">
-          <span><i class="dot air"></i>機場／取還車</span>
-          <span><i class="dot home"></i>住宿</span>
-          <span><i class="dot spot"></i>風景／景點</span>
-          <span><i class="dot shop"></i>購物</span>
-        </div>
-
         <iframe
-          class="gmap-fallback no-print"
+          class="gmap-overview no-print"
           title="Google 地圖整趟路線"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen
-          src="https://maps.google.com/maps?f=d&hl=zh-TW&saddr=Naha+Airport&daddr=Okinawa+Outlet+Mall+Ashibinaa+to:Nago,+Okinawa+to:Cape+Manzamo+to:Mihama+American+Village,+Chatan+to:Yomitan,+Okinawa+to:Okinawa+Churaumi+Aquarium+to:Naha+Airport&ie=UTF8&t=m&z=9&layer=t&output=embed"
+          src="https://maps.google.com/maps?f=d&hl=zh-TW&saddr=Naha+Airport&daddr=Okinawa+Outlet+Mall+Ashibinaa+to:Nago,+Okinawa+to:Cape+Manzamo+to:Mihama+American+Village,+Chatan+to:Yomitan,+Okinawa+to:Okinawa+Churaumi+Aquarium+to:Naha+Airport&ie=UTF8&t=m&z=9&output=embed"
         ></iframe>
-
-        <div id="trip-map" class="no-print" aria-label="沖繩行程互動總覽地圖（含站名標籤）"></div>
-        <p class="muted" style="margin:0;font-size:.84rem;text-align:center">上方＝Google 路線圖；下方＝可點選站名的互動地圖（橘色粗線＋標籤）。</p>
 
         <div class="links" style="justify-content:center">
           <a class="btn-nav" href="https://www.google.com/maps/dir/Naha+Airport/Okinawa+Outlet+Mall+Ashibinaa/Nago+Okinawa/Cape+Manzamo/Mihama+American+Village/Yomitan+Okinawa/Okinawa+Churaumi+Aquarium/Naha+Airport" target="_blank" rel="noopener">用 Google 地圖開完整路線</a>
-          <a class="chip" href="https://www.google.com/maps/dir/?api=1&origin=Naha+Airport&destination=Naha+Airport&waypoints=Okinawa+Outlet+Mall+Ashibinaa%7CNago+Okinawa%7CCape+Manzamo%7CMihama+American+Village%7CYomitan+Okinawa%7COkinawa+Churaumi+Aquarium&travelmode=driving" target="_blank" rel="noopener">導航模式開啟</a>
         </div>
-
-        <div class="island-svg-wrap" aria-hidden="true">
-          <svg viewBox="0 0 360 520" role="img">
-            <title>沖繩本島行程示意圖</title>
-            <defs>
-              <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#b9dde8"/>
-                <stop offset="100%" stop-color="#e8f4f8"/>
-              </linearGradient>
-            </defs>
-            <rect width="360" height="520" fill="url(#seaGrad)"/>
-            <!-- simplified Okinawa main island -->
-            <path d="M210 40 C250 70 268 120 255 170 C248 210 235 250 220 290 C205 330 195 370 185 410 C175 450 160 485 130 500 C110 470 105 430 112 390 C120 340 135 300 150 255 C168 200 180 140 190 90 C196 65 200 48 210 40Z"
-              fill="#d8efe6" stroke="#0B4F6C" stroke-width="3" opacity="0.95"/>
-            <!-- route line -->
-            <path d="M145 470 L155 455 L205 210 L175 250 L165 310 L155 285 L210 120"
-              fill="none" stroke="#C45C26" stroke-width="3" stroke-dasharray="7 6" opacity="0.9"/>
-            <!-- pins -->
-            <g>
-              <circle cx="145" cy="470" r="7" fill="#1a73e8"/><text class="pin-label" x="158" y="474">那霸機場</text>
-              <circle cx="155" cy="455" r="7" fill="#C45C26"/><text class="pin-label" x="168" y="450">豊崎 Outlet</text>
-              <circle cx="205" cy="210" r="8" fill="#8a5a2b"/><text class="pin-label" x="218" y="205">名護住宿</text>
-              <circle cx="175" cy="250" r="7" fill="#0B4F6C"/><text class="pin-label" x="80" y="254">恩納・萬座毛</text>
-              <circle cx="165" cy="310" r="7" fill="#C45C26"/><text class="pin-label" x="50" y="314">北谷美國村</text>
-              <circle cx="155" cy="285" r="8" fill="#8a5a2b"/><text class="pin-label" x="50" y="280">讀谷住宿</text>
-              <circle cx="210" cy="120" r="7" fill="#0B4F6C"/><text class="pin-label" x="222" y="116">美麗海</text>
-            </g>
-            <text x="24" y="36" fill="#07364A" font-size="13" font-weight="700" font-family="Noto Sans TC, sans-serif">沖繩本島 · 北↑</text>
-          </svg>
-        </div>
-        <p class="muted" style="margin:0;font-size:.84rem;text-align:center">最下方示意圖：本島相對位置。若互動地圖空白，以上方 Google 路線圖為準。</p>
       </div>
     </section>
 
@@ -423,11 +339,12 @@
     <article class="day" id="d16">
       <header class="day-head">
         <p class="date">12/16（三）抵達日</p>
-        <p class="summary">香港 11:50 起飛 → 那霸 <strong>15:20</strong> 到 → 計程車取車 16:00 → 名護</p>
+        <p class="summary">香港 11:50 起飛 → 那霸 <strong>15:20</strong> 到 → 取車 → 名護 · <strong>晚上外食不自煮</strong></p>
         <div class="badge-row">
           <span class="badge">HX658 15:20 到</span>
           <span class="badge home">住名護</span>
           <span class="badge warn">取車時間緊</span>
+          <span class="badge ok">晚餐外食</span>
         </div>
       </header>
       <div class="day-body">
@@ -442,9 +359,6 @@
           <div class="time">15:20</div>
           <div>
             <p class="place-name">那霸機場抵達</p>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=Naha+Airport&hl=zh-TW&z=14&output=embed"></iframe>
-            </div>
             <p class="note">出關領行李 → 近距離計程車。六人建議 2 台（COLDIO 最多補助 2 台，留收據）。</p>
             <div class="links">
               <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&origin=%E9%82%A3%E9%9C%B8%E7%A9%BA%E6%B8%AF&destination=%E7%94%9F%E5%B4%8E%E5%B8%82%E8%B1%8A%E5%B4%8E1-411+TOMITON&travelmode=driving" target="_blank" rel="noopener">機場→TOMITON 導航</a>
@@ -461,9 +375,6 @@
               <div><b>電話</b><span>050-3815-4823</span></div>
               <div><b>營業</b><span>09:00–19:00</span></div>
             </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E8%B1%8A%E5%B4%8E1-411+TOMITON&hl=zh-TW&z=15&output=embed"></iframe>
-            </div>
             <div class="links">
               <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E6%B2%96%E7%B8%84%E7%9C%8C%E8%B1%8A%E8%A6%8B%E5%9F%8E%E5%B8%82%E8%B1%8A%E5%B4%8E1-411&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
               <a class="chip" href="https://www.google.com/maps/search/?api=1&query=TOMITON+%E8%B1%8A%E5%B4%8E" target="_blank" rel="noopener">在地圖開啟</a>
@@ -478,7 +389,7 @@
           </div>
         </div>
         <div class="slot">
-          <div class="time">16:20–19:00</div>
+          <div class="time">16:20–18:40</div>
           <div>
             <p class="place-name">開往名護 Airbnb</p>
             <div class="meta">
@@ -488,11 +399,45 @@
             <div class="links">
               <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&origin=%E8%B1%8A%E5%B4%8E1-411&destination=445+Yofuke,+Nago,+Okinawa&travelmode=driving" target="_blank" rel="noopener">TOMITON→名護住宿</a>
             </div>
-            <p class="note">途中可停<strong>道の駅許田</strong>買晚餐食材。</p>
+            <p class="note">抵達夜<strong>不建議自煮</strong>。許田 food court 約 18:00 關（L.O. 17:30），你們多半來不及正餐；頂多停一下廁所／買水、零食。晚餐改名護市區。</p>
             <div class="alt-box">
-              <h4>備選停留</h4>
+              <h4>途中可停（非正餐）</h4>
               <ul>
-                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&travelmode=driving" target="_blank" rel="noopener">道の駅許田</a> — 休息＋便當／島蔬菜</li>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&travelmode=driving" target="_blank" rel="noopener">道の駅許田</a> — 休息＋零食；正餐太晚就跳過</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slot">
+          <div class="time">~19:00</div>
+          <div>
+            <p class="place-name">晚餐首選｜Ryukyu Dining 家守家（YAMORIYA）</p>
+            <div class="food-card">
+              <p class="title">推薦菜（六人可分）</p>
+              <div class="dishes">
+                <span class="dish">やんばる島豚あぐーしゃぶしゃぶ</span>
+                <span class="dish">かりっと焼いたラフテー</span>
+                <span class="dish">ソーキ煮オーブン焼き</span>
+                <span class="dish">〆沖縄そば</span>
+              </div>
+            </div>
+            <div class="meta">
+              <div><b>地址</b><span>名護市東江5-14-24 1F（許田 IC 約 5 分；離世冨慶住宿很近）</span></div>
+              <div><b>電話</b><span>0980-52-3008</span></div>
+              <div><b>時間</b><span>火–土 17:30–24:00（16 日星期三有開；周一休）</span></div>
+              <div><b>為何選</b><span>本地琉球料理；有專用停車；六人可訂；適合抵達夜</span></div>
+            </div>
+            <div class="links">
+              <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E5%90%8D%E8%AD%B7%E5%B8%82%E6%9D%B1%E6%B1%9F5-14-24+YAMORIYA&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
+              <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Ryukyu+Dining+%E5%AE%B6%E5%AE%88%E5%AE%B6+YAMORIYA+%E5%90%8D%E8%AD%B7" target="_blank" rel="noopener">Google 店家頁</a>
+              <a class="chip" href="https://www.hotpepper.jp/strJ000604981/" target="_blank" rel="noopener">Hot Pepper 預約</a>
+            </div>
+            <p class="note">建議出發前或飛機上先訂 6 人席；あぐーしゃぶ要預約較穩。先入住丟行李再過去也行（車程很短）。</p>
+            <div class="alt-box">
+              <h4>晚餐備選</h4>
+              <ul>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E5%8F%A4%E6%B0%91%E5%AE%B6%E3%81%86%E3%81%B5%E3%82%84+%E5%90%8D%E8%AD%B7&travelmode=driving" target="_blank" rel="noopener">古民家うふや</a> — 阿古豬／琉球套餐很有氣氛，但<strong>停車後要走斜坡</strong>，外婆較累時不要選</li>
+                <li><a href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&travelmode=driving" target="_blank" rel="noopener">AEON 名護</a> — 太累就 food court／超市熟食，順手買明早自煮食材</li>
               </ul>
             </div>
           </div>
@@ -525,9 +470,6 @@
               <div><b>Mapcode</b><span class="mapcode">206 312 038*55</span></div>
               <div><b>門票</b><span>¥100</span></div>
               <div><b>車程</b><span>名護約 35–45 分</span></div>
-            </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E4%B8%87%E5%BA%A7%E6%AF%9B&hl=zh-TW&z=15&output=embed"></iframe>
             </div>
             <p class="note">崖岸草原／象鼻岩。風大就縮短。外婆走最近展望點即可。</p>
             <div class="links">
@@ -562,9 +504,6 @@
               <div><b>時間</b><span>約 08:00–24:00（以現場為準）</span></div>
               <div><b>為何選</b><span>週四可開；海景老店；有停車場</span></div>
             </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%82%A4%E3%83%B3+%E6%81%A9%E7%B4%8D&hl=zh-TW&z=15&output=embed"></iframe>
-            </div>
             <div class="links">
               <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%82%A4%E3%83%B3+%E6%81%A9%E7%B4%8D%E6%9D%91&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
               <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%82%A4%E3%83%B3+%E6%81%A9%E7%B4%8D" target="_blank" rel="noopener">Google 店家頁</a>
@@ -588,9 +527,6 @@
               <div><b>Mapcode</b><span class="mapcode">206 062 685</span></div>
               <div><b>停車</b><span>約 ¥100／時</span></div>
               <div><b>電話</b><span>098-982-5339</span></div>
-            </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E7%9C%9F%E6%A0%84%E7%94%B0%E5%B2%AC&hl=zh-TW&z=15&output=embed"></iframe>
             </div>
             <p class="note"><strong>只在停車場／展望台</strong>看岩岸與藍海。不要下階梯去青之洞窟海邊。</p>
             <div class="links">
@@ -629,9 +565,6 @@
               <div><b>海灘 Mapcode</b><span class="mapcode">206 626 415*62</span></div>
               <div><b>榕樹</b><span>名護市大東1-1</span></div>
             </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=21%E4%B8%96%E7%B4%80%E3%81%AE%E6%A3%AE%E3%83%93%E3%83%BC%E3%83%81&hl=zh-TW&z=14&output=embed"></iframe>
-            </div>
             <div class="links">
               <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=21%E4%B8%96%E7%B4%80%E3%81%AE%E6%A3%AE%E3%83%93%E3%83%BC%E3%83%81&travelmode=driving" target="_blank" rel="noopener">導航海灘</a>
               <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E3%81%B2%E3%82%93%E3%81%B7%E3%82%93%E3%82%AC%E3%82%B8%E3%83%A5%E3%83%9E%E3%83%AB+%E5%90%8D%E8%AD%B7&travelmode=driving" target="_blank" rel="noopener">導航榕樹</a>
@@ -664,9 +597,6 @@
               <div><b>電話</b><span>050-5484-5602</span></div>
               <div><b>停車</b><span>約 50 台</span></div>
             </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E5%90%8D%E8%AD%B7%E6%9B%B2%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3&hl=zh-TW&z=15&output=embed"></iframe>
-            </div>
             <div class="links">
               <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E5%90%8D%E8%AD%B7%E6%9B%B2%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
               <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E8%AD%B7%E6%9B%B2%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener">Google 店家頁</a>
@@ -687,9 +617,6 @@
             <div class="meta">
               <div><b>Mapcode</b><span class="mapcode">33 526 452*52</span></div>
               <div><b>車程</b><span>名護約 50–65 分；回程約 1 小時</span></div>
-            </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E7%BE%8E%E6%B5%9C%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E3%83%B3%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8&hl=zh-TW&z=15&output=embed"></iframe>
             </div>
             <p class="note">海邊＋逛街。車停靠近要逛的區塊，不要走完全園。外婆坐咖啡店等即可。</p>
             <div class="links">
@@ -759,9 +686,6 @@
               <div><b>食堂</b><span>11:00–15:30（L.O.15:00）</span></div>
               <div><b>電話</b><span>098-958-7333</span></div>
             </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97&hl=zh-TW&z=15&output=embed"></iframe>
-            </div>
             <div class="links">
               <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
               <a class="chip" href="https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener">Google 店家頁</a>
@@ -782,9 +706,6 @@
             <div class="meta">
               <div><b>Mapcode</b><span class="mapcode">1005 685 378*55</span></div>
               <div><b>重點</b><span>大獅子＋海岸岩壁展望 · 不上燈塔</span></div>
-            </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E6%AE%8B%E6%B3%A2%E5%B2%AC&hl=zh-TW&z=14&output=embed"></iframe>
             </div>
             <div class="links">
               <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E6%AE%8B%E6%B3%A2%E5%B2%AC%E5%85%AC%E5%9C%92&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
@@ -829,9 +750,6 @@
               <div><b>Mapcode</b><span class="mapcode">33 855 411*84</span></div>
               <div><b>玩法</b><span>只逛入口最近 1–2 間</span></div>
             </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E3%82%84%E3%81%A1%E3%82%80%E3%82%93%E3%81%AE%E9%87%8C+%E8%AA%AD%E8%B0%B7&hl=zh-TW&z=15&output=embed"></iframe>
-            </div>
             <div class="links">
               <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&destination=%E3%82%84%E3%81%A1%E3%82%80%E3%82%93%E3%81%AE%E9%87%8C&travelmode=driving" target="_blank" rel="noopener">一鍵導航</a>
             </div>
@@ -862,9 +780,6 @@
               <div><b>Mapcode</b><span class="mapcode">33 792 300</span></div>
               <div><b>電話</b><span>098-956-1640</span></div>
               <div><b>時間</b><span>約 11:00–16:00</span></div>
-            </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E6%B5%B7%E4%BA%BA%E9%A3%9F%E5%A0%82+%E9%83%BD%E5%B1%8B&hl=zh-TW&z=15&output=embed"></iframe>
             </div>
             <p class="note">建議 11:00–11:15 到。二樓有樓梯，陪外婆慢慢上。</p>
             <div class="links">
@@ -931,9 +846,6 @@
               <div><b>地址</b><span>本部町石川424（海洋博公園）</span></div>
               <div><b>導航關鍵字</b><span>海洋博公園／美ら海水族館</span></div>
               <div><b>車程</b><span>讀谷約 70–90 分</span></div>
-            </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E6%B2%96%E7%B8%84%E7%BE%8E%E3%82%89%E6%B5%B7%E6%B0%B4%E6%97%8F%E9%A4%A8&hl=zh-TW&z=14&output=embed"></iframe>
             </div>
             <p class="note">P7 可借輪椅。路線：黑潮大水槽 → 休息 → 海豚秀（坐看）→ 離開。</p>
             <div class="links">
@@ -1008,9 +920,6 @@
               <div><b>地址</b><span>豊崎1-188</span></div>
               <div><b>Mapcode</b><span class="mapcode">232 544 541*15</span></div>
               <div><b>時間</b><span>10:00–20:00</span></div>
-            </div>
-            <div class="map-frame">
-              <iframe loading="lazy" src="https://maps.google.com/maps?q=%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC&hl=zh-TW&z=15&output=embed"></iframe>
             </div>
             <div class="food-card">
               <p class="title">Outlet 內可簡單吃</p>
@@ -1090,14 +999,14 @@
         <div><b>COLDIO</b><span>050-3815-4823</span></div>
         <div><b>海人食堂</b><span>098-956-1640</span></div>
         <div><b>名護曲</b><span>050-5484-5602</span></div>
+        <div><b>家守家 YAMORIYA</b><span>0980-52-3008</span></div>
         <div><b>御菓子御殿</b><span>098-958-7333</span></div>
       </div>
     </section>
 
-    <p class="footer">沖繩家族行 · 更新含備選景點／地圖／一鍵導航／推薦菜</p>
+    <p class="footer">沖繩家族行 · 最後更新 2026-12-08 09:56（香港時間）</p>
   </main>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     document.querySelectorAll('.mapcode').forEach((el) => {
       el.title = '點一下複製';
@@ -1113,66 +1022,6 @@
         }
       });
     });
-
-    (function initTripMap() {
-      const el = document.getElementById('trip-map');
-      if (!el || typeof L === 'undefined') {
-        if (el) el.innerHTML = '<p style="padding:1rem;text-align:center">互動地圖載入失敗，請用上方 Google 路線圖。</p>';
-        return;
-      }
-
-      const places = [
-        { name: '那霸機場', day: '16/23', lat: 26.206, lng: 127.6465, kind: 'air' },
-        { name: '豊崎取還車', day: '16/23', lat: 26.1615, lng: 127.6548, kind: 'shop' },
-        { name: '名護住宿', day: '16–18', lat: 26.5755, lng: 127.985, kind: 'home' },
-        { name: '萬座毛', day: '17', lat: 26.5048, lng: 127.8503, kind: 'spot' },
-        { name: '真榮田岬', day: '17', lat: 26.4435, lng: 127.7645, kind: 'spot' },
-        { name: '美國村', day: '18', lat: 26.3168, lng: 127.7565, kind: 'shop' },
-        { name: '讀谷住宿', day: '19–22', lat: 26.4085, lng: 127.7428, kind: 'home' },
-        { name: '殘波岬', day: '19', lat: 26.4408, lng: 127.7122, kind: 'spot' },
-        { name: '海人食堂', day: '20', lat: 26.3965, lng: 127.7188, kind: 'spot' },
-        { name: '美麗海', day: '21', lat: 26.6942, lng: 127.8779, kind: 'spot' }
-      ];
-
-      const route = places.map((p) => [p.lat, p.lng]);
-
-      const map = L.map(el, { scrollWheelZoom: false });
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        maxZoom: 18,
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
-      }).addTo(map);
-
-      L.polyline(route, {
-        color: '#C45C26',
-        weight: 6,
-        opacity: 0.95
-      }).addTo(map);
-
-      const bounds = L.latLngBounds([]);
-      places.forEach((p) => {
-        const icon = L.divIcon({
-          className: '',
-          html: `<div class="map-pin ${p.kind}">${p.name}<br><span style="font-weight:500;opacity:.9">${p.day}</span></div>`,
-          iconSize: [1, 1],
-          iconAnchor: [40, 12]
-        });
-        const marker = L.marker([p.lat, p.lng], { icon }).addTo(map);
-        marker.bindPopup(`<strong>${p.name}</strong><br>Day ${p.day}`);
-        bounds.extend([p.lat, p.lng]);
-      });
-
-      function refit() {
-        map.invalidateSize();
-        map.fitBounds(bounds, { padding: [36, 36], maxZoom: 10 });
-      }
-
-      refit();
-      setTimeout(refit, 150);
-      setTimeout(refit, 600);
-      window.addEventListener('resize', refit);
-      window.addEventListener('hashchange', () => setTimeout(refit, 100));
-      el.addEventListener('click', () => map.scrollWheelZoom.enable(), { once: true });
-    })();
   </script>
 </body>
 </html>
