@@ -1,6 +1,6 @@
 /* Okinawa trip guide — local reminder notifications */
-const CACHE = 'okinawa-trip-2026-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest'];
+const CACHE = 'okinawa-trip-2026-v5';
+const ASSETS = ['./manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -19,6 +19,21 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  // Always network-first for the HTML page so overview/day router updates show up
+  const isDoc = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  if (isDoc) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(req).then((cached) => cached || fetch(req).catch(() => caches.match('./index.html')))
   );

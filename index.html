@@ -31,7 +31,7 @@
       --radius: 16px;
       --shadow: 0 8px 22px rgba(6, 49, 66, 0.07);
       --touch: 44px;
-      --dock-h: 3.55rem;
+      --dock-h: 3.9rem;
       --focus: 0 0 0 3px rgba(10, 77, 102, 0.28);
     }
     ::selection { background: rgba(10, 77, 102, 0.18); }
@@ -45,16 +45,20 @@
       background:
         linear-gradient(180deg, #e8f3f6 0%, #eef5f7 28%, var(--sand) 72%, #e9f2f4 100%);
       line-height: 1.55;
-      padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 1.2rem);
+      padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 3rem);
       -webkit-tap-highlight-color: rgba(10,77,102,.12);
     }
     a { color: var(--sea); }
     .wrap {
       width: min(920px, calc(100% - 1.25rem));
       margin: 0 auto;
-      padding-bottom: 1.5rem;
+      padding-bottom: 2.25rem;
       padding-left: env(safe-area-inset-left, 0px);
       padding-right: env(safe-area-inset-right, 0px);
+    }
+    body.view-day .wrap {
+      /* Extra clearance so sticky bottom dock never eats the day card */
+      padding-bottom: calc(var(--dock-h) + 2.75rem);
     }
 
     /* ===== Bottom dock (thumb-friendly) ===== */
@@ -595,19 +599,30 @@
       .day-main .slot { padding-left: 1.1rem; padding-right: 1.15rem; }
       .day-map {
         position: sticky;
-        top: 0.65rem;
+        top: 0.5rem;
         align-self: start;
+        z-index: 1; /* below bottom dock (z-index 50) */
         border-bottom: 0;
         margin: .65rem .65rem .65rem 0;
         border-radius: 14px;
         border: 1px solid var(--line);
         padding: .9rem .95rem 1rem;
         background: #f7fbfd;
-        max-height: calc(100dvh - var(--dock-h) - env(safe-area-inset-bottom, 0px) - 1.2rem);
+        /* Must clear fixed bottom dock — map was painting under it as a blue strip */
+        max-height: calc(100dvh - var(--dock-h) - env(safe-area-inset-bottom, 0px) - 1.1rem);
         overflow: auto;
         -webkit-overflow-scrolling: touch;
         gap: .5rem;
         box-shadow: var(--shadow);
+      }
+      body.view-day .day-map {
+        /* Short enough that even under the day header it clears the bottom dock */
+        top: 0.5rem;
+        max-height: min(460px, calc(100dvh - var(--dock-h) - env(safe-area-inset-bottom, 0px) - 2rem));
+      }
+      body.view-day .day-map .gmap-day {
+        max-height: min(280px, 36dvh);
+        aspect-ratio: 4 / 3;
       }
       .gmap-day {
         height: auto;
@@ -850,9 +865,114 @@
       .home-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    body.view-day .trip-home { /* optional future */ }
+
+    /* Overview vs day page views — hidden days take NO scroll space */
+    body.view-overview article.day,
+    body.view-overview #shops {
+      display: none !important;
+    }
+    body.view-day .trip-home,
+    body.view-day #shops,
+    body.view-day article.day:not(.is-active-day) {
+      display: none !important;
+      height: 0 !important;
+      overflow: hidden !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+    }
+    body.view-day article.day.is-active-day {
+      display: block !important;
+      min-height: calc(100dvh - var(--dock-h, 56px) - 2rem);
+      /* Room so sticky map can release above the fixed bottom dock */
+      padding-bottom: calc(var(--dock-h) + 2.5rem);
+      margin-bottom: 0.5rem;
+    }
+    body.view-shops .trip-home,
+    body.view-shops article.day {
+      display: none !important;
+    }
+    body.view-shops #shops {
+      display: block !important;
+    }
+    .day-nav-switch,
+    .day-view-label,
+    .day-pager,
+    .day-edge,
+    body.view-day .btn-back-home {
+      display: none !important; /* day nav lives only in bottom dock */
+    }
+    body.view-day .dock-scroll a.is-active-day {
+      background: var(--sea);
+      color: #fff;
+      border-radius: 999px;
+    }
 
     .btn-back-home { text-decoration: none; }
+
+    body.view-day .day-actions {
+      position: static;
+      margin: .25rem 0 .1rem;
+    }
+
+    @media (min-width: 900px) {
+      body.view-day .day-map {
+        top: 0.65rem;
+      }
+    }
+
+    /* Single bottom chrome: 總覽 + ‹ › + dates */
+    .dock-day-flip {
+      display: none;
+      flex-shrink: 0;
+      align-items: center;
+      gap: .25rem;
+    }
+    body.view-day .dock-day-flip { display: flex; }
+    .dock-day-flip a {
+      min-height: var(--touch);
+      min-width: var(--touch);
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--sea-deep);
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0 .2rem;
+    }
+    .dock-day-flip a.dock-overview {
+      min-width: auto;
+      padding: 0 .7rem;
+      font-size: .8rem;
+      font-weight: 700;
+      background: var(--foam);
+    }
+    .dock-day-flip a[aria-disabled="true"] {
+      opacity: .35;
+      pointer-events: none;
+    }
+    body.view-day .dock-scroll a[href="#home"] {
+      display: none; /* 總覽 lives in dock-day-flip */
+    }
+    .dock-now {
+      display: none;
+      flex-shrink: 0;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--sea-deep);
+      padding: 0 .35rem;
+      max-width: 5.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body.view-day .dock-now { display: none; } /* dates chips already show current day */
 
 
     .day-timing {
@@ -920,17 +1040,30 @@
     .grandma-wc-tip li { margin: .15rem 0; }
 
     @media print {
+      body.view-overview article.day,
+      body.view-day article.day,
+      body.view-shops article.day,
+      body.view-day .trip-home,
+      body.view-shops .trip-home {
+        display: block !important;
+      }
+      body.view-day #shops, body.view-overview #shops { display: block !important; }
       .dock, .no-print, .day-map, .day-actions, .route-pick-main, .done-check, .day-weather, .week-weather, .home-toolbar, .home-wx-strip, .home-hero-actions { display: none !important; }
       body { background: #fff; padding-bottom: 0; }
       .day, .card { box-shadow: none; break-inside: avoid; }
     }
 </style>
 </head>
-<body>
+<body class="view-overview">
 <div aria-label="行程快速導覽" class="dock no-print" role="navigation">
 <div class="dock-inner">
+<div aria-label="當日導覽" class="dock-day-flip" id="dock-day-flip">
+<a class="dock-overview" href="#home" id="dock-overview" title="返回總覽">總覽</a>
+<a aria-label="前一日" href="#d16" id="dock-flip-prev">‹</a>
+<a aria-label="後一日" href="#d17" id="dock-flip-next">›</a>
+</div>
 <div class="dock-scroll" id="dock-days">
-<a href="#home">主頁</a>
+<a href="#home">總覽</a>
 <a data-day="16" href="#d16">16</a>
 <a data-day="17" href="#d17">17</a>
 <a data-day="18" href="#d18">18</a>
@@ -952,7 +1085,7 @@
 <header class="home-hero">
 <div class="home-hero-text">
 <h1>沖繩家族行</h1>
-<p>2026/12/16–23 · 6 人（含外婆）· 點一天進入行程工作區</p>
+<p>2026/12/16–23 · 6 人（含外婆）· 點日期進入當日；底欄左右切日</p>
 </div>
 <div class="home-hero-actions no-print">
 <button class="btn btn-primary" id="btn-home-today" type="button">開啟今日</button>
@@ -963,8 +1096,8 @@
 <button aria-pressed="false" class="mode-toggle" id="mode-grandma" type="button">外婆模式</button>
 <button aria-pressed="false" class="mode-toggle" id="mode-rain" title="開啟後會改選室內備選，並在地圖更新車程" type="button">雨天模式</button>
 <button aria-pressed="false" class="mode-toggle" id="mode-remind" title="截止前 15 分鐘推播提醒（需允許通知；iPhone/iPad 建議加到主畫面）" type="button">提前提醒</button>
-<p class="remind-hint no-print" data-remind-hint hidden>提醒已開：每個時段／關鍵截止前約 15 分鐘通知。iPhone／iPad 請用 Safari「分享 → 加到主畫面」後從圖示開啟，並允許通知。</p>
-<p class="updated home-updated">最後更新：<strong>2026-12-08 13:20</strong>（香港時間）</p>
+<p class="remind-hint no-print" data-remind-hint="" hidden="">提醒已開：每個時段／關鍵截止前約 15 分鐘通知。iPhone／iPad 請用 Safari「分享 → 加到主畫面」後從圖示開啟，並允許通知。</p>
+<p class="updated home-updated">最後更新：<strong>2026-12-08 13:55</strong>（香港時間）</p>
 </div>
 <div class="home-days" id="home-days">
 <a class="home-tile" data-home-day="d16" href="#d16">
@@ -1074,7 +1207,7 @@
 <div class="home-drawer-block" id="overview">
 <h2 class="section-title">整趟路線</h2>
 <div class="route-visual">
-<p class="updated">最後更新：<strong>2026-12-08 13:20</strong>（香港時間）</p>
+<p class="updated">最後更新：<strong>2026-12-08 13:55</strong>（香港時間）</p>
 <div class="route-track">
 <div class="route-node">那霸機場<small>16 到 / 23 飛</small></div>
 <span class="route-arrow">→</span>
@@ -1100,7 +1233,7 @@
 <div class="grid-2">
 <section class="card">
 <h2>怎麼用</h2>
-<ul class="checklist"><li>主頁八格是整趟行程；點一天進入當日工作區。</li><li>當日可選主行程／備選，右側（iPad）地圖即時更新。</li><li>一鍵導航開 Google Maps；點 Mapcode 可複製。</li><li>勾「完成」追進度；「複製今日」可貼到 WhatsApp。</li><li>外婆模式強調少走路；雨天模式會改選室內備選並更新地圖車程。</li><li>「提前提醒」可在時段／關鍵截止前約 15 分鐘通知（iPhone／iPad 建議加到主畫面）。</li></ul>
+<ul class="checklist"><li>總覽頁看整趟八天；點一天進入「當日專頁」（只顯示那天）。</li><li>當日可選主行程／備選，右側（iPad）地圖即時更新。</li><li>一鍵導航開 Google Maps；點 Mapcode 可複製。</li><li>勾「完成」追進度；「複製今日」可貼到 WhatsApp。</li><li>外婆模式強調少走路；雨天模式會改選室內備選並更新地圖車程。</li><li>「提前提醒」可在時段／關鍵截止前約 15 分鐘通知（iPhone／iPad 建議加到主畫面）。</li></ul>
 </section>
 <section class="card">
 <h2>住宿</h2>
@@ -1142,7 +1275,7 @@
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：晚餐改 AEON 名護 food court／超市熟食，少走路、可順便買明早食材。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：晚餐改 AEON 名護 food court／超市熟食，少走路、可順便買明早食材。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print">
 <button class="btn btn-ghost btn-copy-day" data-day="d16" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d16">0/0 完成</span>
 </div>
@@ -1285,7 +1418,7 @@
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：岬角改 Orion 啤酒工廠（需預約）或 AEON 名護；午餐改道の駅許田較穩。地圖會自動切到雨天備選。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：岬角改 Orion 啤酒工廠（需預約）或 AEON 名護；午餐改道の駅許田較穩。地圖會自動切到雨天備選。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print">
 <button class="btn btn-ghost btn-copy-day" data-day="d17" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d17">0/0 完成</span>
 </div>
@@ -1430,7 +1563,7 @@
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：海邊改 Orion 工廠；購物改 AEON 或あしびなー（室內）。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：海邊改 Orion 工廠；購物改 AEON 或あしびなー（室內）。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print">
 <button class="btn btn-ghost btn-copy-day" data-day="d18" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d18">0/0 完成</span>
 </div>
@@ -1582,7 +1715,7 @@
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：御菓子御殿本身偏室內；殘波岬改座喜味茶房／MaxValu 或先入住休息。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：御菓子御殿本身偏室內；殘波岬改座喜味茶房／MaxValu 或先入住休息。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print">
 <button class="btn btn-ghost btn-copy-day" data-day="d19" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d19">0/0 完成</span>
 </div>
@@ -1708,7 +1841,7 @@
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：陶器之里改 Gala青い海（室內多）；午餐改座喜味茶房。採買 BBQ 本來就在超市室內。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：陶器之里改 Gala青い海（室內多）；午餐改座喜味茶房。採買 BBQ 本來就在超市室內。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print">
 <button class="btn btn-ghost btn-copy-day" data-day="d20" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d20">0/0 完成</span>
 </div>
@@ -1867,7 +2000,7 @@
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：水族館本身室內，可照去；若風大浪大或太累，改 AEON／讀谷近處室內。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>雨天建議：水族館本身室內，可照去；若風大浪大或太累，改 AEON／讀谷近處室內。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print">
 <button class="btn btn-ghost btn-copy-day" data-day="d21" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d21">0/0 完成</span>
 </div>
@@ -1972,7 +2105,7 @@
 <div aria-live="polite" class="day-weather no-print" data-wx-slot="">
 <span class="wx-loading">天氣載入中…</span>
 </div>
-<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>婚禮日：Alivila 室內為主，照時間軸；雨天注意下車點與室內動線，輪椅請先預約。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="rain-suggest no-print" data-rain-suggest=""><strong>雨天模式已開</strong><span>婚禮日：Alivila 室內為主，照時間軸；雨天注意下車點與室內動線，輪椅請先預約。</span></div><p class="live-schedule-status no-print" data-schedule-status="" style="margin:.4rem 0 0;font-size:.8rem;color:var(--muted)">勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。</p><div class="day-actions no-print">
 <button class="btn btn-ghost btn-copy-day" data-day="d22" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d22">0/0 完成</span>
 </div>
@@ -2089,7 +2222,7 @@
 </div>
 <p class="live-schedule-status" data-schedule-status="">勾選「完成」後，後面時段會依實際進度重算。</p>
 </div>
-<div class="day-actions no-print"><a class="btn btn-ghost btn-back-home" href="#home">← 主頁</a>
+<div class="day-actions no-print">
 <button class="btn btn-ghost btn-copy-day" data-day="d23" type="button">複製今日</button>
 <span class="day-progress" data-progress-for="d23">0/0 完成</span>
 </div>
@@ -2219,7 +2352,7 @@
 <div><b>御菓子御殿</b><span>098-958-7333</span></div>
 </div>
 </section>
-<p class="footer">沖繩家族行 · 最後更新 2026-12-08 13:20（香港時間）</p>
+<p class="footer">沖繩家族行 · 最後更新 2026-12-08 13:55（香港時間）</p>
 </main>
 <script>
   (function () {
@@ -3118,24 +3251,128 @@
       document.querySelectorAll('#dock-days a').forEach((a) => a.classList.toggle('is-today', a.getAttribute('href') === '#' + id));
       document.querySelectorAll('.home-tile').forEach((t) => t.classList.toggle('is-today', t.dataset.homeDay === id));
     }
+
+    const DAY_PAGE_IDS = ['d16', 'd17', 'd18', 'd19', 'd20', 'd21', 'd22', 'd23'];
+
+    function neighborDay(id, delta) {
+      const i = DAY_PAGE_IDS.indexOf(id);
+      if (i < 0) return null;
+      return DAY_PAGE_IDS[i + delta] || null;
+    }
+
+    function goDayPage(id) {
+      if (!id || !document.getElementById(id)) return;
+      if (location.hash !== '#' + id) location.hash = '#' + id;
+      else setAppView('#' + id);
+    }
+
+    function wireFlipControl(el, targetId, isLink) {
+      if (!el) return;
+      if (!targetId) {
+        if (isLink) {
+          el.setAttribute('aria-disabled', 'true');
+          el.href = '#home';
+        } else {
+          el.disabled = true;
+          el.onclick = null;
+        }
+        return;
+      }
+      if (isLink) {
+        el.removeAttribute('aria-disabled');
+        el.href = '#' + targetId;
+      } else {
+        el.disabled = false;
+        el.onclick = () => goDayPage(targetId);
+      }
+    }
+
+    function syncDayPager(activeId) {
+      const prev = neighborDay(activeId, -1);
+      const next = neighborDay(activeId, 1);
+      // Bottom dock is the only day chrome
+      wireFlipControl(document.getElementById('dock-flip-prev'), prev, true);
+      wireFlipControl(document.getElementById('dock-flip-next'), next, true);
+      const overview = document.getElementById('dock-overview');
+      if (overview) overview.href = '#home';
+    }
+
+    function setAppView(hash) {
+      const raw = (hash || location.hash || '#home').replace(/^#/, '') || 'home';
+      const body = document.body;
+      body.classList.remove('view-overview', 'view-day', 'view-shops');
+      document.querySelectorAll('article.day').forEach((d) => d.classList.remove('is-active-day'));
+      document.querySelectorAll('#dock-days a').forEach((a) => a.classList.remove('is-active-day', 'is-today'));
+
+      if (raw === 'home' || raw === 'overview' || raw === '') {
+        body.classList.add('view-overview');
+        const todayId = tripDayIdForTokyo();
+        if (todayId) {
+          try { markTodayChrome(todayId); } catch (e) {}
+        } else {
+          const homeLink = document.querySelector('#dock-days a[href="#home"]');
+          if (homeLink) homeLink.classList.add('is-today');
+        }
+        window.scrollTo(0, 0);
+        return 'overview';
+      }
+      if (raw === 'shops') {
+        body.classList.add('view-shops');
+        const link = document.querySelector('#dock-days a[href="#shops"]');
+        if (link) link.classList.add('is-today');
+        const shops = document.getElementById('shops');
+        if (shops) shops.scrollIntoView({ block: 'start' });
+        return 'shops';
+      }
+      const day = document.getElementById(raw);
+      if (day && day.matches('article.day')) {
+        body.classList.add('view-day');
+        day.classList.add('is-active-day');
+        const link = document.querySelector(`#dock-days a[href="#${raw}"]`);
+        if (link) {
+          link.classList.add('is-active-day');
+          link.classList.add('is-today');
+        }
+        syncDayPager(raw);
+        // refresh live schedule / map for focused day
+        try { updateProgress(day); } catch (e) {}
+        try { refreshDay(day); } catch (e) {}
+        requestAnimationFrame(syncDockHeightVar);
+        window.scrollTo(0, 0);
+        return 'day';
+      }
+      // fallback overview
+      body.classList.add('view-overview');
+      window.scrollTo(0, 0);
+      return 'overview';
+    }
+
     function goToday(scroll) {
-      const id = tripDayIdForTokyo() || 'home';
+      const id = tripDayIdForTokyo() || 'd16';
       markTodayChrome(id);
       if (scroll) {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (location.hash !== '#' + id) location.hash = '#' + id;
+        else setAppView('#' + id);
       }
       return id;
     }
+
     document.getElementById('btn-today')?.addEventListener('click', () => goToday(true));
-    document.getElementById('btn-home-today')?.addEventListener('click', () => goToday(true));
+    document.getElementById('btn-home-today')?.addEventListener('click', () => {
+      // From overview, open today's day page (not just scroll)
+      goToday(true);
+    });
     document.getElementById('btn-open-map')?.addEventListener('click', () => {
+      // Stay on overview; expand map drawer
+      if (location.hash && location.hash !== '#home') location.hash = '#home';
+      setAppView('#home');
       const d = document.getElementById('trip-map-drawer');
       if (d) {
         d.open = true;
-        d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        requestAnimationFrame(() => d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       }
     });
+    // Mark today on tiles/dock without forcing day view on first load
     goToday(false);
 
 
@@ -3332,17 +3569,75 @@
     }
 
 
-    // Highlight dock on scroll
-    const dayEls = [...document.querySelectorAll('article.day, #home, #shops')];
-    const io = new IntersectionObserver((entries) => {
-      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!vis) return;
-      const id = vis.target.id;
-      document.querySelectorAll('#dock-days a').forEach((a) => {
-        a.classList.toggle('is-today', a.getAttribute('href') === '#' + id);
-      });
-    }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.4] });
-    dayEls.forEach((el) => io.observe(el));
+    // Dock highlight is driven by setAppView (overview / day / shops)
+
+    // Keep CSS --dock-h in sync with the real bottom dock (flip buttons change height)
+    function syncDockHeightVar() {
+      const dock = document.querySelector('.dock');
+      if (!dock) return;
+      const h = Math.ceil(dock.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--dock-h', h + 'px');
+    }
+    syncDockHeightVar();
+    window.addEventListener('resize', syncDockHeightVar);
+
+    // overview <-> day page router
+    window.addEventListener('hashchange', () => {
+      setAppView(location.hash);
+      requestAnimationFrame(syncDockHeightVar);
+    });
+    setAppView(location.hash || '#home');
+    requestAnimationFrame(syncDockHeightVar);
+
+    // Keyboard ← → flips day pages (ignore when typing)
+    window.addEventListener('keydown', (e) => {
+      if (!document.body.classList.contains('view-day')) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+      const raw = (location.hash || '').replace(/^#/, '');
+      if (e.key === 'ArrowLeft') {
+        const prev = neighborDay(raw, -1);
+        if (prev) { e.preventDefault(); goDayPage(prev); }
+      } else if (e.key === 'ArrowRight') {
+        const next = neighborDay(raw, 1);
+        if (next) { e.preventDefault(); goDayPage(next); }
+      } else if (e.key === 'Escape') {
+        location.hash = '#home';
+      }
+    });
+
+    // Swipe left/right on day page (phone)
+    (function bindDaySwipe() {
+      let x0 = null, y0 = null, t0 = 0;
+      const threshold = 56;
+      document.addEventListener('touchstart', (e) => {
+        if (!document.body.classList.contains('view-day')) return;
+        if (e.touches.length !== 1) return;
+        x0 = e.touches[0].clientX;
+        y0 = e.touches[0].clientY;
+        t0 = Date.now();
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        if (x0 == null || !document.body.classList.contains('view-day')) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - x0;
+        const dy = t.clientY - y0;
+        x0 = y0 = null;
+        if (Math.abs(dx) < threshold || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        if (Date.now() - t0 > 800) return;
+        const raw = (location.hash || '').replace(/^#/, '');
+        if (dx < 0) goDayPage(neighborDay(raw, 1));
+        else goDayPage(neighborDay(raw, -1));
+      }, { passive: true });
+    })();
+
+    // Bust stale service-worker HTML cache once
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.getRegistrations?.().then((regs) => {
+        regs.forEach((r) => r.update());
+      }).catch(() => {});
+    }
+
   })();
   </script>
 </body>
