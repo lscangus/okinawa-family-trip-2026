@@ -356,7 +356,16 @@
       font-size: .86rem;
     }
     .meta div { display: grid; grid-template-columns: 4.2rem 1fr; gap: .4rem; align-items: start; }
+    .meta.phone-book div { grid-template-columns: 6.6rem 1fr; }
     .meta b { color: var(--muted); font-weight: 500; }
+    .meta a.tel {
+      color: var(--sea-deep);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(11, 79, 108, .35);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .meta a.tel:active { opacity: .75; }
     .mapcode {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700;
       color: var(--sea-deep); background: #fff; border: 1px dashed rgba(11,79,108,.25);
@@ -455,6 +464,22 @@
       background: transparent; border: 0; border-top: 1px solid #ead9c6; border-radius: 0;
     }
     .food-card .title { font-weight: 700; margin: 0 0 .25rem; }
+    .veg-note {
+      margin: .4rem 0 .15rem;
+      padding: .45rem .6rem;
+      border-radius: 10px;
+      background: #eef8f0;
+      border: 1px solid #c5e0cb;
+      color: #245532;
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+    .veg-note strong { color: #1a4026; }
+    .dish.is-veg {
+      background: #eef8f0;
+      border-color: #c5e0cb;
+      color: #245532;
+    }
 
     .bbq-list {
       margin-top: .7rem; padding: .75rem .85rem;
@@ -1131,7 +1156,7 @@
 <button aria-pressed="false" class="mode-toggle" id="mode-rain" title="開啟後會改選室內備選，並在地圖更新車程" type="button">雨天模式</button>
 <button aria-pressed="false" class="mode-toggle" id="mode-remind" title="截止前 15 分鐘推播提醒（需允許通知；iPhone/iPad 建議加到主畫面）" type="button">提前提醒</button>
 <p class="remind-hint no-print" data-remind-hint="" hidden="">提醒已開：每個時段／關鍵截止前約 15 分鐘通知。iPhone／iPad 請用 Safari「分享 → 加到主畫面」後從圖示開啟，並允許通知。</p>
-<p class="updated home-updated">最後更新：<strong>2026-12-08 15:12</strong>（香港時間）</p>
+<p class="updated home-updated">最後更新：<strong>2026-12-08 16:35</strong>（香港時間）</p>
 </div>
 <div class="home-days" id="home-days">
 <a class="home-tile" data-home-day="d16" href="#d16">
@@ -1287,7 +1312,7 @@
 <div class="home-drawer-block" id="overview">
 <h2 class="section-title">整趟路線</h2>
 <div class="route-visual">
-<p class="updated">最後更新：<strong>2026-12-08 15:12</strong>（香港時間）</p>
+<p class="updated">最後更新：<strong>2026-12-08 16:35</strong>（香港時間）</p>
 <p class="muted" style="margin:.2rem 0 .55rem;font-size:.82rem">依日程順序：抵達取車 → 名護 → 西海岸／美國村 → 讀谷 → 水族館／行禮 → Outlet 還車飛回</p>
 <div class="route-track">
 <div class="route-node">那霸機場<small>16 到</small></div>
@@ -1344,6 +1369,7 @@
 <li>不上：殘波燈塔、部瀨名展望塔螺旋梯、座喜味城牆、真榮田下海階梯。</li>
 <li>21 日水族館少走：黑潮大水槽＋坐著看海豚秀。</li>
 <li>輪椅價目／預約／各地點 → 打開上方抽屜「外婆輪椅全部資訊」。</li>
+<li>同行有<strong>素食者</strong>：沖繩料理多含豬肉／高湯，點餐說「肉なし・ベジタリアン可？」。各外食時段至少一間可協調素食；詳見當日綠框提示。</li>
 </ul>
 </div>
 </div>
@@ -1401,7 +1427,7 @@
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
-<div><b>確認號</b><span>r87332340</span></div>
+<div><b>確認號</b><span class="mapcode" title="點一下複製">r87332340</span></div>
 <div><b>地址</b><span>豊見城市豊崎1-411 TOMITON 1F</span></div>
 <div><b>電話</b><span>050-3815-4823</span></div>
 <div><b>營業</b><span>09:00–19:00</span></div>
@@ -1450,8 +1476,9 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score">★ 3.33</span><span class="resto-budget">¥4,000–4,999 · 99 則</span></div>
 </div>
-<div class="dishes"><span class="dish">やんばる島豚あぐーしゃぶしゃぶ</span><span class="dish">かりっと焼いたラフテー</span><span class="dish">ソーキ煮オーブン焼き</span><span class="dish">〆沖縄そば</span></div>
+<div class="dishes"><span class="dish">やんばる島豚あぐーしゃぶしゃぶ</span><span class="dish">かりっと焼いたラフテー</span><span class="dish">ソーキ煮オーブン焼き</span><span class="dish">〆沖縄そば</span><span class="dish is-veg">島豆腐カプレーゼ</span><span class="dish is-veg">やんばるサラダ</span></div>
 <p class="resto-tip">建議預約；開車者不能喝酒試飲同行的酒類。 停車：有專用／店前停車。</p>
+<p class="veg-note"><strong>素食</strong>：非素食店，但菜單有島豆腐・沙拉・ゴーヤー／ソーメンちゃんぷる（請說「豚肉なし」；蛋／高湯以現場確認）。全素較穩 → 改 AEON 名護買熟食／自煮。</p>
 <div class="links resto-links">
 <a class="chip" href="https://tabelog.com/okinawa/A4702/A470201/47000595/" rel="noopener" target="_blank">Tabelog</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Ryukyu%20Dining%20%E5%AE%B6%E5%AE%88%E5%AE%B6%EF%BC%88YAMORIYA%EF%BC%89" rel="noopener" target="_blank">Google 地圖</a></div>
@@ -1480,8 +1507,8 @@
 <div class="alt-box">
 <h4>晚餐備選</h4>
 <ul>
-<li class="walk-heavy"><label class="route-pick"><input data-label="うふや" data-lat="26.60350" data-lng="128.00800" name="d16-s1" type="radio" value="古民家うふや 名護"/><span class="pick-body"><span class="pick-title">うふや</span><span class="pick-note">Tabelog ★3.49 · 阿古豬しゃぶ · 有停車但下車後走斜坡</span></span></label><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4702/A470201/47000122/" rel="noopener" target="_blank">Tabelog</a><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%8F%A4%E6%B0%91%E5%AE%B6%E3%81%86%E3%81%B5%E3%82%84+%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d16-s1" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">太累就 food court／超市熟食，順手買明早自煮食材 · 停車：大型免費停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li class="walk-heavy"><label class="route-pick"><input data-label="うふや" data-lat="26.60350" data-lng="128.00800" name="d16-s1" type="radio" value="古民家うふや 名護"/><span class="pick-body"><span class="pick-title">うふや</span><span class="pick-note">Tabelog ★3.49 · 阿古豬しゃぶ · 素食弱 · 有停車但下車後走斜坡</span></span></label><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4702/A470201/47000122/" rel="noopener" target="_blank">Tabelog</a><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%8F%A4%E6%B0%91%E5%AE%B6%E3%81%86%E3%81%B5%E3%82%84+%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d16-s1" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護 ★素食穩</span><span class="pick-note">food court／超市熟食・便當・豆腐沙拉；順手買明早自煮 · 大型免費停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
 </ul>
 </div>
 </div>
@@ -1569,8 +1596,9 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score">★ 3.49</span><span class="resto-budget">約 ¥1,000–1,999 · 727 則</span></div>
 </div>
-<div class="dishes"><span class="dish">元祖牛尾肉煮込み／名物スープ</span><span class="dish">シーサイドサンド</span><span class="dish">マッシュルームスープ</span><span class="dish">フライライス</span></div>
+<div class="dishes"><span class="dish">元祖牛尾肉煮込み／名物スープ</span><span class="dish">シーサイドサンド</span><span class="dish">マッシュルームスープ</span><span class="dish">フライライス</span><span class="dish is-veg">野菜サンド</span><span class="dish is-veg">チーズサンド</span></div>
 <p class="resto-tip">週三公休；17 日星期四可開。海景老店，現金為主。 停車：店前＋側邊停車場（較大）。</p>
+<p class="veg-note"><strong>素食</strong>：官方有「野菜サンド」、薯條、芝士／蛋三明治（蛋奶素可）。湯底多為肉湯，勿當素食。要吃得飽 → 改道の駅許田買豆腐・沙拉・梅飯糰。</p>
 <div class="links resto-links">
 <a class="chip" href="https://tabelog.com/okinawa/A4703/A470303/47000156/" rel="noopener" target="_blank">Tabelog</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B7%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%82%A4%E3%83%B3" rel="noopener" target="_blank">Google 地圖</a></div>
@@ -1596,7 +1624,7 @@
 </div>
 <div class="alt-box">
 <h4>午餐備選（週四可用）</h4>
-<ul><li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" data-rain="1" name="d17-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田</span><span class="pick-note">沖繩そば／牛排／塔可；順便買菜 · 停車：道の駅免費大停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li><li class="rain-prefer"><label class="route-pick"><input data-label="きじむなぁ" data-lat="26.49700" data-lng="127.84300" data-rain="1" name="d17-s2" type="radio" value="Taco rice cafe kijimuna Onna"/><span class="pick-body"><span class="pick-title">きじむなぁ</span><span class="pick-note">推薦：オムタコ、經典塔可飯 · 停車：店附近／路邊（較小）</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%BF%E3%82%B3%E3%83%A9%E3%82%A4%E3%82%B9cafe+%E3%81%8D%E3%81%98%E3%82%80%E3%81%AA%E3%81%81+%E6%81%A9%E7%B4%8D&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li><li class="muted">なかむらそば（アーサそば）很有名，但<strong>週四公休</strong>，今天不要排。</li></ul>
+<ul><li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" data-rain="1" name="d17-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田 ★素食較穩</span><span class="pick-note">多櫃位可選沙拉／豆腐／梅飯糰；順便買菜 · 免費大停車場</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li><li class="rain-prefer"><label class="route-pick"><input data-label="きじむなぁ" data-lat="26.49700" data-lng="127.84300" data-rain="1" name="d17-s2" type="radio" value="Taco rice cafe kijimuna Onna"/><span class="pick-body"><span class="pick-title">きじむなぁ</span><span class="pick-note">塔可飯為主（肉醬）；素食弱 · 停車較小</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%BF%E3%82%B3%E3%83%A9%E3%82%A4%E3%82%B9cafe+%E3%81%8D%E3%81%98%E3%82%80%E3%81%AA%E3%81%81+%E6%81%A9%E7%B4%8D&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li><li class="muted">なかむらそば（アーサそば）很有名，但<strong>週四公休</strong>，今天不要排。</li></ul>
 </div>
 </div>
 </div>
@@ -1707,8 +1735,9 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score">★ 3.45</span><span class="resto-budget">¥1,000–1,999 · 224 則</span></div>
 </div>
-<div class="dishes"><span class="dish">スペシャル名護曲そば</span><span class="dish">ソーキそば</span><span class="dish">ゴーヤーチャンプルー定食</span><span class="dish">テビチ煮つけ定食</span></div>
+<div class="dishes"><span class="dish">スペシャル名護曲そば</span><span class="dish">ソーキそば</span><span class="dish">ゴーヤーチャンプルー定食</span><span class="dish">テビチ煮つけ定食</span><span class="dish is-veg">フーチャンプルー定食</span><span class="dish is-veg">島トーフチャンプルー</span></div>
 <p class="resto-tip">週四公休；18 日星期五可開。大停車場，適合家族。</p>
+<p class="veg-note"><strong>素食</strong>：菜單廣（約 200 種），可點フー／島豆腐チャンプルー、ゆしドーフ；請說「豚肉・ラードなし」。沖繩そば湯多為豚骨，勿點。旅記亦提有素食可選—到場再確認。</p>
 <div class="links resto-links">
 <a class="chip" href="https://tabelog.com/okinawa/A4702/A470201/47000288/" rel="noopener" target="_blank">Tabelog</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%8D%E8%AD%B7%E6%9B%B2%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" rel="noopener" target="_blank">Google 地圖</a></div>
@@ -1734,8 +1763,8 @@
 <div class="alt-box">
 <h4>午餐備選</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" data-rain="1" name="d18-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田</span></span></label></li>
-<li>到美國村再吃（較晚午餐）</li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" data-rain="1" name="d18-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田 ★素食較穩</span><span class="pick-note">多櫃位可自選；免費大停車場</span></span></label></li>
+<li>到美國村再吃（較晚午餐；素食者選沙拉／披薩蔬食櫃位）</li>
 </ul>
 </div>
 </div>
@@ -1836,8 +1865,9 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score muted">Tabelog 參考見連結</span><span class="resto-budget">食堂約 ¥1,000–2,000</span></div>
 </div>
-<div class="dishes"><span class="dish">紅いもタルト</span><span class="dish">沖縄そば</span><span class="dish">ゴーヤーチャンプルー</span><span class="dish">紅芋甜點試吃</span></div>
+<div class="dishes"><span class="dish">紅いもタルト</span><span class="dish">沖縄そば</span><span class="dish">ゴーヤーチャンプルー</span><span class="dish is-veg">フーチャンプルー</span><span class="dish is-veg">にんじんしりしり</span><span class="dish is-veg">揚げ出し島豆腐</span></div>
 <p class="resto-tip">伴手禮＋午餐同一地；食堂 L.O.15:00。 停車：本店大型免費停車場。</p>
+<p class="veg-note"><strong>素食</strong>：花笠有フーチャンプルー・にんじんしりしり・揚げ出し島豆腐・枝豆（ゴーヤー通常含豚肉／蛋，請改訂）。今日（六）亦可改 <b>We are Vegan</b>（全素，見備選）。</p>
 <div class="links resto-links">
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">地圖／店家</a>
 </div>
@@ -1864,8 +1894,9 @@
 <div class="alt-box">
 <h4>午餐備選</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d19-s1" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば（離新住宿近） · 停車：城跡／茶房周邊停車</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li>先入住再找讀谷餐廳</li>
+<li><label class="route-pick"><input data-label="We are Vegan" data-lat="26.37880" data-lng="127.74350" name="d19-s1" type="radio" value="We are Vegan Yomitan"/><span class="pick-body"><span class="pick-title">We are Vegan ★全素</span><span class="pick-note">古堅 · 六／日／一 11:30–16:00 · 停車約 8 台 · 建議預約 090-2981-7383</span></span></label><a class="chip alt-nav" href="https://wearevegan2018.stores.jp/" rel="noopener" target="_blank">官網</a><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=We+are+Vegan+%E8%AA%AD%E8%B0%B7+%E5%8F%A4%E5%A0%85&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d19-s1" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば為主（湯多豚骨）· 素食弱 · 近新住宿</span></span></label><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li>先入住再找讀谷餐廳／超市</li>
 </ul>
 </div>
 </div>
@@ -1984,6 +2015,7 @@
 </div>
 <div class="dishes"><span class="dish">海人丼</span><span class="dish">炸鮪魚墨魚汁咖哩飯</span><span class="dish">生魚片盛合</span><span class="dish">海ぶどう</span></div>
 <p class="resto-tip">建議早到；二樓有樓梯，陪外婆慢慢上。火曜休。 停車：漁港周邊停車場，建議早到。</p>
+<p class="veg-note"><strong>素食</strong>：漁港海鮮食堂，幾乎無素食主食。素食者今日請改備選 <b>We are Vegan</b>（日開；全素／GF），或超市便當後回住。</p>
 <div class="links resto-links">
 <a class="chip" href="https://tabelog.com/okinawa/A4703/A470304/47020238/" rel="noopener" target="_blank">Tabelog</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%B7%E4%BA%BA%E9%A3%9F%E5%A0%82%EF%BC%88%E9%83%BD%E5%B1%8B%E6%BC%81%E6%B8%AF%EF%BC%89" rel="noopener" target="_blank">Google 地圖</a></div>
@@ -2011,8 +2043,9 @@
 <div class="alt-box">
 <h4>午餐備選</h4>
 <ul>
-<li><label class="route-pick"><input data-label="もめんばる" data-lat="26.39600" data-lng="127.73200" name="d20-s2" type="radio" value="浜辺のキッチン もめんばる"/><span class="pick-body"><span class="pick-title">もめんばる</span><span class="pick-note">Tabelog ★3.08 · 海景中華／あぐー黑酢酢豚 · 停車約15台（建議訂位）</span></span></label><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4703/A470304/47009115/" rel="noopener" target="_blank">Tabelog</a><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B5%9C%E8%BE%BA%E3%81%AE%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3+%E3%82%82%E3%82%81%E3%82%93%E3%81%B0%E3%82%8B&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d20-s2" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば · 停車：城跡／茶房周邊停車</span></span></label></li>
+<li><label class="route-pick"><input data-label="We are Vegan" data-lat="26.37880" data-lng="127.74350" name="d20-s2" type="radio" value="We are Vegan Yomitan"/><span class="pick-body"><span class="pick-title">We are Vegan ★全素</span><span class="pick-note">今日（日）有開 11:30–16:00 · 停車約 8 台 · 建議預約</span></span></label><a class="chip alt-nav" href="https://wearevegan2018.stores.jp/" rel="noopener" target="_blank">官網</a><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=We+are+Vegan+%E8%AA%AD%E8%B0%B7+%E5%8F%A4%E5%A0%85&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li><label class="route-pick"><input data-label="もめんばる" data-lat="26.39600" data-lng="127.73200" name="d20-s2" type="radio" value="浜辺のキッチン もめんばる"/><span class="pick-body"><span class="pick-title">もめんばる</span><span class="pick-note">海景中華／あぐー · 素食弱 · 建議訂位</span></span></label><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4703/A470304/47009115/" rel="noopener" target="_blank">Tabelog</a><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B5%9C%E8%BE%BA%E3%81%AE%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3+%E3%82%82%E3%82%81%E3%82%93%E3%81%B0%E3%82%8B&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d20-s2" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば（湯多豚骨）· 素食弱</span></span></label></li>
 </ul>
 </div>
 </div>
@@ -2049,7 +2082,9 @@
 <h4>BBQ 採買清單（點一下打勾）</h4>
 <label><input data-bbq="炭／点火劑" type="checkbox"/> 炭／点火劑</label>
 <label><input data-bbq="肉（牛／豬／雞）" type="checkbox"/> 肉（牛／豬／雞）</label>
-<label><input data-bbq="蔬菜／菇" type="checkbox"/> 蔬菜／菇</label>
+<label><input data-bbq="蔬菜／菇" type="checkbox"/> 蔬菜／菇／玉米</label>
+<label><input data-bbq="豆腐／厚揚げ" type="checkbox"/> 豆腐／厚揚げ（素食者主食）</label>
+<label><input data-bbq="素食醬料" type="checkbox"/> 素食醬（鹽麴／味噌／醬油；勿混烤肉盤）</label>
 <label><input data-bbq="調味／醬" type="checkbox"/> 調味／醬</label>
 <label><input data-bbq="飲料／水" type="checkbox"/> 飲料／水</label>
 <label><input data-bbq="鋁箔／烤盤紙" type="checkbox"/> 鋁箔／烤盤紙</label>
@@ -2146,6 +2181,7 @@
 <div class="park-row"><b>停車</b><span>水族館大型停車場（收費）；人多時可能排隊</span></div>
 <div class="wc-row"><b>輪椅</b><span>免費（電動為主）：停 P7 立體停車場 1F「車いす・ベビーカー貸出所」先到先得、不可預約；需證件＋申請書。館內不另借。閉園 30 分前須還。官方：churaumi.okinawa/guide/accessibility/</span></div></div>
 <p class="note">註冊完成後安排兩家人一齊玩，預計水族館。P7 一樓免費借電動輪椅（先到先得、需證件）。路線建議：黑潮大水槽 → 休息 → 海豚秀（坐看）→ 離開。若體力或時間不足，可改讀谷近處短遊。</p>
+<p class="veg-note"><strong>素食</strong>：園區／附近多海鮮與沖繩そば；素食者可自備零食，或午餐改超市／回住自煮。館內問「ベジタリアンメニューありますか？」。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B2%96%E7%B8%84%E7%BE%8E%E3%82%89%E6%B5%B7%E6%B0%B4%E6%97%8F%E9%A4%A8&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
 <a class="chip" href="https://churaumi.okinawa/" rel="noopener" target="_blank">官網</a>
@@ -2260,6 +2296,7 @@
 <div class="park-row"><b>停車</b><span>若同場：酒店免費停車；晚宴後回讀谷住</span></div>
 <div class="wc-row"><b>輪椅</b><span>若在 Alivila：沿用酒店預約之輪椅；晚宴後協助回車</span></div></div>
 <p class="note">晚宴後若有人喝酒請安排代駕／拼車。回住宿路線可先存進手機離線地圖。</p>
+<p class="veg-note"><strong>素食</strong>：行禮／晚宴務必<strong>事前向酒店／籌備方報素食</strong>（ベジタリアン／ヴィーガン、蛋奶可否）。現場臨時改較難。</p>
 <div class="alt-box">
 <h4>空檔／緩衝（僅時間許可）</h4>
 <ul>
@@ -2346,6 +2383,7 @@
 <span class="dish">各品牌午餐</span>
 <span class="dish">フードテラス</span>
 </div>
+<p class="veg-note"><strong>素食</strong>：選沙拉／義式蔬食／麵包櫃；避開沖繩そば湯麵。也可先超市買便當。</p>
 </div>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%B2%96%E7%B8%84%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
@@ -2432,21 +2470,24 @@
 </article>
 </div>
 </section>
-<section class="section card">
+<section class="section card" id="phones">
 <h2>實用電話</h2>
-<div class="meta">
-<div><b>報警</b><span>110</span></div>
-<div><b>急救</b><span>119</span></div>
-<div><b>機場輪椅外借</b><span>098-858-7760</span></div>
-<div><b>COLDIO</b><span>050-3815-4823</span></div>
-<div><b>海人食堂</b><span>098-956-1640</span></div>
-<div><b>名護曲</b><span>050-5484-5602</span></div>
-<div><b>家守家 YAMORIYA</b><span>0980-52-3008</span></div>
-<div><b>Orion 工廠</b><span>0570-00-4103</span></div>
-<div><b>御菓子御殿</b><span>098-958-7333</span></div>
+<div class="meta phone-book">
+<div><b>報警</b><span><a class="tel" href="tel:110">110</a></span></div>
+<div><b>急救</b><span><a class="tel" href="tel:119">119</a></span></div>
+<div><b>機場輪椅</b><span><a class="tel" href="tel:0988587760">098-858-7760</a></span></div>
+<div><b>COLDIO</b><span><a class="tel" href="tel:05038154823">050-3815-4823</a></span></div>
+<div><b>Alivila</b><span><a class="tel" href="tel:0989829111">098-982-9111</a></span></div>
+<div><b>讀谷役所</b><span><a class="tel" href="tel:0989829201">098-982-9201</a></span></div>
+<div><b>海人食堂</b><span><a class="tel" href="tel:0989561640">098-956-1640</a></span></div>
+<div><b>名護曲</b><span><a class="tel" href="tel:05054845602">050-5484-5602</a></span></div>
+<div><b>家守家</b><span><a class="tel" href="tel:0980523008">0980-52-3008</a></span></div>
+<div><b>Orion</b><span><a class="tel" href="tel:0570004103">0570-00-4103</a></span></div>
+<div><b>御菓子御殿</b><span><a class="tel" href="tel:0989587333">098-958-7333</a></span></div>
+<div><b>We are Vegan</b><span><a class="tel" href="tel:09029817383">090-2981-7383</a></span></div>
 </div>
 </section>
-<p class="footer">沖繩家族行 · 最後更新 2026-12-08 15:12（香港時間）</p>
+<p class="footer">沖繩家族行 · 最後更新 2026-12-08 16:35（香港時間）</p>
 </main>
 <script>
   (function () {
@@ -2642,16 +2683,28 @@
       const mm = m % 60;
       return `${String(h).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
     }
+    function tokyoParts() {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Tokyo',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      const get = (type) => parts.find((p) => p.type === type)?.value;
+      return {
+        y: get('year'),
+        m: get('month'),
+        d: get('day'),
+        h: Number(get('hour') === '24' ? '0' : get('hour')),
+        min: Number(get('minute'))
+      };
+    }
     function todayISO() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const mo = String(d.getMonth() + 1).padStart(2, '0');
-      const da = String(d.getDate()).padStart(2, '0');
-      return `${y}-${mo}-${da}`;
+      const p = tokyoParts();
+      return `${p.y}-${p.m}-${p.d}`;
     }
     function nowMins() {
-      const d = new Date();
-      return d.getHours() * 60 + d.getMinutes();
+      const p = tokyoParts();
+      return p.h * 60 + p.min;
     }
 
     function slotDuration(slot) {
@@ -2787,6 +2840,11 @@
           timeEl.classList.remove('is-live', 'is-warn');
           timeEl.classList.toggle('is-done-stamp', done);
           if (fm != null) cursor = Math.max(cursor, fm);
+          // Fixed key nodes (flights etc.) must still receive "下一站"
+          if (!done && !nextMarked) {
+            slot.classList.add('is-next');
+            nextMarked = true;
+          }
           return;
         }
 
@@ -3283,6 +3341,36 @@
     if (state.modes.remind) startReminderLoop();
 
     // copy day
+    function scrollToNextStop(day, smooth) {
+      if (!day) return null;
+      const next = day.querySelector('.slot.is-next')
+        || [...day.querySelectorAll('.day-body > .slot')].find((s) => !s.classList.contains('is-done'));
+      if (!next) return null;
+      next.scrollIntoView({ behavior: smooth === false ? 'auto' : 'smooth', block: 'start' });
+      return next;
+    }
+
+    document.querySelectorAll('.day-actions').forEach((actions) => {
+      if (actions.querySelector('[data-next-stop]')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-ghost';
+      btn.dataset.nextStop = '1';
+      btn.textContent = '下一站';
+      btn.title = '跳到下一個未完成時段';
+      btn.addEventListener('click', () => {
+        const day = actions.closest('article.day');
+        if (!day) return;
+        try { updateLiveSchedule(day); } catch (e) {}
+        if (!scrollToNextStop(day, true)) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+      const copy = actions.querySelector('.btn-copy-day');
+      if (copy) actions.insertBefore(btn, copy);
+      else actions.appendChild(btn);
+    });
+
     document.querySelectorAll('.btn-copy-day').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const day = document.getElementById(btn.dataset.day);
@@ -3301,14 +3389,26 @@
           '（來自家族行程網頁）'
         ].filter(Boolean);
         const text = lines.join('\n');
+        const old = btn.textContent;
         try {
-          await navigator.clipboard.writeText(text);
-          const old = btn.textContent;
-          btn.textContent = '已複製';
-          setTimeout(() => { btn.textContent = old; }, 1000);
+          if (navigator.share) {
+            await navigator.share({ title: `沖繩 · ${title}`, text });
+            btn.textContent = '已分享';
+          } else {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = '已複製';
+          }
         } catch (e) {
-          prompt('複製行程：', text);
+          if (e && e.name === 'AbortError') return;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = '已複製';
+          } catch (err) {
+            prompt('複製行程：', text);
+            return;
+          }
         }
+        setTimeout(() => { btn.textContent = old; }, 1000);
       });
     });
 
@@ -3365,7 +3465,8 @@
       if (!targetId) {
         if (isLink) {
           el.setAttribute('aria-disabled', 'true');
-          el.href = '#home';
+          el.removeAttribute('href');
+          el.onclick = (e) => { e.preventDefault(); };
         } else {
           el.disabled = true;
           el.onclick = null;
@@ -3375,6 +3476,7 @@
       if (isLink) {
         el.removeAttribute('aria-disabled');
         el.href = '#' + targetId;
+        el.onclick = null;
       } else {
         el.disabled = false;
         el.onclick = () => goDayPage(targetId);
@@ -3433,6 +3535,10 @@
         try { refreshDay(day); } catch (e) {}
         requestAnimationFrame(syncDockHeightVar);
         window.scrollTo(0, 0);
+        // On trip day, land near the next unfinished stop
+        if (day.dataset.wxDate === todayISO()) {
+          requestAnimationFrame(() => scrollToNextStop(day, false));
+        }
         return 'day';
       }
       // fallback overview
