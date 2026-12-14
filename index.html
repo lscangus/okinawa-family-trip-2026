@@ -484,126 +484,96 @@
     /* Legacy in-slot chip — replaced by between-stop .drive-leg bars */
     .slot-drive { display: none !important; }
 
+    /* Quiet leave line — lives in content column only, never in .time */
     .slot-leave-cue {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: .35rem .55rem;
-      margin: .45rem 0 .15rem;
-      padding: .55rem .7rem;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #fff6e8, #ffe8cc);
-      border: 1.5px solid rgba(154, 78, 0, .35);
-      color: var(--warn);
-      font-weight: 800;
-      line-height: 1.3;
+      display: block;
+      margin: .35rem 0 .2rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--sea-deep);
+      font-size: .82rem;
+      font-weight: 650;
+      line-height: 1.35;
     }
     .slot-leave-cue[hidden] { display: none !important; }
-    .slot-leave-cue-kicker {
-      font-size: .68rem;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      opacity: .85;
-    }
     .slot-leave-cue-time {
-      font-size: 1.15rem;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
-      color: #7a3a00;
+      color: var(--sea);
     }
-    .slot-leave-cue-to {
-      flex: 1 1 8rem;
-      font-size: .78rem;
-      font-weight: 700;
-      color: var(--sea-deep);
-    }
-    .slot.is-next .slot-leave-cue {
-      box-shadow: 0 0 0 3px rgba(154, 78, 0, .12);
-    }
+    .slot-leave-cue.is-fixed .slot-leave-cue-time { color: var(--warn); }
+    .slot-leave-cue-to { color: var(--muted); font-weight: 600; }
 
     .drive-leg {
       display: block;
-      margin: .35rem .55rem;
+      margin: .28rem .55rem;
       padding: 0;
     }
     .drive-leg[hidden] { display: none !important; }
     .drive-leg-card {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: .55rem .75rem;
-      align-items: center;
-      padding: .65rem .8rem;
-      border-radius: 14px;
-      background: #eef7fa;
-      border: 1.5px solid rgba(11, 95, 122, .28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .2rem .65rem;
+      padding: .5rem .7rem;
+      border-radius: 10px;
+      background: rgba(11, 95, 122, .06);
+      border: 1px solid rgba(11, 95, 122, .14);
       color: var(--sea-deep);
-      box-shadow: 0 1px 0 rgba(255,255,255,.85);
     }
     .drive-leg.is-fixed .drive-leg-card {
-      background: linear-gradient(135deg, #fff7ec, #ffe9cc);
-      border-color: rgba(154, 78, 0, .4);
+      background: rgba(154, 78, 0, .07);
+      border-color: rgba(154, 78, 0, .22);
     }
     .drive-leg.is-live .drive-leg-card {
-      background: #e8f7ef;
-      border-color: rgba(15, 107, 72, .4);
+      border-color: rgba(11, 95, 122, .28);
     }
     .drive-leg-go {
-      display: grid;
-      gap: .08rem;
-      justify-items: start;
-      min-width: 5.6rem;
-      padding: .35rem .55rem;
-      border-radius: 10px;
-      background: var(--sea);
-      color: #fff;
-      text-align: left;
-    }
-    .drive-leg.is-fixed .drive-leg-go {
-      background: #9A4E00;
-    }
-    .drive-leg.is-live:not(.is-fixed) .drive-leg-go {
-      background: var(--ok);
+      display: inline-flex;
+      align-items: baseline;
+      gap: .35rem;
+      flex: 0 0 auto;
     }
     .drive-leg-go-label {
-      font-size: .62rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-      opacity: .92;
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .02em;
     }
+    .drive-leg.is-fixed .drive-leg-go-label { color: var(--warn); }
     .drive-leg-go-time {
-      font-size: 1.2rem;
-      font-weight: 850;
+      font-size: 1.05rem;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
-      line-height: 1.05;
+      color: var(--sea);
+      line-height: 1;
     }
+    .drive-leg.is-fixed .drive-leg-go-time { color: var(--warn); }
     .drive-leg-body {
-      display: grid;
-      gap: .18rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .15rem .55rem;
       min-width: 0;
+      flex: 1 1 12rem;
     }
     .drive-leg-route {
-      font-size: .8rem;
-      font-weight: 800;
-      letter-spacing: .01em;
-      line-height: 1.25;
+      font-size: .78rem;
+      font-weight: 700;
+      line-height: 1.3;
       overflow-wrap: anywhere;
     }
     .drive-leg-meta {
-      font-size: .74rem;
-      font-weight: 700;
-      opacity: .92;
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--muted);
       line-height: 1.3;
     }
-    .drive-leg-arrive {
-      font-size: .72rem;
-      font-weight: 750;
-      color: var(--muted);
-    }
-    .drive-leg.is-fixed .drive-leg-arrive { color: var(--warn); }
+    .drive-leg-arrive { display: none; }
     @media (min-width: 768px) {
-      .drive-leg { margin: .4rem .95rem .4rem 6.5rem; }
-      .drive-leg-go-time { font-size: 1.28rem; }
-      .drive-leg-route { font-size: .84rem; }
-      .slot-leave-cue { margin-left: 0; }
+      .drive-leg { margin: .32rem .95rem .32rem 6.5rem; }
+      .drive-leg-go-time { font-size: 1.1rem; }
     }
 
     .route-pick-main {
@@ -1432,7 +1402,7 @@
 <button aria-pressed="false" class="mode-toggle" id="mode-rain" title="開啟後會改選室內備選，並在地圖更新車程" type="button">雨天模式</button>
 <button aria-pressed="false" class="mode-toggle" id="mode-remind" title="截止前 15 分鐘推播提醒（需允許通知；iPhone/iPad 建議加到主畫面）" type="button">提前提醒</button>
 <p class="remind-hint no-print" data-remind-hint="" hidden="">提醒已開：每個時段／關鍵截止前約 15 分鐘通知。iPhone／iPad 請用 Safari「分享 → 加到主畫面」後從圖示開啟，並允許通知。</p>
-<p class="updated home-updated">最後更新：<strong>2026-12-14 13:55</strong>（香港時間）</p>
+<p class="updated home-updated">最後更新：<strong>2026-12-14 14:00</strong>（香港時間）</p>
 </div>
 <div class="home-days" id="home-days">
 <a class="home-tile" data-home-day="d16" href="#d16">
@@ -1662,7 +1632,7 @@
 <div class="home-drawer-block" id="overview">
 <h2 class="section-title">整趟路線</h2>
 <div class="route-visual">
-<p class="updated">最後更新：<strong>2026-12-14 13:55</strong>（香港時間）</p>
+<p class="updated">最後更新：<strong>2026-12-14 14:00</strong>（香港時間）</p>
 <p class="muted" style="margin:.2rem 0 .55rem;font-size:.82rem">依日程順序：抵達取車 → 名護 → 西海岸／美國村 → 讀谷 → 水族館／行禮 → Outlet 還車飛回</p>
 <div class="route-track">
 <div class="route-node">那霸機場<small>16 到</small></div>
@@ -3348,7 +3318,7 @@
 <div><b>レストラン海洋</b><span><a class="tel" href="tel:0980530832">0980-53-0832</a></span></div>
 </div>
 </section>
-<p class="footer">沖繩家族行 · 最後更新 2026-12-14 13:55（香港時間）</p>
+<p class="footer">沖繩家族行 · 最後更新 2026-12-14 14:00（香港時間）</p>
 </main>
 <script>
   (function () {
@@ -3479,29 +3449,35 @@
 
     function ensureDriveLegBefore(slot) {
       let leg = slot.previousElementSibling;
+      const markup = '<div class="drive-leg-card"><div class="drive-leg-go"><span class="drive-leg-go-label">出發</span><span class="drive-leg-go-time"></span></div><div class="drive-leg-body"><span class="drive-leg-route"></span><span class="drive-leg-meta"></span></div></div>';
       if (leg && leg.classList.contains('drive-leg')) {
-        if (!leg.querySelector('.drive-leg-go-time')) {
-          leg.innerHTML = '<div class="drive-leg-card"><div class="drive-leg-go"><span class="drive-leg-go-label">最遲出發</span><span class="drive-leg-go-time"></span></div><div class="drive-leg-body"><span class="drive-leg-route"></span><span class="drive-leg-meta"></span><span class="drive-leg-arrive"></span></div></div>';
+        if (!leg.querySelector('.drive-leg-go-time') || leg.querySelector('.drive-leg-arrive')) {
+          leg.innerHTML = markup;
         }
         return leg;
       }
       leg = document.createElement('div');
       leg.className = 'drive-leg no-print';
-      leg.setAttribute('aria-label', '下一程出發時間');
-      leg.innerHTML = '<div class="drive-leg-card"><div class="drive-leg-go"><span class="drive-leg-go-label">最遲出發</span><span class="drive-leg-go-time"></span></div><div class="drive-leg-body"><span class="drive-leg-route"></span><span class="drive-leg-meta"></span><span class="drive-leg-arrive"></span></div></div>';
+      leg.setAttribute('aria-label', '車程出發時間');
+      leg.innerHTML = markup;
       slot.before(leg);
       return leg;
     }
 
     function ensureLeaveCue(slot) {
       if (!slot) return null;
-      let cue = slot.querySelector(':scope > .slot-leave-cue, :scope > div > .slot-leave-cue');
+      // Never attach into .time — that breaks the 2-col slot grid
+      const host = [...slot.children].find((el) => el.matches('div') && !el.classList.contains('time') && !el.classList.contains('drive-leg') && !el.classList.contains('slot-leave-cue'));
+      if (!host) return null;
+      let cue = host.querySelector(':scope > .slot-leave-cue');
       if (cue) return cue;
-      const host = slot.querySelector(':scope > div') || slot;
-      cue = document.createElement('div');
+      // Migrate misplaced cue out of .time column
+      const stray = slot.querySelector('.time .slot-leave-cue, :scope > .slot-leave-cue');
+      if (stray) stray.remove();
+      cue = document.createElement('p');
       cue.className = 'slot-leave-cue no-print';
       cue.hidden = true;
-      cue.innerHTML = '<span class="slot-leave-cue-kicker">下一程</span><span class="slot-leave-cue-time"></span><span class="slot-leave-cue-to"></span>';
+      cue.innerHTML = '最遲 <span class="slot-leave-cue-time"></span> 出發 <span class="slot-leave-cue-to"></span>';
       const top = host.querySelector('.slot-top');
       if (top) top.after(cue);
       else host.prepend(cue);
@@ -3512,16 +3488,17 @@
       if (!fromSlot) return;
       const cue = ensureLeaveCue(fromSlot);
       if (!cue) return;
-      if (leaveMins == null || !driveMins) {
+      const fixed = !!toSlot?.dataset.fixedTime;
+      const mustShow = fixed || !!fromSlot.dataset.leaveBy;
+      if (!mustShow || leaveMins == null || !driveMins) {
         cue.hidden = true;
         return;
       }
       cue.hidden = false;
+      cue.classList.toggle('is-fixed', fixed);
       const toL = slotShortLabel(toSlot);
-      const fixed = !!toSlot?.dataset.fixedTime;
-      cue.querySelector('.slot-leave-cue-kicker').textContent = fixed ? '預約準時 · 最遲出發' : '下一程 · 最遲出發';
       cue.querySelector('.slot-leave-cue-time').textContent = fmtHM(leaveMins);
-      cue.querySelector('.slot-leave-cue-to').textContent = `→ ${toL}（車程約 ${driveMins} 分）`;
+      cue.querySelector('.slot-leave-cue-to').textContent = `→ ${toL}（${driveMins} 分）`;
     }
 
     function setDriveLeg(day, fromSlot, toSlot, mins, kind, km) {
@@ -3545,29 +3522,20 @@
       const goLabel = leg.querySelector('.drive-leg-go-label');
       if (timing.leave != null) {
         goTime.textContent = fmtHM(timing.leave);
-        goLabel.textContent = timing.fixed ? '最遲出發' : '建議出發';
+        goLabel.textContent = timing.fixed ? '最遲出發' : '出發';
       } else {
         goTime.textContent = '—';
         goLabel.textContent = '出發';
       }
       leg.querySelector('.drive-leg-route').textContent = `${fromL} → ${toL}`;
-      const parts = [];
-      parts.push(kind === 'live' ? `車程約 ${useMins} 分` : `車程約 ${useMins} 分`);
-      if (WALK_CAR_BUF > 0) parts.push(`含上車 ${WALK_CAR_BUF} 分`);
-      if (km != null) parts.push(formatKm(km));
-      leg.querySelector('.drive-leg-meta').textContent = parts.join(' · ');
-      const arriveEl = leg.querySelector('.drive-leg-arrive');
-      if (timing.arrive != null) {
-        arriveEl.textContent = timing.fixed
-          ? `準時到 ${fmtHM(timing.arrive)}（已預約／固定）`
-          : `預計抵達 ${fmtHM(timing.arrive)}`;
-      } else {
-        arriveEl.textContent = '';
-      }
+      const bits = [`${useMins} 分`];
+      if (timing.arrive != null) bits.push(`到 ${fmtHM(timing.arrive)}`);
+      if (km != null) bits.push(formatKm(km));
+      leg.querySelector('.drive-leg-meta').textContent = bits.join(' · ');
       leg.setAttribute(
         'aria-label',
         timing.leave != null
-          ? `最遲 ${fmtHM(timing.leave)} 出發，約 ${useMins} 分到 ${toL}`
+          ? `${timing.fixed ? '最遲' : ''} ${fmtHM(timing.leave)} 出發，約 ${useMins} 分到 ${toL}`
           : `${fromL} 到 ${toL} 約 ${useMins} 分`
       );
       setLeaveCue(fromSlot, toSlot, timing.leave, useMins);
