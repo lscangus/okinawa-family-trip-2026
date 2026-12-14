@@ -712,7 +712,7 @@
     }
 
 
-    /* Phone: map above schedule. iPad+: schedule left, sticky map right */
+    /* Phone: map above schedule. iPad+: schedule left, map right — both follow page scroll */
     .day-split {
       display: grid;
       grid-template-columns: 1fr;
@@ -732,37 +732,29 @@
       .day-main { border-right: 1px solid var(--line); padding-right: .15rem; }
       .day-main .slot { padding-left: 1.1rem; padding-right: 1.15rem; }
       .day-map {
-        position: sticky;
-        top: 0.5rem;
+        position: static; /* follow overall page scroll with the left column */
         align-self: start;
-        z-index: 1; /* below bottom dock (z-index 50) */
+        z-index: 1;
         border-bottom: 0;
         margin: .65rem .65rem .65rem 0;
         border-radius: 14px;
         border: 1px solid var(--line);
         padding: .9rem .95rem 1rem;
         background: #f7fbfd;
-        /* Must clear fixed bottom dock — map was painting under it as a blue strip */
-        max-height: calc(100dvh - var(--dock-h) - env(safe-area-inset-bottom, 0px) - 1.1rem);
-        overflow: auto;
-        -webkit-overflow-scrolling: touch;
+        max-height: none;
+        overflow: visible;
         gap: .5rem;
         box-shadow: var(--shadow);
       }
-      body.view-day .day-map {
-        /* Short enough that even under the day header it clears the bottom dock */
-        top: 0.5rem;
-        max-height: min(460px, calc(100dvh - var(--dock-h) - env(safe-area-inset-bottom, 0px) - 2rem));
-      }
       body.view-day .day-map .gmap-day {
-        max-height: min(280px, 36dvh);
+        max-height: min(320px, 40dvh);
         aspect-ratio: 4 / 3;
       }
       .gmap-day {
         height: auto;
-        min-height: 280px;
+        min-height: 260px;
         aspect-ratio: 4 / 3;
-        max-height: min(58dvh, 520px);
+        max-height: min(42dvh, 420px);
       }
       .day-map-title { font-size: .9rem; }
       .day-route-text {
@@ -779,7 +771,7 @@
 
     @media (min-width: 900px) and (orientation: landscape) {
       .gmap-day {
-        max-height: min(62dvh, 560px);
+        max-height: min(48dvh, 460px);
         aspect-ratio: 5 / 4;
       }
     }
@@ -1018,7 +1010,7 @@
     body.view-day article.day.is-active-day {
       display: block !important;
       min-height: calc(100dvh - var(--dock-h, 56px) - 2rem);
-      /* Room so sticky map can release above the fixed bottom dock */
+      /* Clear fixed bottom dock while page-scrolling the map column */
       padding-bottom: calc(var(--dock-h) + 2.5rem);
       margin-bottom: 0.5rem;
     }
@@ -1047,12 +1039,6 @@
     body.view-day .day-actions {
       position: static;
       margin: .25rem 0 .1rem;
-    }
-
-    @media (min-width: 900px) {
-      body.view-day .day-map {
-        top: 0.65rem;
-      }
     }
 
     /* Single bottom chrome: 總覽 + dates (tap dates to switch) */
