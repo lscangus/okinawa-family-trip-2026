@@ -967,7 +967,7 @@
       }
     }
 
-    /* Single bottom chrome: 總覽 + ‹ › + dates */
+    /* Single bottom chrome: 總覽 + dates (tap dates to switch) */
     .dock-day-flip {
       display: none;
       flex-shrink: 0;
@@ -975,33 +975,22 @@
       gap: .25rem;
     }
     body.view-day .dock-day-flip { display: flex; }
-    .dock-day-flip a {
+    .dock-day-flip a.dock-overview {
       min-height: var(--touch);
-      min-width: var(--touch);
+      min-width: auto;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: #fff;
+      background: var(--foam);
       color: var(--sea-deep);
       font: inherit;
-      font-size: 1.05rem;
-      font-weight: 800;
+      font-size: .8rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
       cursor: pointer;
-      padding: 0 .2rem;
-    }
-    .dock-day-flip a.dock-overview {
-      min-width: auto;
       padding: 0 .7rem;
-      font-size: .8rem;
-      font-weight: 700;
-      background: var(--foam);
-    }
-    .dock-day-flip a[aria-disabled="true"] {
-      opacity: .35;
-      pointer-events: none;
     }
     body.view-day .dock-scroll a[href="#home"] {
       display: none; /* 總覽 lives in dock-day-flip */
@@ -1138,8 +1127,6 @@
 <div class="dock-inner">
 <div aria-label="當日導覽" class="dock-day-flip" id="dock-day-flip">
 <a class="dock-overview" href="#home" id="dock-overview" title="返回總覽">總覽</a>
-<a aria-label="前一日" href="#d16" id="dock-flip-prev">‹</a>
-<a aria-label="後一日" href="#d17" id="dock-flip-next">›</a>
 </div>
 <div class="dock-scroll" id="dock-days">
 <a href="#home">總覽</a>
@@ -1177,7 +1164,7 @@
 <button aria-pressed="false" class="mode-toggle" id="mode-rain" title="開啟後會改選室內備選，並在地圖更新車程" type="button">雨天模式</button>
 <button aria-pressed="false" class="mode-toggle" id="mode-remind" title="截止前 15 分鐘推播提醒（需允許通知；iPhone/iPad 建議加到主畫面）" type="button">提前提醒</button>
 <p class="remind-hint no-print" data-remind-hint="" hidden="">提醒已開：每個時段／關鍵截止前約 15 分鐘通知。iPhone／iPad 請用 Safari「分享 → 加到主畫面」後從圖示開啟，並允許通知。</p>
-<p class="updated home-updated">最後更新：<strong>2026-12-14 10:05</strong>（香港時間）</p>
+<p class="updated home-updated">最後更新：<strong>2026-12-14 10:15</strong>（香港時間）</p>
 </div>
 <div class="home-days" id="home-days">
 <a class="home-tile" data-home-day="d16" href="#d16">
@@ -1197,7 +1184,7 @@
 <span class="home-tile-day">17<small>四</small></span>
 <span class="home-tile-tag">岩岸</span>
 </div>
-<p class="home-tile-blurb">萬座毛 → Orion → AEON 採買 → 晚自煮</p>
+<p class="home-tile-blurb">早外食 → 萬座毛 → Orion → AEON → 晚自煮</p>
 <div class="home-tile-wx" data-home-wx="d17"><span class="wx-loading">天氣…</span></div>
 <div class="home-tile-foot">
 <span class="home-tile-progress" data-home-progress="d17">0/0</span>
@@ -1338,7 +1325,7 @@
 <thead><tr><th>日</th><th>早餐</th><th>午餐</th><th>晚餐</th><th>採買重點</th></tr></thead>
 <tbody>
 <tr><td>16 三</td><td class="none">飛機／機場</td><td class="none">飛機／零食</td><td class="out">外食 家守家</td><td>不自煮。可選 AEON 名護買 17 早點心</td></tr>
-<tr><td>17 四</td><td class="cook">自煮輕食</td><td class="out">外食 浜の家</td><td class="cook">自煮</td><td>Orion 後 AEON 名護：晚餐＋18 早（約 2 餐）</td></tr>
+<tr><td>17 四</td><td class="out">外食早餐</td><td class="out">外食 浜の家</td><td class="cook">自煮</td><td>16 晚無採買 → 早外食。Orion 後 AEON：17 晚＋18 早</td></tr>
 <tr><td>18 五</td><td class="cook">自煮</td><td class="out">外食 名護曲</td><td class="out">外食 ライカム</td><td><strong>清空鮮食</strong>；只留調味／乾貨過夜到 19</td></tr>
 <tr class="warn-cell"><td>19 六 搬家</td><td class="cook">清冰箱／輕食</td><td class="out">外食</td><td class="cook">入住後自煮</td><td>上午不買鮮食。ゆんた／MaxValu 買 19 晚＋20 早</td></tr>
 <tr><td>20 日</td><td class="cook">自煮</td><td class="out">外食＋買魚</td><td class="cook">BBQ 自煮</td><td>漁港鮮魚＋MaxValu：BBQ＋21 早剩菜</td></tr>
@@ -1348,7 +1335,7 @@
 </tbody>
 </table>
 <ul class="checklist">
-<li><strong>名護自煮夜</strong>：只有 17 晚（18 晚改ライカム外食）。採買量約「晚餐 7 人＋隔天早餐」。</li>
+<li><strong>名護</strong>：17 早外食（抵達夜無採買）；自煮夜只有 17 晚。Orion 後 AEON 買「17 晚＋18 早」。</li>
 <li><strong>讀谷自煮夜</strong>：19 晚（入住後）、20 晚 BBQ；21／22 晚外食為主。</li>
 <li><strong>素食者</strong>：自煮夜備島豆腐／野菜／即食咖哩；BBQ 用厚揚げ＋獨立烤盤。</li>
 <li><strong>19 搬家規則</strong>：名護冰箱只留未開封調味／乾貨；鮮食早餐吃完。新家食材到讀谷再買。</li>
@@ -1362,7 +1349,7 @@
 <div class="home-drawer-block" id="overview">
 <h2 class="section-title">整趟路線</h2>
 <div class="route-visual">
-<p class="updated">最後更新：<strong>2026-12-14 10:05</strong>（香港時間）</p>
+<p class="updated">最後更新：<strong>2026-12-14 10:15</strong>（香港時間）</p>
 <p class="muted" style="margin:.2rem 0 .55rem;font-size:.82rem">依日程順序：抵達取車 → 名護 → 西海岸／美國村 → 讀谷 → 水族館／行禮 → Outlet 還車飛回</p>
 <div class="route-track">
 <div class="route-node">那霸機場<small>16 到</small></div>
@@ -1511,7 +1498,7 @@
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E8%B1%8A%E5%B4%8E1-411&amp;destination=445+Yofuke,+Nago,+Okinawa&amp;travelmode=driving" rel="noopener" target="_blank">TOMITON→名護住宿</a>
 </div>
-<p class="note"><span class="meal-chip out">晚餐外食</span> <span class="meal-chip none">抵達夜不自煮</span> 許田 food court 約 18:00 關；頂多停廁所／買水。可順路 AEON 買 17 早點心（麵包／水果），勿囤大量鮮肉。</p>
+<p class="note"><span class="meal-chip out">晚餐外食</span> <span class="meal-chip none">抵達夜不自煮</span> 許田約 18:00 關。17 早改外食，今晚<strong>不必</strong>為早餐大採買；頂多買水／零食。</p>
 <div class="alt-box">
 <h4>途中可停（非正餐）</h4>
 <ul>
@@ -1584,10 +1571,10 @@
 </div></div>
 </article>
 <!-- DAY 17 -->
-<article class="day" data-day-start="09:00" data-home="445 Yofuke, Nago, Okinawa" data-home-end="445 Yofuke, Nago, Okinawa" data-rain-hint="雨天建議：岬角改 AEON 名護（Orion 已於 15:30 預約）；午餐改道の駅許田較穩。地圖會自動切到雨天備選。" data-schedule="live" data-wx-date="2026-12-17" data-wx-label="名護" data-wx-place="nago" id="d17">
+<article class="day" data-day-start="07:45" data-home="445 Yofuke, Nago, Okinawa" data-home-end="445 Yofuke, Nago, Okinawa" data-rain-hint="雨天建議：早餐改 AEON 名護室內；岬角改 AEON；午餐改道の駅許田。Orion 15:30 已預約。" data-schedule="live" data-wx-date="2026-12-17" data-wx-label="名護" data-wx-place="nago" id="d17">
 <header class="day-head">
 <p class="date">12/17（四）西海岸岩岸日</p>
-<p class="summary">萬座毛 → 浜の家 → 真榮田 → Orion → AEON 採買 → <strong>晚自煮</strong>（約 17:30 收）</p>
+<p class="summary"><strong>名護早外食</strong> → 萬座毛 → 浜の家 → 真榮田 → Orion → AEON → <strong>晚自煮</strong></p>
 <div class="badge-row">
 <span class="badge home">住名護</span>
 <span class="badge ok">看海・岩石</span>
@@ -1601,14 +1588,55 @@
 <span class="day-progress" data-progress-for="d17">0/0 完成</span>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="30">
-<div class="time" data-base="09:00">09:00</div>
-<div><div class="slot-top"><p class="place-name">名護出發</p>
+<div class="slot rain-prefer" data-drive-mins="0" data-live="1" data-plan-mins="55" data-route-slot="d17-s0">
+<div class="time" data-base="07:45–08:40">07:45–08:40</div>
+<div><div class="slot-top"><p class="place-name">早餐｜名護外食（無隔夜採買）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
-</div></div>
 </div>
-<div class="slot cliff-spot" data-drive-mins="20" data-live="1" data-plan-mins="55" data-route-slot="d17-s1">
-<div class="time" data-base="09:40–10:35">09:40–10:35</div>
+<div class="food-card resto-card">
+<div class="resto-head">
+<p class="title">為什麼外食</p>
+</div>
+<p class="resto-tip">16 晚抵達＋家守家，沒時間買菜；冰箱是空的 → <strong>17 早外食</strong>最穩。</p>
+<div class="dishes">
+<span class="dish">AEON名護 Starbucks／麵包</span>
+<span class="dish">シママースとあさごはん</span>
+<span class="dish">A&amp;W 名護（24H）</span>
+</div>
+<p class="veg-note"><strong>素食</strong>：AEON 買麵包／沙拉／優格；Starbucks 燕麥／三明治先看標示。シママース小鉢多含肉，素食者改 AEON。</p>
+</div>
+<div class="meta">
+<div><b>建議主選</b><span>イオン名護（Starbucks 07:00 開＋1F 麵包／熟食；大停車場）</span></div>
+<div><b>在地感</b><span>シママースとあさごはん（東江）07:00–10:00 賣完為止；可網上預約</span></div>
+<div class="park-row"><b>停車</b><span>AEON 免費大停車場／シママース店後方</span></div>
+</div>
+<div class="do-box"><strong>今日做什麼</strong><ul><li>吃飽再往萬座毛（約 09:00 後上路）</li><li>太趕：AEON 買走麵包上車吃</li></ul></div>
+<p class="note"><span class="meal-chip out">早餐外食</span> 傍晚 AEON 再買今晚自煮＋18 早。</p>
+<div class="links">
+<a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航 AEON名護</a>
+<a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9+%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7" rel="noopener" target="_blank">Starbucks</a>
+<a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%B7%E3%83%9E%E3%83%9E%E3%83%BC%E3%82%B9%E3%81%A8%E3%81%82%E3%81%95%E3%81%94%E3%81%AF%E3%82%93+%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航シママース</a>
+</div>
+<div class="route-pick-main no-print">
+<label class="route-pick">
+<input checked="" data-label="AEON名護早餐" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s0" type="radio" value="イオン名護店"/>
+<span class="pick-body">
+<span class="pick-title">主行程 · AEON名護早餐</span>
+<span class="pick-note">Starbucks／麵包／熟食 · 室內 · 停車方便</span>
+</span>
+</label>
+</div>
+<div class="alt-box">
+<h4>早餐備選</h4>
+<ul>
+<li><label class="route-pick"><input data-label="シママース朝食" data-lat="26.58880" data-lng="127.97680" name="d17-s0" type="radio" value="シママースとあさごはん 名護"/><span class="pick-body"><span class="pick-title">シママースとあさごはん</span><span class="pick-note">07:00–10:00 · 16 品小鉢＋おにぎり · 建議預約 · 素食弱</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%B7%E3%83%9E%E3%83%9E%E3%83%BC%E3%82%B9%E3%81%A8%E3%81%82%E3%81%95%E3%81%94%E3%81%AF%E3%82%93+%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B7%E3%83%9E%E3%83%9E%E3%83%BC%E3%82%B9%E3%81%A8%E3%81%82%E3%81%95%E3%81%94%E3%81%AF%E3%82%93+%E5%90%8D%E8%AD%B7" rel="noopener" target="_blank">照片</a></div></li>
+<li><label class="route-pick"><input data-label="A&W名護" data-lat="26.59150" data-lng="127.98550" name="d17-s0" type="radio" value="A&W 名護店"/><span class="pick-body"><span class="pick-title">A&amp;W 名護</span><span class="pick-note">24H · 快、有停車</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=A%26W+%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></div></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="slot cliff-spot" data-drive-mins="35" data-live="1" data-plan-mins="55" data-route-slot="d17-s1">
+<div class="time" data-base="09:20–10:15">09:20–10:15</div>
 <div><div class="slot-top"><p class="place-name">A｜万座毛</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
@@ -1748,9 +1776,9 @@
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
-<div><b>建議</b><span>Orion 後 AEON 名護：今晚自煮＋18 早（約 2 餐／7 人）；18 晚改ライカム，勿囤太多鮮食</span></div>
+<div><b>建議</b><span>Orion 後 AEON：買今晚自煮＋18 早（約 2 餐／7 人）。17 早已外食，不必補早餐存糧。</span></div>
 <div class="park-row"><b>停車</b><span>AEON 大型免費／住家車位</span></div></div>
-<p class="note">本日目標約 17:30 前收工。<span class="meal-chip cook">晚餐自煮</span> AEON 買米／麵、蛋白質、島豆腐（素）、菜、蛋、朝食麵包。量夠 17 晚＋18 早即可。</p>
+<p class="note">本日目標約 17:30 前收工。<span class="meal-chip cook">晚餐自煮</span> AEON 買米／麵、蛋白質、島豆腐（素）、菜、蛋、18 早麵包／優格。量夠 17 晚＋18 早。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航 AEON</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a>
@@ -1948,12 +1976,34 @@
 <div class="do-box"><strong>ライカム做什麼</strong>
 <ul>
 <li><strong>3F コスメ・ド・ロゼリ</strong>：資生堂多品牌＋肌膚之鑰／Benefique；諮詢／肌測；商場免稅</li>
-<li><strong>晚餐</strong>：food court 或館內餐廳（不自煮夜）</li>
+<li><strong>晚餐</strong>：3F グルメワールド（見下方推薦）；各點各的最省事</li>
 <li><strong>AEON 超市</strong>：只買 19 早乾糧／水／香蕉等可帶走物；<strong>勿買鮮肉鮮魚回名護</strong></li>
 <li>外婆：室內空調、電梯、可坐等</li>
 </ul></div>
+<div class="food-card resto-card">
+<div class="resto-head">
+<p class="title">ライカム晚餐推薦（3F グルメワールド為主）</p>
+<div class="resto-rating"><span class="resto-budget">約 ¥1,000–2,500／人 · 10:00–22:00（L.O. 多為 21:30）</span></div>
+</div>
+<div class="dishes">
+<span class="dish is-veg">ジャイタイ（泰式）★素食穩</span>
+<span class="dish">きじむなぁ オムタコ</span>
+<span class="dish">ステーキ屋牛米衛</span>
+<span class="dish">ステーキハウス88Jr.</span>
+<span class="dish">魁力屋ラーメン</span>
+<span class="dish">CORE CURRY</span>
+<span class="dish">POKE BOO（2F）</span>
+</div>
+<p class="resto-tip">大家庭優先 3F フードコート：各點各的、外婆少走、席多。想安靜一點可上 5F スカイダイナー（部分店較晚）。</p>
+<p class="veg-note"><strong>素食</strong>：首選 <strong>ジャイタイ</strong>（厚揚げパッタイ／蔬菜咖哩，點「ベジタリアン」）。其次 CORE CURRY 蔬菜咖哩、そば紀行（確認高湯）。きじむなぁ素食弱，勿當主力。</p>
+<div class="links resto-links">
+<a class="chip" href="https://okinawarycom.aeonmall.jp/gourmet" rel="noopener" target="_blank">Mall 美食一覽</a>
+<a class="chip" href="https://okinawarycom.aeonmall.jp/gourmet/53c0a269-e869-4338-a42e-be8ae2c93253" rel="noopener" target="_blank">ジャイタイ</a>
+<a class="chip" href="https://tabelog.com/okinawa/A4704/A470405/47015597/" rel="noopener" target="_blank">きじむなぁ</a>
+</div>
+</div>
+
 <p class="note"><span class="meal-chip out">晚餐外食</span> <span class="meal-chip none">今晚不自煮</span> 明天搬家，勿囤鮮食回名護冰箱。</p>
-<p class="veg-note"><strong>素食</strong>：food court 選沙拉／烏龍／咖哩蔬菜。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0" rel="noopener" target="_blank">照片</a>
@@ -1979,6 +2029,7 @@
 </div>
 </div>
 </div>
+</div>
 <div class="day-map no-print">
 <p class="day-map-title">今日路線 · 左欄選點，地圖即時更新</p>
 <p class="day-route-text" data-route-text="">載入中…</p>
@@ -1992,7 +2043,7 @@
 <div class="links">
 <a class="btn-nav day-map-open" href="#" rel="noopener" target="_blank">用 Google 地圖開今日路線</a>
 </div>
-</div></div>
+</div>
 </div>
 </article>
 <!-- DAY 19 -->
@@ -2758,12 +2809,12 @@
 <div><b>レストラン海洋</b><span><a class="tel" href="tel:0980530832">0980-53-0832</a></span></div>
 </div>
 </section>
-<p class="footer">沖繩家族行 · 最後更新 2026-12-14 10:05（香港時間）</p>
+<p class="footer">沖繩家族行 · 最後更新 2026-12-14 10:15（香港時間）</p>
 </main>
 <script>
   (function () {
     const STORE = 'okinawaTrip2026';
-    const PLACE_LL = {"Naha Airport": [26.206, 127.6465], "豊崎1-411 TOMITON": [26.1615, 127.6548], "445 Yofuke, Nago, Okinawa": [26.5755, 127.985], "2753-194 Zakimi, Yomitan, Okinawa": [26.4085, 127.7428], "Ryukyu Dining YAMORIYA Nago": [26.5882, 127.9855], "レストラン海洋 名護": [26.5885, 127.9778], "イオン名護店": [26.591, 127.9775], "Cape Manzamo": [26.5048, 127.8503], "Busena Cape Nago": [26.538, 127.937], "Kise Beach Nago": [26.54, 127.96], "海鮮料理 浜の家 恩納": [26.43583, 127.79215], "金月そば 恩納店": [26.4655, 127.8305], "道の駅許田": [26.543, 127.972], "Cape Maeda Onna": [26.4435, 127.7645], "Ryukyu Mura Onna": [26.45, 127.78], "オリオンビール名護工場 ハッピーパーク": [26.5885, 127.99], "21世紀の森ビーチ 名護": [26.5905, 127.978], "名護市民ビーチ": [26.582, 127.992], "名護曲レストラン": [26.5748, 127.9885], "Mihama American Village": [26.3168, 127.7565], "Sunset Beach Chatan": [26.32, 127.75], "沖縄アウトレットモールあしびなー": [26.161, 127.655], "座喜味城跡 読谷": [26.4087, 127.7424], "ユンタンザミュージアム": [26.4087, 127.7424], "まいにち食堂 読谷": [26.40143, 127.7544], "ゆんた市場 読谷": [26.3968, 127.7548], "御菓子御殿 読谷本店": [26.401, 127.744], "花織そば 読谷": [26.436, 127.7175], "座喜味茶房": [26.4088, 127.7435], "残波岬公園": [26.4408, 127.7122], "ニライビーチ 読谷": [26.421, 127.718], "やちむんの里 読谷": [26.4015, 127.751], "Gala青い海 恩納": [26.448, 127.782], "海人食堂 都屋": [26.3965, 127.7188], "マックスバリュ座喜味": [26.4105, 127.744], "沖縄美ら海水族館": [26.6942, 127.8779], "読谷村役場": [26.39616, 127.7442], "Lazor Garden Alivila Yomitan": [26.41588, 127.71456]};
+    const PLACE_LL = {"Naha Airport": [26.206, 127.6465], "豊崎1-411 TOMITON": [26.1615, 127.6548], "445 Yofuke, Nago, Okinawa": [26.5755, 127.985], "2753-194 Zakimi, Yomitan, Okinawa": [26.4085, 127.7428], "Ryukyu Dining YAMORIYA Nago": [26.5882, 127.9855], "レストラン海洋 名護": [26.5885, 127.9778], "イオン名護店": [26.591, 127.9775], "イオンモール沖縄ライカム": [26.3142, 127.7955], "Cape Manzamo": [26.5048, 127.8503], "Busena Cape Nago": [26.538, 127.937], "Kise Beach Nago": [26.54, 127.96], "海鮮料理 浜の家 恩納": [26.43583, 127.79215], "金月そば 恩納店": [26.4655, 127.8305], "道の駅許田": [26.543, 127.972], "Cape Maeda Onna": [26.4435, 127.7645], "Ryukyu Mura Onna": [26.45, 127.78], "オリオンビール名護工場 ハッピーパーク": [26.5885, 127.99], "21世紀の森ビーチ 名護": [26.5905, 127.978], "名護市民ビーチ": [26.582, 127.992], "名護曲レストラン": [26.5748, 127.9885], "Mihama American Village": [26.3168, 127.7565], "Sunset Beach Chatan": [26.32, 127.75], "沖縄アウトレットモールあしびなー": [26.161, 127.655], "座喜味城跡 読谷": [26.4087, 127.7424], "ユンタンザミュージアム": [26.4087, 127.7424], "まいにち食堂 読谷": [26.40143, 127.7544], "ゆんた市場 読谷": [26.3968, 127.7548], "御菓子御殿 読谷本店": [26.401, 127.744], "花織そば 読谷": [26.436, 127.7175], "座喜味茶房": [26.4088, 127.7435], "残波岬公園": [26.4408, 127.7122], "ニライビーチ 読谷": [26.421, 127.718], "やちむんの里 読谷": [26.4015, 127.751], "Gala青い海 恩納": [26.448, 127.782], "海人食堂 都屋": [26.3965, 127.7188], "マックスバリュ座喜味": [26.4105, 127.744], "沖縄美ら海水族館": [26.6942, 127.8779], "読谷村役場": [26.39616, 127.7442], "Lazor Garden Alivila Yomitan": [26.41588, 127.71456], "シママースとあさごはん 名護": [26.5888, 127.9768], "A&W 名護店": [26.5915, 127.9855]};
 
     function llForPoint(query, radio) {
       if (radio && radio.dataset.lat && radio.dataset.lng) {
@@ -3731,35 +3782,8 @@
       else setAppView('#' + id);
     }
 
-    function wireFlipControl(el, targetId, isLink) {
-      if (!el) return;
-      if (!targetId) {
-        if (isLink) {
-          el.setAttribute('aria-disabled', 'true');
-          el.removeAttribute('href');
-          el.onclick = (e) => { e.preventDefault(); };
-        } else {
-          el.disabled = true;
-          el.onclick = null;
-        }
-        return;
-      }
-      if (isLink) {
-        el.removeAttribute('aria-disabled');
-        el.href = '#' + targetId;
-        el.onclick = null;
-      } else {
-        el.disabled = false;
-        el.onclick = () => goDayPage(targetId);
-      }
-    }
-
     function syncDayPager(activeId) {
-      const prev = neighborDay(activeId, -1);
-      const next = neighborDay(activeId, 1);
-      // Bottom dock is the only day chrome
-      wireFlipControl(document.getElementById('dock-flip-prev'), prev, true);
-      wireFlipControl(document.getElementById('dock-flip-next'), next, true);
+      // Bottom dock: date chips switch days; keep overview wired
       const overview = document.getElementById('dock-overview');
       if (overview) overview.href = '#home';
     }
