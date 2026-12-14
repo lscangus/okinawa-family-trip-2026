@@ -86,22 +86,29 @@
     .alt-extra {
       display: grid;
       gap: .45rem;
-      margin: .35rem 0 .45rem 2.1rem;
+      margin: .35rem 0 .15rem;
       padding: .55rem .65rem;
       background: #f7fbfc;
       border: 1px solid var(--line);
       border-radius: 12px;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
     }
     .alt-shot {
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: var(--touch);
+      max-width: 100%;
       border-radius: 10px;
       background: linear-gradient(135deg, #d5eaf0, #eef5f7);
       border: 1px solid var(--line);
       text-decoration: none;
       padding: .55rem .75rem;
+      box-sizing: border-box;
     }
     .alt-shot .shot-label {
       background: var(--sea-deep); color: #fff;
@@ -430,7 +437,8 @@
       border-top: 1px solid var(--line);
       font-size: .86rem;
     }
-    .meta div { display: grid; grid-template-columns: 4.2rem 1fr; gap: .4rem; align-items: start; }
+    .meta div { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .4rem; align-items: start; min-width: 0; }
+    .meta div > span, .meta div > a { min-width: 0; overflow-wrap: anywhere; }
     .meta.phone-book div { grid-template-columns: 6.6rem 1fr; }
     .meta b { color: var(--muted); font-weight: 500; }
     .meta a.tel {
@@ -462,7 +470,34 @@
     .dish {
       background: #fff7ef; color: #7a4218; border: 1px solid #ecd2b5;
       border-radius: 999px; padding: .28rem .65rem; font-size: .78rem; font-weight: 700;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
+
+    .slot-drive {
+      display: inline-flex;
+      align-items: center;
+      gap: .28rem;
+      margin: .2rem 0 .35rem;
+      padding: .22rem .55rem;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      color: var(--sea-deep);
+      background: #e8f4f8;
+      border: 1px solid #c5dde6;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .slot-drive[data-drive-kind="live"] {
+      background: #e7f6ef;
+      border-color: #b7e0cb;
+      color: #0b6e4f;
+    }
+    .slot-drive[data-drive-kind="none"],
+    .slot-drive[hidden] { display: none; }
+    .slot-drive .drive-label { opacity: .75; font-weight: 650; }
 
     .route-pick-main {
       margin: .55rem 0 .2rem;
@@ -535,10 +570,19 @@
       padding: .7rem .72rem;
       line-height: 1.45;
       display: grid; gap: .4rem;
+      grid-template-columns: minmax(0, 1fr);
       min-width: 0;
       max-width: 100%;
+      overflow: hidden;
       overflow-wrap: anywhere;
+      box-sizing: border-box;
       transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .alt-box .route-pick,
+    .alt-box .pick-body,
+    .alt-box .alt-links {
+      min-width: 0;
+      max-width: 100%;
     }
     .alt-links {
       display: flex; flex-wrap: wrap; gap: .35rem; align-items: center;
@@ -1627,7 +1671,7 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score">★ 3.33</span><span class="resto-budget">¥4,000–4,999 · 99 則</span></div>
 </div>
-<div class="dishes"><span class="dish">やんばる島豚あぐーしゃぶしゃぶ</span><span class="dish">かりっと焼いたラフテー</span><span class="dish">ソーキ煮オーブン焼き</span><span class="dish">〆沖縄そば</span><span class="dish is-veg">島豆腐カプレーゼ</span><span class="dish is-veg">やんばるサラダ</span></div>
+<div class="dishes"><span class="dish">やんばる島豚あぐーしゃぶしゃぶ<span class="zh-gloss">（山原阿古豬涮涮鍋）</span></span><span class="dish">かりっと焼いたラフテー<span class="zh-gloss">（酥烤軟骨炆肉）</span></span><span class="dish">ソーキ煮オーブン焼き<span class="zh-gloss">（焗軟骨炆）</span></span><span class="dish">〆沖縄そば<span class="zh-gloss">（結尾沖繩蕎麥麵）</span></span><span class="dish is-veg">島豆腐カプレーゼ<span class="zh-gloss">（島豆腐卡布里）</span></span><span class="dish is-veg">やんばるサラダ<span class="zh-gloss">（山原沙拉）</span></span></div>
 <p class="resto-tip">已預約 6 人席；開車者不能喝酒試飲同行的酒類。 停車：有專用／店前停車。</p>
 <p class="veg-note"><strong>素食</strong>：非素食店，但菜單有島豆腐・沙拉・ゴーヤー／ソーメンちゃんぷる（請說「豚肉なし」；蛋／高湯以現場確認）。全素較穩 → 改 AEON 名護買熟食／自煮。</p>
 <div class="links resto-links">
@@ -1721,7 +1765,7 @@
 <p class="title">推薦（羽地 · 家庭朝食定食）</p>
 <div class="resto-rating"><span class="resto-budget">08:00 開 · 定食含飲料 · 日曜定休</span></div>
 </div>
-<div class="dishes"><span class="dish">焼きサバ定食<span class="zh-gloss">（烤鯖魚定食）</span></span><span class="dish">納豆定食</span><span class="dish">モーニング A／B<span class="zh-gloss">（晨早套餐 A／B）</span></span><span class="dish is-veg">トーストセット<span class="zh-gloss">（吐司套餐）</span></span></div>
+<div class="dishes"><span class="dish">焼きサバ定食<span class="zh-gloss">（烤鯖魚定食）</span></span><span class="dish">納豆定食<span class="zh-gloss">（納豆定食）</span></span><span class="dish">モーニング A／B<span class="zh-gloss">（晨早套餐 A／B）</span></span><span class="dish is-veg">トーストセット<span class="zh-gloss">（吐司套餐）</span></span></div>
 <p class="resto-tip">シママース閉店後的在地朝食替代：家庭定食、座敷可坐 6 人。民宿 → 店約 10 分；<strong>務必 08:00 到</strong>搶第一輪。吃完約 08:50 往萬座毛（車程約 40 分）。現金為主。</p>
 <p class="veg-note"><strong>素食</strong>：納豆定食／トーストセット較穩；魚定食請改點。雨天或不想繞路 → 改 AEON 名護。</p>
 </div>
@@ -1801,7 +1845,7 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score">本地常連多</span><span class="resto-budget">約 ¥1,300–2,200</span></div>
 </div>
-<div class="dishes"><span class="dish">頭汁定食<span class="zh-gloss">（魚頭湯定食）</span></span><span class="dish">魚のバター焼き<span class="zh-gloss">（奶油烤魚）</span></span><span class="dish">海鮮丼</span><span class="dish">ぐるぐんの唐揚げ定食<span class="zh-gloss">（咕嚕咕嚕魚唐揚定食）</span></span></div>
+<div class="dishes"><span class="dish">頭汁定食<span class="zh-gloss">（魚頭湯定食）</span></span><span class="dish">魚のバター焼き<span class="zh-gloss">（奶油烤魚）</span></span><span class="dish">海鮮丼<span class="zh-gloss">（海鮮丼）</span></span><span class="dish">ぐるぐんの唐揚げ定食<span class="zh-gloss">（咕嚕咕嚕魚唐揚定食）</span></span></div>
 <p class="resto-tip">元漁師店主 · 常連多為本地人；年中無休 11:00–21:30（L.O.20:00）。停車約 6–7 台，建議早到。</p>
 <p class="veg-note"><strong>素食</strong>：海鮮食堂，素食弱。素食者改道の駅許田買豆腐・沙拉・梅飯糰。</p>
 <div class="links resto-links">
@@ -2032,7 +2076,7 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score">★ 3.45</span><span class="resto-budget">¥1,000–1,999 · 224 則</span></div>
 </div>
-<div class="dishes"><span class="dish">スペシャル名護曲そば</span><span class="dish">ソーキそば</span><span class="dish">ゴーヤーチャンプルー定食</span><span class="dish">テビチ煮つけ定食</span><span class="dish is-veg">フーチャンプルー定食</span><span class="dish is-veg">島トーフチャンプルー</span></div>
+<div class="dishes"><span class="dish">スペシャル名護曲そば<span class="zh-gloss">（特製名護曲蕎麥麵）</span></span><span class="dish">ソーキそば<span class="zh-gloss">（軟骨蕎麥麵）</span></span><span class="dish">ゴーヤーチャンプルー定食<span class="zh-gloss">（苦瓜雜炒定食）</span></span><span class="dish">テビチ煮つけ定食<span class="zh-gloss">（豬腳炆定食）</span></span><span class="dish is-veg">フーチャンプルー定食<span class="zh-gloss">（小麥麩雜炒定食）</span></span><span class="dish is-veg">島トーフチャンプルー<span class="zh-gloss">（島豆腐雜炒）</span></span></div>
 <p class="resto-tip">週四公休；18 日星期五可開。大停車場，適合家族。</p>
 <p class="veg-note"><strong>素食</strong>：菜單廣（約 200 種），可點フー／島豆腐チャンプルー、ゆしドーフ；請說「豚肉・ラードなし」。沖繩そば湯多為豚骨，勿點。旅記亦提有素食可選—到場再確認。</p>
 <div class="links resto-links">
@@ -2094,9 +2138,9 @@
 <div class="food-card">
 <p class="title">美國村點心（正餐改ライカム）</p>
 <div class="dishes">
-<span class="dish">Blue Seal</span>
+<span class="dish">Blue Seal<span class="zh-gloss">（藍海豹雪糕）</span></span>
 <span class="dish">Hanon 鬆餅</span>
-<span class="dish">タコライス（小份）</span>
+<span class="dish">タコライス（小份）<span class="zh-gloss">（塔可飯·小份）</span></span>
 </div>
 </div>
 <div class="route-pick-main no-print">
@@ -2141,13 +2185,13 @@
 <div class="resto-rating"><span class="resto-budget">約 ¥1,000–2,500／人 · 10:00–22:00（L.O. 多為 21:30）</span></div>
 </div>
 <div class="dishes">
-<span class="dish is-veg">ジャイタイ（泰式）★素食穩</span>
-<span class="dish">きじむなぁ オムタコ</span>
-<span class="dish">ステーキ屋牛米衛</span>
-<span class="dish">ステーキハウス88Jr.</span>
-<span class="dish">魁力屋ラーメン</span>
-<span class="dish">CORE CURRY</span>
-<span class="dish">POKE BOO（2F）</span>
+<span class="dish is-veg">ジャイタイ（泰式）★素食穩<span class="zh-gloss">（泰式·素食穩）</span></span>
+<span class="dish">きじむなぁ オムタコ<span class="zh-gloss">（奄列塔可飯）</span></span>
+<span class="dish">ステーキ屋牛米衛<span class="zh-gloss">（牛排屋牛米衛）</span></span>
+<span class="dish">ステーキハウス88Jr.<span class="zh-gloss">（牛排屋 88 Jr.）</span></span>
+<span class="dish">魁力屋ラーメン<span class="zh-gloss">（魁力屋拉麵）</span></span>
+<span class="dish">CORE CURRY<span class="zh-gloss">（CORE 咖哩）</span></span>
+<span class="dish">POKE BOO（2F）<span class="zh-gloss">（波奇碗·2F）</span></span>
 </div>
 <p class="resto-tip">大家庭優先 3F フードコート：各點各的、外婆少走、席多。想安靜一點可上 5F スカイダイナー（部分店較晚）。</p>
 <p class="veg-note"><strong>素食</strong>：首選 <strong>ジャイタイ</strong>（厚揚げパッタイ／蔬菜咖哩，點「ベジタリアン」）。其次 CORE CURRY 蔬菜咖哩、そば紀行（確認高湯）。きじむなぁ素食弱，勿當主力。</p>
@@ -2298,7 +2342,7 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score">本地常連／職人愛店</span><span class="resto-budget">約 ¥900–1,500</span></div>
 </div>
-<div class="dishes"><span class="dish">生アーサまいにち食堂<span class="zh-gloss">（每一天食堂）</span>そば</span><span class="dish">ゆし豆腐そば</span><span class="dish">軟骨ソーキそば</span><span class="dish">じゅうしーセット</span></div>
+<div class="dishes"><span class="dish">生アーサまいにち食堂<span class="zh-gloss">（每一天食堂）</span>そば</span><span class="dish">ゆし豆腐そば<span class="zh-gloss">（ゆし豆腐蕎麥麵）</span></span><span class="dish">軟骨ソーキそば<span class="zh-gloss">（軟骨蕎麥麵）</span></span><span class="dish">じゅうしーセット<span class="zh-gloss">（沖繩油飯套餐）</span></span></div>
 <p class="resto-tip">無化學調味 · 本地人／やちむん職人常連。今日（六）有開；月／木／日休。停車約 7–13 台。</p>
 <p class="veg-note"><strong>素食</strong>：そば湯多為肉／魚高湯，素食弱。素食者改 MaxValu／ゆんた市場熟食，或先入住自煮。</p>
 <div class="links resto-links">
@@ -2516,7 +2560,7 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score">★ 3.46</span><span class="resto-budget">約 ¥1,000–1,999 · 115 則</span></div>
 </div>
-<div class="dishes"><span class="dish">海人丼</span><span class="dish">炸鮪魚墨魚汁咖哩飯</span><span class="dish">生魚片盛合</span><span class="dish">海ぶどう</span></div>
+<div class="dishes"><span class="dish">海人丼<span class="zh-gloss">（海人丼）</span></span><span class="dish">炸鮪魚墨魚汁咖哩飯</span><span class="dish">生魚片盛合</span><span class="dish">海ぶどう<span class="zh-gloss">（海葡萄）</span></span></div>
 <p class="resto-tip">建議早到；二樓有樓梯，陪外婆慢慢上。火曜休。 停車：漁港周邊停車場，建議早到。</p>
 <p class="veg-note"><strong>素食</strong>：漁港海鮮食堂，幾乎無素食主食。素食者今日改 MaxValu／ゆんた市場熟食，或回住自煮。</p>
 <div class="links resto-links">
@@ -3152,12 +3196,67 @@
       return data.routes[0];
     }
 
+    function ensureSlotDriveEl(slot) {
+      let el = slot.querySelector('.slot-drive');
+      if (el) return el;
+      el = document.createElement('p');
+      el.className = 'slot-drive';
+      el.setAttribute('data-drive-kind', 'plan');
+      // Keep .slot's 2-col grid intact: time | body. Badge lives inside body.
+      const body = slot.querySelector(':scope > div:not(.time)') || slot;
+      const slotTop = body.querySelector('.slot-top');
+      if (slotTop) slotTop.after(el);
+      else body.prepend(el);
+      return el;
+    }
+
+    function setSlotDriveUI(slot, mins, kind, km) {
+      const el = ensureSlotDriveEl(slot);
+      if (slot.classList.contains('day-end-home') && (!mins || mins <= 0) && kind !== 'live') {
+        el.hidden = true;
+        el.dataset.driveKind = 'none';
+        return;
+      }
+      if ((!mins || mins <= 0) && kind !== 'live') {
+        // flights / stay-put: hide unless live says otherwise
+        if (slot.dataset.critical === 'flight' || slot.dataset.driveMins === '0') {
+          el.hidden = true;
+          el.dataset.driveKind = 'none';
+          return;
+        }
+      }
+      el.hidden = false;
+      el.dataset.driveKind = kind || 'plan';
+      const label = kind === 'live' ? '預估車程' : '計劃車程';
+      const kmBit = km != null ? ` · ${formatKm(km)}` : '';
+      el.innerHTML = `<span class="drive-label">${label}</span> 約 ${mins} 分${kmBit}`;
+    }
+
+    function paintPlannedSlotDrives(day) {
+      day.querySelectorAll('.day-body > .slot').forEach((slot) => {
+        const mins = slotDrive(slot);
+        setSlotDriveUI(slot, mins, 'plan');
+      });
+    }
+
+    function applyLiveSlotDrives(day, dp, legs) {
+      paintPlannedSlotDrives(day);
+      if (!legs || !legs.length) return;
+      legs.forEach((leg, i) => {
+        const dest = dp.slots?.[i + 1];
+        if (!dest) return;
+        const mins = Math.max(1, Math.round(leg.duration / 60));
+        setSlotDriveUI(dest, mins, 'live', leg.distance);
+      });
+    }
+
     async function updateTiming(day) {
       const box = day.querySelector('[data-day-timing]');
       if (!box) return;
       const summary = box.querySelector('.day-timing-summary');
       const legsEl = box.querySelector('.day-timing-legs');
       const dp = dayPoints(day);
+      paintPlannedSlotDrives(day);
       const coords = dp.points.map((q) => {
         const radio = [...day.querySelectorAll('input[type=radio]')].find((r) => r.value === q);
         return llForPoint(q, radio);
@@ -3198,6 +3297,7 @@
           li.textContent = `${a} → ${b}：約 ${formatMins(leg.duration)} · ${formatKm(leg.distance)}`;
           legsEl.appendChild(li);
         });
+        applyLiveSlotDrives(day, dp, route.legs || []);
       } catch (e) {
         summary.textContent = '車程試算失敗（需連網）';
         legsEl.innerHTML = '';
@@ -3244,9 +3344,18 @@
     function dayPoints(day) {
       const points = [];
       const labels = [];
+      const slots = [];
       const fixedStart = (day.dataset.fixedStart || '').split('|').filter(Boolean);
-      fixedStart.forEach((p) => { points.push(p); labels.push(p.includes('Airport') ? '機場' : (p.includes('TOMITON') ? '取車' : p)); });
-      if (day.dataset.home) { points.push(day.dataset.home); labels.push(day.id === 'd19' || day.id === 'd16' ? '名護住' : (day.dataset.home.includes('Yomitan') ? '讀谷住' : '出發')); }
+      fixedStart.forEach((p) => {
+        points.push(p);
+        labels.push(p.includes('Airport') ? '機場' : (p.includes('TOMITON') ? '取車' : p));
+        slots.push(null);
+      });
+      if (day.dataset.home) {
+        points.push(day.dataset.home);
+        labels.push(day.id === 'd19' || day.id === 'd16' ? '名護住' : (day.dataset.home.includes('Yomitan') ? '讀谷住' : '出發'));
+        slots.push(null);
+      }
 
       // Avoid duplicate home if fixed already ended near home for d16
       // For d16 we use fixed start then slots then home_end; home empty
@@ -3255,27 +3364,32 @@
         if (selected && selected.value) {
           points.push(selected.value);
           labels.push(selected.dataset.label || selected.value);
+          slots.push(slot);
         }
       });
 
       if (day.dataset.fixedMid) {
         points.push(day.dataset.fixedMid);
         labels.push('還車');
+        slots.push(null);
       }
       if (day.dataset.homeEnd) {
         points.push(day.dataset.homeEnd);
         labels.push(day.dataset.homeEnd.includes('Airport') ? '機場' : (day.dataset.homeEnd.includes('Yomitan') ? '讀谷住' : '回住'));
+        const endHome = day.querySelector('.day-end-home');
+        slots.push(endHome || null);
       }
 
       // de-dupe consecutive identical points
-      const p2 = [], l2 = [];
+      const p2 = [], l2 = [], s2 = [];
       for (let i = 0; i < points.length; i++) {
         if (i === 0 || points[i] !== points[i - 1]) {
           p2.push(points[i]);
           l2.push(labels[i]);
+          s2.push(slots[i]);
         }
       }
-      return { points: p2, labels: l2 };
+      return { points: p2, labels: l2, slots: s2 };
     }
 
     function refreshDay(day) {
@@ -4356,7 +4470,10 @@
       });
     });
 
-    document.querySelectorAll('article.day').forEach(updateProgress);
+    document.querySelectorAll('article.day').forEach((day) => {
+      paintPlannedSlotDrives(day);
+      updateProgress(day);
+    });
     }
     syncAllHomeProgress();
     loadWeatherForecasts();
