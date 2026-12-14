@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<meta content="#0B4F6C" name="theme-color"/>
+<meta content="#0B5F7A" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="default" name="apple-mobile-web-app-status-bar-style"/>
 <meta content="沖繩行程" name="apple-mobile-web-app-title"/>
@@ -13,26 +13,33 @@
 <title>沖繩家族行｜16–23 Dec 2026</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Shippori+Mincho:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Shippori+Mincho:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
     :root {
-      --sea: #0A4D66;
-      --sea-deep: #063142;
-      --foam: #EAF4F7;
-      --sand: #F3F0EA;
-      --coral: #9A4A22;
-      --ink: #152025;
-      --muted: #44555D;
-      --line: rgba(6, 49, 66, 0.14);
+      --sea: #0B5F7A;
+      --sea-deep: #073A4A;
+      --foam: #E6F3F6;
+      --sand: #F5F1E8;
+      --coral: #B04A1E;
+      --ink: #122025;
+      --muted: #3E525A;
+      --line: rgba(7, 58, 74, 0.16);
       --card: #ffffff;
-      --ok: #1B6B45;
-      --warn: #8F5200;
-      --alt: #2F6A7A;
-      --radius: 16px;
-      --shadow: 0 8px 22px rgba(6, 49, 66, 0.07);
-      --touch: 44px;
-      --dock-h: 3.9rem;
-      --focus: 0 0 0 3px rgba(10, 77, 102, 0.28);
+      --ok: #0F6B48;
+      --warn: #9A4E00;
+      --alt: #2A6B7C;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(7, 58, 74, 0.08);
+      --touch: 48px;
+      --dock-h: 4.15rem;
+      --focus: 0 0 0 3px rgba(11, 95, 122, 0.32);
+      --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem;
+      --fs-body: 1.02rem;
+      --fs-small: .84rem;
+      --fs-meta: .78rem;
+      --fs-title: 1.12rem;
+      --fs-display: clamp(1.55rem, 3.4vw, 2.05rem);
+      --measure: 68ch;
     }
     ::selection { background: rgba(10, 77, 102, 0.18); }
     :focus-visible { outline: none; box-shadow: var(--focus); }
@@ -41,9 +48,12 @@
     body {
       margin: 0;
       color: var(--ink);
-      font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      font-family: "Noto Sans TC", "PingFang TC", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+      font-size: var(--fs-body);
       background:
-        linear-gradient(180deg, #e8f3f6 0%, #eef5f7 28%, var(--sand) 72%, #e9f2f4 100%);
+        radial-gradient(120% 80% at 10% -10%, #d7eef4 0%, transparent 55%),
+        radial-gradient(90% 60% at 100% 0%, #f7e7d4 0%, transparent 45%),
+        linear-gradient(180deg, #e8f3f6 0%, var(--sand) 58%, #e7f1f3 100%);
       line-height: 1.55;
       padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px) + 3rem);
       -webkit-tap-highlight-color: rgba(10,77,102,.12);
@@ -59,6 +69,71 @@
     body.view-day .wrap {
       /* Extra clearance so sticky bottom dock never eats the day card */
       padding-bottom: calc(var(--dock-h) + 2.75rem);
+    }
+
+
+    /* Japanese → Traditional Chinese gloss */
+    .zh-gloss {
+      display: inline;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: .92em;
+    }
+    .place-name .zh-gloss { display: block; margin-top: .12rem; font-size: .82rem; font-weight: 600; color: var(--sea-deep); }
+    .dish .zh-gloss, .pick-title .zh-gloss { display: inline; font-size: .88em; }
+
+    /* Alternative spot media + what-to-do */
+    .alt-extra {
+      display: grid;
+      gap: .45rem;
+      margin: .35rem 0 .45rem 2.1rem;
+      padding: .55rem .65rem;
+      background: #f7fbfc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .alt-shot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--touch);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d5eaf0, #eef5f7);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      padding: .55rem .75rem;
+    }
+    .alt-shot .shot-label {
+      background: var(--sea-deep); color: #fff;
+      font-size: .78rem; font-weight: 700;
+      padding: .35rem .7rem; border-radius: 999px;
+    }
+    .alt-do {
+      margin: 0;
+      font-size: var(--fs-meta);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .alt-do strong { color: var(--sea-deep); }
+
+    .day-head .date {
+      font-family: "Shippori Mincho", "Noto Serif TC", serif;
+      font-size: var(--fs-display);
+      letter-spacing: .02em;
+      line-height: 1.25;
+    }
+    .hero-card h1, .brand-title, .app-title {
+      font-family: "Shippori Mincho", "Noto Serif TC", serif;
+      letter-spacing: .02em;
+    }
+    .slot-top { gap: .55rem; align-items: flex-start; }
+    .place-name { font-size: var(--fs-title); line-height: 1.3; max-width: var(--measure); }
+    .meta { font-size: var(--fs-meta); gap: .35rem; }
+    .btn-nav, .chip, .mode-toggle, .dock a, .dock button.dock-btn {
+      min-height: var(--touch);
+    }
+    @media (min-width: 768px) {
+      .home-days { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
     }
 
     /* ===== Bottom dock (thumb-friendly) ===== */
@@ -646,7 +721,7 @@
     .day-main { grid-area: main; min-width: 0; }
     .day-map { grid-area: map; }
 
-    @media (min-width: 900px) {
+    @media (min-width: 768px) {
       .wrap { width: min(1180px, calc(100% - 1.5rem)); }
       .day { overflow: visible; }
       .day-split {
@@ -1563,8 +1638,8 @@
 <div class="alt-box">
 <h4>晚餐備選</h4>
 <ul>
-<li><label class="route-pick"><input data-label="レストラン海洋" data-lat="26.58850" data-lng="127.97780" name="d16-s1" type="radio" value="レストラン海洋 名護"/><span class="pick-body"><span class="pick-title">レストラン海洋</span><span class="pick-note">本地老舖 45 年+ · 11:00–23:00 · 週三有開 · 牛排／鰻／定食 · 停車 20+ 台</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E6%B5%B7%E6%B4%8B+%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E6%B5%B7%E6%B4%8B+%E5%90%8D%E8%AD%B7+%E5%A4%A7%E5%8D%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4702/A470201/47007364/" rel="noopener" target="_blank">Tabelog</a></div></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d16-s1" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護 ★素食穩</span><span class="pick-note">食品 8:00–23:00 · food court／超市熟食；順手買明早自煮 · 停車 1,400 台</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.aeon-ryukyu.jp/store/aeon/aeon_nago/" rel="noopener" target="_blank">官網</a></div></li>
+<li><label class="route-pick"><input data-label="レストラン海洋" data-lat="26.58850" data-lng="127.97780" name="d16-s1" type="radio" value="レストラン海洋 名護"/><span class="pick-body"><span class="pick-title">レストラン海洋<span class="zh-gloss">（海洋餐廳）</span></span><span class="pick-note">本地老舖 45 年+ · 11:00–23:00 · 週三有開 · 牛排／鰻／定食 · 停車 20+ 台</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E6%B5%B7%E6%B4%8B+%E5%90%8D%E8%AD%B7+%E5%A4%A7%E5%8D%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 名護老舖定食／牛排／鰻；停車約 20 台，可作家守家備選。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E6%B5%B7%E6%B4%8B+%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E6%B5%B7%E6%B4%8B+%E5%90%8D%E8%AD%B7+%E5%A4%A7%E5%8D%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4702/A470201/47007364/" rel="noopener" target="_blank">Tabelog</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d16-s1" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護 ★素食穩</span><span class="pick-note">食品 8:00–23:00 · food court／超市熟食；順手買明早自煮 · 停車 1,400 台</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 雨天／趕時間首選：Starbucks、麵包、熟食、洗手間、大停車場；可順便採買。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.aeon-ryukyu.jp/store/aeon/aeon_nago/" rel="noopener" target="_blank">官網</a></div></li>
 </ul>
 </div>
 </div>
@@ -1618,7 +1693,7 @@
 </header><div class="day-split"><div class="day-main"><div class="day-body">
 <div class="slot is-critical" data-critical="open" data-critical-label="08:00 開店準時到" data-drive-mins="10" data-fixed-time="08:00" data-live="1" data-open-at="08:00" data-plan-mins="50" data-route-slot="d17-s0">
 <div class="time" data-base="08:00–08:50">08:00–08:50</div>
-<div><div class="slot-top"><p class="place-name">早餐｜ごはん屋 SABOTEN</p>
+<div><div class="slot-top"><p class="place-name">早餐｜ごはん屋 SABOTEN<span class="zh-gloss">（飯屋 SABOTEN）</span></p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="critical-tag">⚠ 關鍵 · 08:00 開店準時到（約 07:45 出門）</div>
@@ -1627,7 +1702,7 @@
 <p class="title">推薦（羽地 · 家庭朝食定食）</p>
 <div class="resto-rating"><span class="resto-budget">08:00 開 · 定食含飲料 · 日曜定休</span></div>
 </div>
-<div class="dishes"><span class="dish">焼きサバ定食</span><span class="dish">納豆定食</span><span class="dish">モーニング A／B</span><span class="dish is-veg">トーストセット</span></div>
+<div class="dishes"><span class="dish">焼きサバ定食<span class="zh-gloss">（烤鯖魚定食）</span></span><span class="dish">納豆定食</span><span class="dish">モーニング A／B<span class="zh-gloss">（晨早套餐 A／B）</span></span><span class="dish is-veg">トーストセット<span class="zh-gloss">（吐司套餐）</span></span></div>
 <p class="resto-tip">シママース閉店後的在地朝食替代：家庭定食、座敷可坐 6 人。民宿 → 店約 10 分；<strong>務必 08:00 到</strong>搶第一輪。吃完約 08:50 往萬座毛（車程約 40 分）。現金為主。</p>
 <p class="veg-note"><strong>素食</strong>：納豆定食／トーストセット較穩；魚定食請改點。雨天或不想繞路 → 改 AEON 名護。</p>
 </div>
@@ -1647,7 +1722,7 @@
 <label class="route-pick">
 <input checked="" data-label="SABOTEN朝食" data-lat="26.61874" data-lng="128.01682" name="d17-s0" type="radio" value="ごはん屋 SABOTEN 名護"/>
 <span class="pick-body">
-<span class="pick-title">主行程 · ごはん屋 SABOTEN</span>
+<span class="pick-title">主行程 · ごはん屋 SABOTEN<span class="zh-gloss">（飯屋 SABOTEN）</span></span>
 <span class="pick-note">08:00 準時 · 家庭定食 · 約 +15 分繞路</span>
 </span>
 </label>
@@ -1655,16 +1730,16 @@
 <div class="alt-box">
 <h4>早餐備選</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護早餐" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s0" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護 ★雨天／素食／趕時間</span><span class="pick-note">Starbucks 07:00 · 麵包／熟食 · 不繞羽地</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9+%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7" rel="noopener" target="_blank">Starbucks</a></div></li>
-<li><label class="route-pick"><input data-label="Pain de Kaito" data-lat="26.59350" data-lng="127.97880" name="d17-s0" type="radio" value="Pain de Kaito 名護本店"/><span class="pick-body"><span class="pick-title">Pain de Kaito 名護本店</span><span class="pick-note">08:00 開 · 現烤面包 · 年中無休</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pain+de+Kaito+%E5%90%8D%E8%AD%B7%E6%9C%AC%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></div></li>
-<li><label class="route-pick"><input data-label="A&W名護" data-lat="26.59150" data-lng="127.98550" name="d17-s0" type="radio" value="A&W 名護店"/><span class="pick-body"><span class="pick-title">A&amp;W 名護</span><span class="pick-note">24H · 快</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=A%26W+%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護早餐" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s0" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護 ★雨天／素食／趕時間</span><span class="pick-note">Starbucks 07:00 · 麵包／熟食 · 不繞羽地</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9+%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 雨天／趕時間首選：Starbucks、麵包、熟食、洗手間、大停車場；可順便採買。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9+%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7" rel="noopener" target="_blank">Starbucks</a></div></li>
+<li><label class="route-pick"><input data-label="Pain de Kaito" data-lat="26.59350" data-lng="127.97880" name="d17-s0" type="radio" value="Pain de Kaito 名護本店"/><span class="pick-body"><span class="pick-title">Pain de Kaito 名護本店</span><span class="pick-note">08:00 開 · 現烤面包 · 年中無休</span></span></label><div class="alt-extra"><p class="alt-do"><strong>去做什麼</strong> · 08:00 買現烤面包當早餐或路上點心；年中無休。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pain+de+Kaito+%E5%90%8D%E8%AD%B7%E6%9C%AC%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></div></li>
+<li><label class="route-pick"><input data-label="A&W名護" data-lat="26.59150" data-lng="127.98550" name="d17-s0" type="radio" value="A&W 名護店"/><span class="pick-body"><span class="pick-title">A&amp;W 名護</span><span class="pick-note">24H · 快</span></span></label><div class="alt-extra"><p class="alt-do"><strong>去做什麼</strong> · 24 小時快餐；趕時間或 SABOTEN 客滿時的備選。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=A%26W+%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></div></li>
 </ul>
 </div>
 </div>
 </div>
 <div class="slot cliff-spot" data-drive-mins="40" data-live="1" data-plan-mins="55" data-route-slot="d17-s1">
 <div class="time" data-base="09:30–10:25">09:30–10:25</div>
-<div><div class="slot-top"><p class="place-name">A｜万座毛</p>
+<div><div class="slot-top"><p class="place-name">A｜万座毛<span class="zh-gloss">（萬座毛）</span></p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
@@ -1683,7 +1758,7 @@
 <label class="route-pick">
 <input checked="" data-label="万座毛" data-lat="26.50480" data-lng="127.85030" name="d17-s1" type="radio" value="Cape Manzamo"/>
 <span class="pick-body">
-<span class="pick-title">主行程 · 万座毛</span>
+<span class="pick-title">主行程 · 万座毛<span class="zh-gloss">（萬座毛）</span></span>
 <span class="pick-note">加入今日地圖路線 · 停車：展望台停車場，高峰易滿</span>
 </span>
 </label>
@@ -1691,15 +1766,15 @@
 <div class="alt-box">
 <h4>備選（風景／雨天室內）</h4>
 <ul>
-<li class="cliff-spot"><label class="route-pick"><input data-label="部瀨名岬" data-lat="26.53800" data-lng="127.93700" name="d17-s1" type="radio" value="Busena Cape Nago"/><span class="pick-body"><span class="pick-title">部瀨名岬（海中公園）</span><span class="pick-note">冬季 9:00–17:00 · 只看海、不上展望塔樓梯 · 免費停車 200 台</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%96%E3%82%BB%E3%83%8A%E6%B5%B7%E4%B8%AD%E5%85%AC%E5%9C%92&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%96%E3%82%BB%E3%83%8A%E6%B5%B7%E4%B8%AD%E5%85%AC%E5%9C%92" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://busena-marinepark.com/" rel="noopener" target="_blank">官網</a></div></li>
-<li><label class="route-pick"><input data-label="喜瀨海灘" data-lat="26.54000" data-lng="127.96000" name="d17-s1" type="radio" value="Kise Beach Nago"/><span class="pick-body"><span class="pick-title">喜瀨海灘</span><span class="pick-note">名護南邊，車程更短 · 停車：海灘周邊公共停車</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%96%9C%E7%80%AC%E3%83%93%E3%83%BC%E3%83%81+%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%96%9C%E7%80%AC%E3%83%93%E3%83%BC%E3%83%81+%E5%90%8D%E8%AD%B7" rel="noopener" target="_blank">照片</a></div></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s1" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">雨天逛街採買 · 食品 8:00–23:00 · 免費停車 1,400 台</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.aeon-ryukyu.jp/store/aeon/aeon_nago/" rel="noopener" target="_blank">官網</a></div></li></ul>
+<li class="cliff-spot"><label class="route-pick"><input data-label="部瀨名岬" data-lat="26.53800" data-lng="127.93700" name="d17-s1" type="radio" value="Busena Cape Nago"/><span class="pick-body"><span class="pick-title">部瀨名岬（海中公園）</span><span class="pick-note">冬季 9:00–17:00 · 只看海、不上展望塔樓梯 · 免費停車 200 台</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%96%E3%82%BB%E3%83%8A%E6%B5%B7%E4%B8%AD%E5%85%AC%E5%9C%92" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 停車後只在海中公園／海岸平路看海；不上展望塔樓梯。適合萬座毛太風或想換景。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%96%E3%82%BB%E3%83%8A%E6%B5%B7%E4%B8%AD%E5%85%AC%E5%9C%92&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%96%E3%82%BB%E3%83%8A%E6%B5%B7%E4%B8%AD%E5%85%AC%E5%9C%92" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://busena-marinepark.com/" rel="noopener" target="_blank">官網</a></div></li>
+<li><label class="route-pick"><input data-label="喜瀨海灘" data-lat="26.54000" data-lng="127.96000" name="d17-s1" type="radio" value="Kise Beach Nago"/><span class="pick-body"><span class="pick-title">喜瀨海灘</span><span class="pick-note">名護南邊，車程更短 · 停車：海灘周邊公共停車</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%96%9C%E7%80%AC%E3%83%93%E3%83%BC%E3%83%81+%E5%90%8D%E8%AD%B7" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 名護南邊短程看海散步；外婆少走，停海邊拍完即回。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%96%9C%E7%80%AC%E3%83%93%E3%83%BC%E3%83%81+%E5%90%8D%E8%AD%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%96%9C%E7%80%AC%E3%83%93%E3%83%BC%E3%83%81+%E5%90%8D%E8%AD%B7" rel="noopener" target="_blank">照片</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s1" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">雨天逛街採買 · 食品 8:00–23:00 · 免費停車 1,400 台</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 雨天／趕時間首選：Starbucks、麵包、熟食、洗手間、大停車場；可順便採買。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.aeon-ryukyu.jp/store/aeon/aeon_nago/" rel="noopener" target="_blank">官網</a></div></li></ul>
 </div>
 </div>
 </div>
 <div class="slot" data-drive-mins="25" data-live="1" data-plan-mins="85" data-route-slot="d17-s2">
 <div class="time" data-base="11:00–12:25">11:00–12:25</div>
-<div><div class="slot-top"><p class="place-name">午餐｜海鮮料理 浜の家</p>
+<div><div class="slot-top"><p class="place-name">午餐｜海鮮料理 浜の家<span class="zh-gloss">（海鮮料理·濱之家）</span></p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="food-card resto-card">
@@ -1707,7 +1782,7 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score">本地常連多</span><span class="resto-budget">約 ¥1,300–2,200</span></div>
 </div>
-<div class="dishes"><span class="dish">頭汁定食</span><span class="dish">魚のバター焼き</span><span class="dish">海鮮丼</span><span class="dish">ぐるぐんの唐揚げ定食</span></div>
+<div class="dishes"><span class="dish">頭汁定食<span class="zh-gloss">（魚頭湯定食）</span></span><span class="dish">魚のバター焼き<span class="zh-gloss">（奶油烤魚）</span></span><span class="dish">海鮮丼</span><span class="dish">ぐるぐんの唐揚げ定食<span class="zh-gloss">（咕嚕咕嚕魚唐揚定食）</span></span></div>
 <p class="resto-tip">元漁師店主 · 常連多為本地人；年中無休 11:00–21:30（L.O.20:00）。停車約 6–7 台，建議早到。</p>
 <p class="veg-note"><strong>素食</strong>：海鮮食堂，素食弱。素食者改道の駅許田買豆腐・沙拉・梅飯糰。</p>
 <div class="links resto-links">
@@ -1728,20 +1803,20 @@
 <label class="route-pick">
 <input checked="" data-label="浜の家" data-lat="26.43583" data-lng="127.79215" name="d17-s2" type="radio" value="海鮮料理 浜の家 恩納"/>
 <span class="pick-body">
-<span class="pick-title">主行程 · 浜の家</span>
+<span class="pick-title">主行程 · 浜の家<span class="zh-gloss">（濱之家）</span></span>
 <span class="pick-note">加入今日地圖路線 · 本地海鮮食堂</span>
 </span>
 </label>
 </div>
 <div class="alt-box">
 <h4>午餐備選</h4>
-<ul><li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" data-rain="1" name="d17-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田 ★素食較穩</span><span class="pick-note">美食街 10:00–18:00 · 多櫃位可選沙拉／豆腐／梅飯糰 · 免費大停車場</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.yanbaru-b.co.jp/" rel="noopener" target="_blank">官網</a></div></li><li><label class="route-pick"><input data-label="金月そば" data-lat="26.46550" data-lng="127.83050" name="d17-s2" type="radio" value="金月そば 恩納店"/><span class="pick-body"><span class="pick-title">金月そば 恩納店</span><span class="pick-note">本地手打生麵 · 11:00–16:00 · 月曜休 · 今日（四）有開</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%87%91%E6%9C%88%E3%81%9D%E3%81%B0+%E6%81%A9%E7%B4%8D%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%91%E6%9C%88%E3%81%9D%E3%81%B0+%E6%81%A9%E7%B4%8D%E5%BA%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4703/A470303/47022107/" rel="noopener" target="_blank">Tabelog</a></div></li><li class="muted">シーサイドドライブイン偏觀光海景店，今天改本地路線；なかむらそば<strong>週四公休</strong>不要排。</li></ul>
+<ul><li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" data-rain="1" name="d17-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田<span class="zh-gloss">（許田休息站）</span> ★素食較穩</span><span class="pick-note">美食街 10:00–18:00 · 多櫃位可選沙拉／豆腐／梅飯糰 · 免費大停車場</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 美食街自選櫃位（沙拉／豆腐／梅飯糰較素食友善）；買伴手禮後繼續南下或回名護。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.yanbaru-b.co.jp/" rel="noopener" target="_blank">官網</a></div></li><li><label class="route-pick"><input data-label="金月そば" data-lat="26.46550" data-lng="127.83050" name="d17-s2" type="radio" value="金月そば 恩納店"/><span class="pick-body"><span class="pick-title">金月そば<span class="zh-gloss">（金月蕎麥麵）</span> 恩納店</span><span class="pick-note">本地手打生麵 · 11:00–16:00 · 月曜休 · 今日（四）有開</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%91%E6%9C%88%E3%81%9D%E3%81%B0+%E6%81%A9%E7%B4%8D%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 點手打沖繩そば；素食弱（高湯多含肉）。吃完續往真榮田或 Orion。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%87%91%E6%9C%88%E3%81%9D%E3%81%B0+%E6%81%A9%E7%B4%8D%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%87%91%E6%9C%88%E3%81%9D%E3%81%B0+%E6%81%A9%E7%B4%8D%E5%BA%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4703/A470303/47022107/" rel="noopener" target="_blank">Tabelog</a></div></li><li class="muted">シーサイドドライブイン偏觀光海景店，今天改本地路線；なかむらそば<strong>週四公休</strong>不要排。</li></ul>
 </div>
 </div>
 </div>
 <div class="slot cliff-spot grandma-flag" data-drive-mins="35" data-leave-by="14:45" data-live="1" data-plan-mins="80" data-route-slot="d17-s3">
 <div class="time" data-base="13:00–14:45">13:00–14:45</div>
-<div><div class="slot-top"><p class="place-name">B｜真栄田岬（展望台看海）</p>
+<div><div class="slot-top"><p class="place-name">B｜真栄田岬<span class="zh-gloss">（真榮田岬）</span>（展望台看海）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
@@ -1759,7 +1834,7 @@
 <label class="route-pick">
 <input checked="" data-label="真栄田岬" data-lat="26.44350" data-lng="127.76450" name="d17-s3" type="radio" value="Cape Maeda Onna"/>
 <span class="pick-body">
-<span class="pick-title">主行程 · 真栄田岬</span>
+<span class="pick-title">主行程 · 真栄田岬<span class="zh-gloss">（真榮田岬）</span></span>
 <span class="pick-note">展望台旁有停車場</span>
 </span>
 </label>
@@ -1767,7 +1842,7 @@
 <div class="alt-box">
 <h4>備選 B</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s3" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">雨天／太累改逛街 · 食品 8:00–23:00 · 免費停車 1,400 台</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.aeon-ryukyu.jp/store/aeon/aeon_nago/" rel="noopener" target="_blank">官網</a></div></li><li class="walk-heavy"><label class="route-pick"><input data-label="琉球村" data-lat="26.45000" data-lng="127.78000" name="d17-s3" type="radio" value="Ryukyu Mura Onna"/><span class="pick-body"><span class="pick-title">琉球村</span><span class="pick-note">9:30–17:00（最終 16:00）· 大人 ¥2,000 · 無障礙＋大停車場 · 14:00 有太鼓秀</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%90%89%E7%90%83%E6%9D%91+%E6%81%A9%E7%B4%8D%E6%9D%91&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%90%89%E7%90%83%E6%9D%91+%E6%81%A9%E7%B4%8D%E6%9D%91" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.ryukyumura.co.jp/" rel="noopener" target="_blank">官網</a></div></li><li><label class="route-pick"><input data-label="鳳梨園" data-lat="26.61520" data-lng="127.97180" name="d17-s3" type="radio" value="ナゴパイナップルパーク"/><span class="pick-body"><span class="pick-title">ナゴパイナップルパーク（名護鳳梨園）</span><span class="pick-note">搭自動鳳梨車逛園，外婆省腳力 · 近名護 Orion 工廠</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%8A%E3%82%B4%E3%83%91%E3%82%A4%E3%83%8A%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8A%E3%82%B4%E3%83%91%E3%82%A4%E3%83%8A%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.nagopine.com/" rel="noopener" target="_blank">官網</a></div></li><li><label class="route-pick"><input data-label="Neo Park" data-lat="26.59740" data-lng="127.99700" name="d17-s3" type="radio" value="ネオパークオキナワ"/><span class="pick-body"><span class="pick-title">ネオパークオキナワ（自然動植物公園）</span><span class="pick-note">9:30–17:30 · 可搭小火車繞園 · 許田 IC 約 15 分</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%8D%E3%82%AA%E3%83%91%E3%83%BC%E3%82%AF%E3%82%AA%E3%82%AD%E3%83%8A%E3%83%AF&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8D%E3%82%AA%E3%83%91%E3%83%BC%E3%82%AF%E3%82%AA%E3%82%AD%E3%83%8A%E3%83%AF" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.neopark.co.jp/" rel="noopener" target="_blank">官網</a></div></li></ul>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s3" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">雨天／太累改逛街 · 食品 8:00–23:00 · 免費停車 1,400 台</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 雨天／趕時間首選：Starbucks、麵包、熟食、洗手間、大停車場；可順便採買。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.aeon-ryukyu.jp/store/aeon/aeon_nago/" rel="noopener" target="_blank">官網</a></div></li><li class="walk-heavy"><label class="route-pick"><input data-label="琉球村" data-lat="26.45000" data-lng="127.78000" name="d17-s3" type="radio" value="Ryukyu Mura Onna"/><span class="pick-body"><span class="pick-title">琉球村</span><span class="pick-note">9:30–17:00（最終 16:00）· 大人 ¥2,000 · 無障礙＋大停車場 · 14:00 有太鼓秀</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%90%89%E7%90%83%E6%9D%91+%E6%81%A9%E7%B4%8D%E6%9D%91" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 看古民家與工藝；14:00 太鼓秀可坐看。走路偏多，外婆量力。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%90%89%E7%90%83%E6%9D%91+%E6%81%A9%E7%B4%8D%E6%9D%91&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%90%89%E7%90%83%E6%9D%91+%E6%81%A9%E7%B4%8D%E6%9D%91" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.ryukyumura.co.jp/" rel="noopener" target="_blank">官網</a></div></li><li><label class="route-pick"><input data-label="鳳梨園" data-lat="26.61520" data-lng="127.97180" name="d17-s3" type="radio" value="ナゴパイナップルパーク"/><span class="pick-body"><span class="pick-title">ナゴパイナップルパーク（名護鳳梨園）</span><span class="pick-note">搭自動鳳梨車逛園，外婆省腳力 · 近名護 Orion 工廠</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8A%E3%82%B4%E3%83%91%E3%82%A4%E3%83%8A%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 搭園內鳳梨車省腳力；試吃鳳梨乾／果汁；近 Orion 可銜接。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%8A%E3%82%B4%E3%83%91%E3%82%A4%E3%83%8A%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8A%E3%82%B4%E3%83%91%E3%82%A4%E3%83%8A%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.nagopine.com/" rel="noopener" target="_blank">官網</a></div></li><li><label class="route-pick"><input data-label="Neo Park" data-lat="26.59740" data-lng="127.99700" name="d17-s3" type="radio" value="ネオパークオキナワ"/><span class="pick-body"><span class="pick-title">ネオパークオキナワ<span class="zh-gloss">（沖繩自然動植物公園）</span>（自然動植物公園）</span><span class="pick-note">9:30–17:30 · 可搭小火車繞園 · 許田 IC 約 15 分</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8D%E3%82%AA%E3%83%91%E3%83%BC%E3%82%AF%E3%82%AA%E3%82%AD%E3%83%8A%E3%83%AF" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 可搭小火車繞園看動物；親子友善，預留 2 小時以上。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%8D%E3%82%AA%E3%83%91%E3%83%BC%E3%82%AF%E3%82%AA%E3%82%AD%E3%83%8A%E3%83%AF&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8D%E3%82%AA%E3%83%91%E3%83%BC%E3%82%AF%E3%82%AA%E3%82%AD%E3%83%8A%E3%83%AF" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.neopark.co.jp/" rel="noopener" target="_blank">官網</a></div></li></ul>
 </div>
 </div>
 </div>
@@ -1776,6 +1851,12 @@
 <div><div class="slot-top"><p class="place-name">Orion 啤酒工廠導覽（已預約）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div><div class="critical-tag">⚠ 已預約 · 15:30 準時到</div>
+<div class="do-box"><strong>今日做什麼</strong><ul>
+<li>提早約 10 分鐘到接待處，報預約名／確認信</li>
+<li>導覽：釀造流程 → 試飲（<strong>開車者不可飲酒</strong>）</li>
+<li>伴手禮店買啤酒／點心；冷氣區休息</li>
+<li>結束後 AEON 名護採買 → 回家自煮</li>
+</ul></div>
 <div class="meta">
 <div><b>狀態</b><span>已預約（預約號見 Orion 確認信）</span></div>
 <div><b>地址</b><span>名護市東江2-2-1</span></div>
@@ -1802,6 +1883,11 @@
 <div><div class="slot-top"><p class="place-name">採買 → 晚餐｜Airbnb 自煮</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
+<div class="do-box"><strong>今日做什麼</strong><ul>
+<li>AEON 食品區買：米／麵、蛋白質、島豆腐、菜、蛋</li>
+<li>加買 <strong>18 早</strong>：麵包／優格／水果</li>
+<li>量夠 6 人 · 17 晚＋18 早；今晚回家廚房煮</li>
+</ul></div>
 <div class="meta">
 <div><b>建議</b><span>Orion 後 AEON：買今晚自煮＋18 早（約 2 餐／6 人）。17 早已外食，不必補早餐存糧。</span></div>
 <div class="park-row"><b>停車</b><span>AEON 大型免費／住家車位</span></div></div>
@@ -1820,7 +1906,7 @@
 <div class="alt-box">
 <h4>收工備選</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s5" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">買明早食材／室內逛一下</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d17-s5" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">買明早食材／室內逛一下</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 雨天／趕時間首選：Starbucks、麵包、熟食、洗手間、大停車場；可順便採買。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li>
 </ul>
 </div>
 </div>
@@ -1882,7 +1968,7 @@
 </div>
 <div class="slot" data-drive-mins="15" data-live="1" data-plan-mins="80" data-route-slot="d18-s1">
 <div class="time" data-base="09:20–10:40">09:20–10:40</div>
-<div><div class="slot-top"><p class="place-name">A｜21世紀の森ビーチ → ひんぷんガジュマル</p>
+<div><div class="slot-top"><p class="place-name">A｜21世紀の森ビーチ<span class="zh-gloss">（21世紀之森海灘）</span> → ひんぷんガジュマル<span class="zh-gloss">（屏風榕樹）</span></p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
@@ -1900,7 +1986,7 @@
 <label class="route-pick">
 <input checked="" data-label="21世紀の森ビーチ" data-lat="26.59050" data-lng="127.97800" name="d18-s1" type="radio" value="21世紀の森ビーチ 名護"/>
 <span class="pick-body">
-<span class="pick-title">主行程 · 21世紀の森ビーチ</span>
+<span class="pick-title">主行程 · 21世紀の森ビーチ<span class="zh-gloss">（21世紀之森海灘）</span></span>
 <span class="pick-note">加入今日地圖路線 · 停車：海邊公共停車</span>
 </span>
 </label>
@@ -1909,7 +1995,7 @@
 <h4>備選 A</h4>
 <ul>
 
-<li><label class="route-pick"><input data-label="名護市民海灘" data-lat="26.58200" data-lng="127.99200" name="d18-s1" type="radio" value="名護市民ビーチ"/><span class="pick-body"><span class="pick-title">名護市民海灘</span><span class="pick-note">離住宿近，輕鬆看海</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%90%8D%E8%AD%B7%E5%B8%82%E6%B0%91%E3%83%93%E3%83%BC%E3%83%81&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%8D%E8%AD%B7%E5%B8%82%E6%B0%91%E3%83%93%E3%83%BC%E3%83%81" rel="noopener" target="_blank">照片</a></div></li>
+<li><label class="route-pick"><input data-label="名護市民海灘" data-lat="26.58200" data-lng="127.99200" name="d18-s1" type="radio" value="名護市民ビーチ"/><span class="pick-body"><span class="pick-title">名護市民海灘</span><span class="pick-note">離住宿近，輕鬆看海</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%8D%E8%AD%B7%E5%B8%82%E6%B0%91%E3%83%93%E3%83%BC%E3%83%81" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 住宿附近輕鬆看海；不想遠征時的短行程。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%90%8D%E8%AD%B7%E5%B8%82%E6%B0%91%E3%83%93%E3%83%BC%E3%83%81&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%8D%E8%AD%B7%E5%B8%82%E6%B0%91%E3%83%93%E3%83%BC%E3%83%81" rel="noopener" target="_blank">照片</a></div></li>
 <li>直接晚點出門，把時間留給美國村</li>
 </ul>
 <p class="note" style="margin-top:.55rem">Orion 工廠已排 12/17 15:30（已預約），今天不再安排。</p>
@@ -1918,7 +2004,7 @@
 </div>
 <div class="slot" data-drive-mins="15" data-live="1" data-plan-mins="90" data-route-slot="d18-s2">
 <div class="time" data-base="11:00–12:30">11:00–12:30</div>
-<div><div class="slot-top"><p class="place-name">午餐｜名護曲レストラン</p>
+<div><div class="slot-top"><p class="place-name">午餐｜名護曲レストラン<span class="zh-gloss">（名護曲餐廳）</span></p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="food-card resto-card">
@@ -1954,7 +2040,7 @@
 <div class="alt-box">
 <h4>午餐備選</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" data-rain="1" name="d18-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田 ★素食較穩</span><span class="pick-note">美食街 10:00–18:00 · 多櫃位可自選；免費大停車場</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.yanbaru-b.co.jp/" rel="noopener" target="_blank">官網</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="道の駅許田" data-lat="26.54300" data-lng="127.97200" data-rain="1" name="d18-s2" type="radio" value="道の駅許田"/><span class="pick-body"><span class="pick-title">道の駅許田<span class="zh-gloss">（許田休息站）</span> ★素食較穩</span><span class="pick-note">美食街 10:00–18:00 · 多櫃位可自選；免費大停車場</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 美食街自選櫃位（沙拉／豆腐／梅飯糰較素食友善）；買伴手禮後繼續南下或回名護。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.yanbaru-b.co.jp/" rel="noopener" target="_blank">官網</a></div></li>
 <li>到美國村再吃（較晚午餐；素食者選沙拉／披薩蔬食櫃位）</li>
 </ul>
 </div>
@@ -1962,7 +2048,7 @@
 </div>
 <div class="slot" data-drive-mins="70" data-live="1" data-plan-mins="140" data-route-slot="d18-s3">
 <div class="time" data-base="13:40–16:00">13:40–16:00</div>
-<div><div class="slot-top"><p class="place-name">B｜美浜アメリカンビレッジ</p>
+<div><div class="slot-top"><p class="place-name">B｜美浜アメリカンビレッジ<span class="zh-gloss">（美濱美國村）</span></p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
@@ -2005,16 +2091,16 @@
 <div class="alt-box">
 <h4>備選 B（購物／風景）</h4>
 <ul>
-<li><label class="route-pick"><input data-label="Sunset Beach" data-lat="26.32000" data-lng="127.75000" name="d18-s3" type="radio" value="Sunset Beach Chatan"/><span class="pick-body"><span class="pick-title">Sunset Beach</span><span class="pick-note">逛街累了看夕陽</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%8C%97%E8%B0%B7%E5%85%AC%E5%9C%92%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%83%E3%83%88%E3%83%93%E3%83%BC%E3%83%81&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E8%B0%B7%E5%85%AC%E5%9C%92%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%83%E3%83%88%E3%83%93%E3%83%BC%E3%83%81" rel="noopener" target="_blank">照片</a></div></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="ライカム" data-lat="26.31420" data-lng="127.79550" data-rain="1" name="d18-s3" type="radio" value="イオンモール沖縄ライカム"/><span class="pick-body"><span class="pick-title">改整天ライカム</span><span class="pick-note">雨天／不想逛美國村</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://okinawarycom.aeonmall.jp/" rel="noopener" target="_blank">官網</a></div></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d18-s3" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">最短路程</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li>
+<li><label class="route-pick"><input data-label="Sunset Beach" data-lat="26.32000" data-lng="127.75000" name="d18-s3" type="radio" value="Sunset Beach Chatan"/><span class="pick-body"><span class="pick-title">Sunset Beach</span><span class="pick-note">逛街累了看夕陽</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E8%B0%B7%E5%85%AC%E5%9C%92%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%83%E3%83%88%E3%83%93%E3%83%BC%E3%83%81" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 美國村旁看夕陽；逛街累了吹風休息，正餐仍建議ライカム。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%8C%97%E8%B0%B7%E5%85%AC%E5%9C%92%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%83%E3%83%88%E3%83%93%E3%83%BC%E3%83%81&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8C%97%E8%B0%B7%E5%85%AC%E5%9C%92%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%83%E3%83%88%E3%83%93%E3%83%BC%E3%83%81" rel="noopener" target="_blank">照片</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="ライカム" data-lat="26.31420" data-lng="127.79550" data-rain="1" name="d18-s3" type="radio" value="イオンモール沖縄ライカム"/><span class="pick-body"><span class="pick-title">改整天ライカム</span><span class="pick-note">雨天／不想逛美國村</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 雨天略過美國村，直接室內購物＋晚餐＋資生堂。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E6%B2%96%E7%B8%84%E3%83%A9%E3%82%A4%E3%82%AB%E3%83%A0" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://okinawarycom.aeonmall.jp/" rel="noopener" target="_blank">官網</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d18-s3" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON名護</span><span class="pick-note">最短路程</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 雨天／趕時間首選：Starbucks、麵包、熟食、洗手間、大停車場；可順便採買。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li>
 </ul>
 </div>
 </div>
 </div>
 <div class="slot rain-prefer" data-drive-mins="25" data-live="1" data-plan-mins="150" data-route-slot="d18-s4">
 <div class="time" data-base="16:30–19:00">16:30–19:00</div>
-<div><div class="slot-top"><p class="place-name">C｜イオンモール沖縄ライカム · 晚餐＋資生堂</p>
+<div><div class="slot-top"><p class="place-name">C｜イオンモール沖縄ライカム<span class="zh-gloss">（沖繩麗佳夢 AEON Mall）</span> · 晚餐＋資生堂</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
@@ -2071,8 +2157,8 @@
 <div class="alt-box">
 <h4>晚餐備選</h4>
 <ul>
-<li><label class="route-pick"><input data-label="美國村晚餐" data-lat="26.31680" data-lng="127.75650" name="d18-s4" type="radio" value="Mihama American Village"/><span class="pick-body"><span class="pick-title">留在美國村吃晚餐</span><span class="pick-note">略過ライカム</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%BE%8E%E6%B5%9C%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E3%83%B3%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></div></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d18-s4" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">回名護 AEON 吃</span><span class="pick-note">路程最短</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></div></li>
+<li><label class="route-pick"><input data-label="美國村晚餐" data-lat="26.31680" data-lng="127.75650" name="d18-s4" type="radio" value="Mihama American Village"/><span class="pick-body"><span class="pick-title">留在美國村吃晚餐</span><span class="pick-note">略過ライカム</span></span></label><div class="alt-extra"><p class="alt-do"><strong>去做什麼</strong> · 選披薩／沙拉／鬆餅；略過ライカム可早回名護。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%BE%8E%E6%B5%9C%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E3%83%B3%E3%83%93%E3%83%AC%E3%83%83%E3%82%B8&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d18-s4" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">回名護 AEON 吃</span><span class="pick-note">路程最短</span></span></label><div class="alt-extra"><p class="alt-do"><strong>去做什麼</strong> · 路程最短的晚餐／熟食備選。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a></div></li>
 </ul>
 </div>
 </div>
@@ -2176,8 +2262,8 @@
 <div class="alt-box">
 <h4>上午備選</h4>
 <ul>
-<li><label class="route-pick"><input data-label="御菓子御殿" data-lat="26.40100" data-lng="127.74400" name="d19-s1" type="radio" value="御菓子御殿 読谷本店"/><span class="pick-body"><span class="pick-title">御菓子御殿（伴手禮）</span><span class="pick-note">想先買紅いもタルト再去午餐 · 室內為主</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="資料館" data-lat="26.40870" data-lng="127.74240" data-rain="1" name="d19-s1" type="radio" value="ユンタンザミュージアム"/><span class="pick-body"><span class="pick-title">ユンタンザミュージアム</span><span class="pick-note">雨天改資料館室內 · 09:00–18:00</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E5%BA%A7%E5%96%9C%E5%91%B3%E5%9F%8E%E8%B7%A1%E3%83%A6%E3%83%B3%E3%82%BF%E3%83%B3%E3%82%B6%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A6%E3%83%B3%E3%82%BF%E3%83%B3%E3%82%B6%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="http://www.yuntanza-museum.jp/" rel="noopener" target="_blank">官網</a></div></li>
+<li><label class="route-pick"><input data-label="御菓子御殿" data-lat="26.40100" data-lng="127.74400" name="d19-s1" type="radio" value="御菓子御殿 読谷本店"/><span class="pick-body"><span class="pick-title">御菓子御殿<span class="zh-gloss">（御菓子御殿（甜點伴手禮））</span>（伴手禮）</span><span class="pick-note">想先買紅いもタルト再去午餐 · 室內為主</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 買紅いもタルト等伴手禮；食堂偏觀光，可只購物不吃飯。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="資料館" data-lat="26.40870" data-lng="127.74240" data-rain="1" name="d19-s1" type="radio" value="ユンタンザミュージアム"/><span class="pick-body"><span class="pick-title">ユンタンザミュージアム<span class="zh-gloss">（讀谷山博物館）</span></span><span class="pick-note">雨天改資料館室內 · 09:00–18:00</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A6%E3%83%B3%E3%82%BF%E3%83%B3%E3%82%B6%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 雨天改資料館看讀谷歷史文物；平路室內。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E5%BA%A7%E5%96%9C%E5%91%B3%E5%9F%8E%E8%B7%A1%E3%83%A6%E3%83%B3%E3%82%BF%E3%83%B3%E3%82%B6%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A6%E3%83%B3%E3%82%BF%E3%83%B3%E3%82%B6%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="http://www.yuntanza-museum.jp/" rel="noopener" target="_blank">官網</a></div></li>
 <li>直接往まいにち食堂附近休息等到開門</li>
 </ul>
 </div>
@@ -2185,7 +2271,7 @@
 </div>
 <div class="slot rain-prefer" data-drive-mins="15" data-live="1" data-open-at="11:30" data-plan-mins="75" data-route-slot="d19-s2">
 <div class="time" data-base="11:30–12:45">11:30–12:45</div>
-<div><div class="slot-top"><p class="place-name">午餐｜まいにち食堂</p>
+<div><div class="slot-top"><p class="place-name">午餐｜まいにち食堂<span class="zh-gloss">（每一天食堂）</span></p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="food-card resto-card">
@@ -2193,7 +2279,7 @@
 <p class="title">推薦菜</p>
 <div class="resto-rating"><span class="resto-score">本地常連／職人愛店</span><span class="resto-budget">約 ¥900–1,500</span></div>
 </div>
-<div class="dishes"><span class="dish">生アーサまいにち食堂そば</span><span class="dish">ゆし豆腐そば</span><span class="dish">軟骨ソーキそば</span><span class="dish">じゅうしーセット</span></div>
+<div class="dishes"><span class="dish">生アーサまいにち食堂<span class="zh-gloss">（每一天食堂）</span>そば</span><span class="dish">ゆし豆腐そば</span><span class="dish">軟骨ソーキそば</span><span class="dish">じゅうしーセット</span></div>
 <p class="resto-tip">無化學調味 · 本地人／やちむん職人常連。今日（六）有開；月／木／日休。停車約 7–13 台。</p>
 <p class="veg-note"><strong>素食</strong>：そば湯多為肉／魚高湯，素食弱。素食者改 MaxValu／ゆんた市場熟食，或先入住自煮。</p>
 <div class="links resto-links">
@@ -2214,7 +2300,7 @@
 <label class="route-pick">
 <input checked="" data-label="まいにち食堂" data-lat="26.40143" data-lng="127.75440" name="d19-s2" type="radio" value="まいにち食堂 読谷"/>
 <span class="pick-body">
-<span class="pick-title">主行程 · まいにち食堂</span>
+<span class="pick-title">主行程 · まいにち食堂<span class="zh-gloss">（每一天食堂）</span></span>
 <span class="pick-note">加入今日地圖路線 · 本地そば</span>
 </span>
 </label>
@@ -2222,8 +2308,8 @@
 <div class="alt-box">
 <h4>午餐備選</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d19-s2" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば · 近新住宿 · 雨天室內</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a></div></li>
-<li><label class="route-pick"><input data-label="御菓子御殿" data-lat="26.40100" data-lng="127.74400" name="d19-s2" type="radio" value="御菓子御殿 読谷本店"/><span class="pick-body"><span class="pick-title">御菓子御殿（伴手禮）</span><span class="pick-note">偏觀光；只想買紅いもタルト再停 · 食堂 L.O.15:00</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d19-s2" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば · 近新住宿 · 雨天室內</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 近城跡／新住宿的室內そば；湯多豚骨，素食弱。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a></div></li>
+<li><label class="route-pick"><input data-label="御菓子御殿" data-lat="26.40100" data-lng="127.74400" name="d19-s2" type="radio" value="御菓子御殿 読谷本店"/><span class="pick-body"><span class="pick-title">御菓子御殿<span class="zh-gloss">（御菓子御殿（甜點伴手禮））</span>（伴手禮）</span><span class="pick-note">偏觀光；只想買紅いもタルト再停 · 食堂 L.O.15:00</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 買紅いもタルト等伴手禮；食堂偏觀光，可只購物不吃飯。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%A1%E8%8F%93%E5%AD%90%E5%BE%A1%E6%AE%BF+%E8%AA%AD%E8%B0%B7%E6%9C%AC%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li>
 <li>先入住再找讀谷餐廳／超市</li>
 </ul>
 </div>
@@ -2231,9 +2317,15 @@
 </div>
 <div class="slot cliff-spot grandma-flag" data-drive-mins="25" data-live="1" data-plan-mins="90" data-route-slot="d19-s3">
 <div class="time" data-base="13:15–14:45">13:15–14:45</div>
-<div><div class="slot-top"><p class="place-name">B｜残波岬公園</p>
+<div><div class="slot-top"><p class="place-name">B｜残波岬公園<span class="zh-gloss">（殘波岬公園）</span></p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
+<div class="do-box"><strong>今日做什麼</strong><ul>
+<li>停公園大停車場；先看<strong>大獅子像</strong>拍照</li>
+<li>海岸岩壁／展望區看海（風大抓緊外婆）</li>
+<li><strong>不上燈塔樓梯</strong>；累了回車休息</li>
+<li>約 60–90 分後往ゆんた市場採買</li>
+</ul></div>
 <div class="meta">
 <div><b>Mapcode</b><span class="mapcode">1005 685 378*55</span></div>
 <div><b>重點</b><span>大獅子＋海岸岩壁展望 · 不上燈塔</span></div>
@@ -2247,15 +2339,15 @@
 <label class="route-pick">
 <input checked="" data-label="残波岬" data-lat="26.44080" data-lng="127.71220" name="d19-s3" type="radio" value="残波岬公園"/>
 <span class="pick-body">
-<span class="pick-title">主行程 · 残波岬</span>
+<span class="pick-title">主行程 · 残波岬<span class="zh-gloss">（殘波岬）</span></span>
 <span class="pick-note">加入今日地圖路線 · 停車：公園大型停車場</span>
 </span>
 </label>
 </div>
 <div class="alt-box">
 <h4>備選 B（含雨天）</h4>
-<ul><li class="rain-prefer"><label class="route-pick"><input data-label="MaxValu" data-lat="26.41050" data-lng="127.74400" data-rain="1" name="d19-s3" type="radio" value="マックスバリュ座喜味"/><span class="pick-body"><span class="pick-title">MaxValu 座喜味</span><span class="pick-note">雨天採買／休息 · 超市大停車場</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li><li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d19-s3" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">雨天室內 · 沖繩そば · 近新住宿</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a></div></li>
-<li><label class="route-pick"><input data-label="ニライビーチ" data-lat="26.42100" data-lng="127.71800" name="d19-s3" type="radio" value="ニライビーチ 読谷"/><span class="pick-body"><span class="pick-title">ニライビーチ</span><span class="pick-note">看海為主 · 停車：海灘周邊停車</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a></div></li>
+<ul><li class="rain-prefer"><label class="route-pick"><input data-label="MaxValu" data-lat="26.41050" data-lng="127.74400" data-rain="1" name="d19-s3" type="radio" value="マックスバリュ座喜味"/><span class="pick-body"><span class="pick-title">MaxValu 座喜味</span><span class="pick-note">雨天採買／休息 · 超市大停車場</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 24H 超市：雨天休息、補水、日用品或 BBQ 備選。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li><li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d19-s3" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">雨天室內 · 沖繩そば · 近新住宿</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 近城跡／新住宿的室內そば；湯多豚骨，素食弱。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a></div></li>
+<li><label class="route-pick"><input data-label="ニライビーチ" data-lat="26.42100" data-lng="127.71800" name="d19-s3" type="radio" value="ニライビーチ 読谷"/><span class="pick-body"><span class="pick-title">ニライビーチ<span class="zh-gloss">（尼萊海灘）</span></span><span class="pick-note">看海為主 · 停車：海灘周邊停車</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 讀谷看海短停；不採買時可來吹風再入住。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a></div></li>
 <li>太累就提早去ゆんた市場／入住休息</li>
 </ul>
 </div>
@@ -2263,7 +2355,7 @@
 </div>
 <div class="slot rain-prefer" data-drive-mins="20" data-live="1" data-plan-mins="90" data-route-slot="d19-s4">
 <div class="time" data-base="15:05–16:35">15:05–16:35</div>
-<div><div class="slot-top"><p class="place-name">C｜ゆんた市場（讀谷直賣所）</p>
+<div><div class="slot-top"><p class="place-name">C｜ゆんた市場<span class="zh-gloss">（讀谷直賣所ゆんた）</span></p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
@@ -2284,7 +2376,7 @@
 <label class="route-pick">
 <input checked="" data-label="ゆんた市場" data-lat="26.39680" data-lng="127.75480" name="d19-s4" type="radio" value="ゆんた市場 読谷"/>
 <span class="pick-body">
-<span class="pick-title">主行程 · ゆんた市場</span>
+<span class="pick-title">主行程 · ゆんた市場<span class="zh-gloss">（讀谷直賣所ゆんた）</span></span>
 <span class="pick-note">加入今日地圖 · 入住前本地採買</span>
 </span>
 </label>
@@ -2292,8 +2384,8 @@
 <div class="alt-box">
 <h4>採買備選</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="MaxValu" data-lat="26.41050" data-lng="127.74400" data-rain="1" name="d19-s4" type="radio" value="マックスバリュ座喜味"/><span class="pick-body"><span class="pick-title">MaxValu 座喜味</span><span class="pick-note">24H · 近新住宿 · 雨天／要日用品時</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li>
-<li><label class="route-pick"><input data-label="ニライビーチ" data-lat="26.42100" data-lng="127.71800" name="d19-s4" type="radio" value="ニライビーチ 読谷"/><span class="pick-body"><span class="pick-title">ニライビーチ</span><span class="pick-note">不想採買就再看海 · 之後直接入住</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="MaxValu" data-lat="26.41050" data-lng="127.74400" data-rain="1" name="d19-s4" type="radio" value="マックスバリュ座喜味"/><span class="pick-body"><span class="pick-title">MaxValu 座喜味</span><span class="pick-note">24H · 近新住宿 · 雨天／要日用品時</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 24H 超市：雨天休息、補水、日用品或 BBQ 備選。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97" rel="noopener" target="_blank">照片</a></div></li>
+<li><label class="route-pick"><input data-label="ニライビーチ" data-lat="26.42100" data-lng="127.71800" name="d19-s4" type="radio" value="ニライビーチ 読谷"/><span class="pick-body"><span class="pick-title">ニライビーチ<span class="zh-gloss">（尼萊海灘）</span></span><span class="pick-note">不想採買就再看海 · 之後直接入住</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 讀谷看海短停；不採買時可來吹風再入住。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%A9%E3%82%A4%E3%83%93%E3%83%BC%E3%83%81+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a></div></li>
 </ul>
 </div>
 </div>
@@ -2390,7 +2482,7 @@
 <div class="alt-box">
 <h4>備選 A</h4>
 <ul>
-<li class="rain-prefer"><label class="route-pick"><input data-label="Gala青い海" data-lat="26.44800" data-lng="127.78200" data-rain="1" name="d20-s1" type="radio" value="Gala青い海 恩納"/><span class="pick-body"><span class="pick-title">Gala青い海</span><span class="pick-note">免費入場 · 10:00–18:00 · 玻璃／鹽主題室內多 · 免費停車約 100 台</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gala%E9%9D%92%E3%81%84%E6%B5%B7+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=Gala%E9%9D%92%E3%81%84%E6%B5%B7+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.gala-aoiumi.com/" rel="noopener" target="_blank">官網</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="Gala青い海" data-lat="26.44800" data-lng="127.78200" data-rain="1" name="d20-s1" type="radio" value="Gala青い海 恩納"/><span class="pick-body"><span class="pick-title">Gala青い海<span class="zh-gloss">（Gala 青之海（玻璃／製鹽））</span></span><span class="pick-note">免費入場 · 10:00–18:00 · 玻璃／鹽主題室內多 · 免費停車約 100 台</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=Gala%E9%9D%92%E3%81%84%E6%B5%B7+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 免費入場看玻璃工藝／製鹽展示；室內多，雨天佳。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gala%E9%9D%92%E3%81%84%E6%B5%B7+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=Gala%E9%9D%92%E3%81%84%E6%B5%B7+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.gala-aoiumi.com/" rel="noopener" target="_blank">官網</a></div></li>
 <li>睡晚一點，直接去海人食堂</li>
 </ul>
 </div>
@@ -2438,17 +2530,28 @@
 <div class="alt-box">
 <h4>午餐備選</h4>
 <ul>
-<li><label class="route-pick"><input data-label="花織そば" data-lat="26.43600" data-lng="127.71750" name="d20-s2" type="radio" value="花織そば 読谷"/><span class="pick-body"><span class="pick-title">花織そば</span><span class="pick-note">本地老舖そば · 11:00–16:30 · 水木休 · 今日（日）有開 · 停車約 8 台</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E8%8A%B1%E7%B9%94%E3%81%9D%E3%81%B0+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E7%B9%94%E3%81%9D%E3%81%B0+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4703/A470304/47000076/" rel="noopener" target="_blank">Tabelog</a></div></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d20-s2" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば（湯多豚骨）· 素食弱</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a></div></li>
+<li><label class="route-pick"><input data-label="花織そば" data-lat="26.43600" data-lng="127.71750" name="d20-s2" type="radio" value="花織そば 読谷"/><span class="pick-body"><span class="pick-title">花織そば<span class="zh-gloss">（花織蕎麥麵）</span></span><span class="pick-note">本地老舖そば · 11:00–16:30 · 水木休 · 今日（日）有開 · 停車約 8 台</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E7%B9%94%E3%81%9D%E3%81%B0+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 本地老舖沖繩そば；今日（日）有開，停車位不多請早到。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E8%8A%B1%E7%B9%94%E3%81%9D%E3%81%B0+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E7%B9%94%E3%81%9D%E3%81%B0+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://tabelog.com/okinawa/A4703/A470304/47000076/" rel="noopener" target="_blank">Tabelog</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="座喜味茶房" data-lat="26.40880" data-lng="127.74350" data-rain="1" name="d20-s2" type="radio" value="座喜味茶房"/><span class="pick-body"><span class="pick-title">座喜味茶房</span><span class="pick-note">沖繩そば（湯多豚骨）· 素食弱</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 近城跡／新住宿的室內そば；湯多豚骨，素食弱。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BA%A7%E5%96%9C%E5%91%B3%E8%8C%B6%E6%88%BF+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a></div></li>
 </ul>
 </div>
 </div>
 </div>
 <div class="slot rain-prefer" data-drive-mins="15" data-live="1" data-plan-mins="70" data-route-slot="d20-s3">
 <div class="time" data-base="13:20–14:30">13:20–14:30</div>
-<div><div class="slot-top"><p class="place-name">BBQ 採買｜マックスバリュ座喜味</p>
+<div><div class="slot-top"><p class="place-name">BBQ 採買｜マックスバリュ座喜味<span class="zh-gloss">（MaxValu 座喜味店）</span></p>
+<div class="do-box"><strong>去做什麼</strong><ul>
+<li>讀谷日常採買／BBQ 主場超市</li>
+<li>24H：深夜補水、冰、免洗餐具</li>
+<li>素食者找島豆腐／厚揚げ／野菜</li>
+</ul></div>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
+<div class="do-box"><strong>今日做什麼</strong><ul>
+<li>對照下方 BBQ 清單逐項勾選採買</li>
+<li>優先：炭／点火、肉、菜、厚揚げ（素）、鋁箔、冰、飲料</li>
+<li>鮮魚已在漁港買則略過海鮮櫃</li>
+<li>結帳後直接回住準備 BBQ（約 10 分車程）</li>
+</ul></div>
 <div class="meta">
 <div><b>Mapcode</b><span class="mapcode">33 823 857*36</span></div>
 <div><b>時間</b><span>24 小時</span></div>
@@ -2591,7 +2694,7 @@
 </div>
 <div class="slot rain-prefer grandma-flag" data-drive-mins="110" data-live="1" data-plan-mins="220" data-route-slot="d21-s2">
 <div class="time" data-base="13:20–17:00">13:20–17:00</div>
-<div><div class="slot-top"><p class="place-name">兩家人同遊｜沖縄美ら海水族館（預計）</p>
+<div><div class="slot-top"><p class="place-name">兩家人同遊｜沖縄美ら海水族館<span class="zh-gloss">（沖繩美麗海水族館）</span>（預計）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
@@ -2619,9 +2722,9 @@
 <div class="alt-box">
 <h4>同遊備選（若改近處／雨天）</h4>
 <ul>
-<li><label class="route-pick"><input data-label="海洋博公園輕遊" data-lat="26.69420" data-lng="127.87790" data-rain="1" name="d21-s2" type="radio" value="沖縄美ら海水族館"/><span class="pick-body"><span class="pick-title">只看海豚秀／海面</span><span class="pick-note">少走路；同園區停車</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%B7%E6%B4%8B%E5%8D%9A%E5%85%AC%E5%9C%92+%E3%82%AA%E3%82%AD%E3%81%A1%E3%82%83%E3%82%93%E5%8A%87%E5%A0%B4" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://oki-park.jp/kaiyohaku/" rel="noopener" target="_blank">官網</a></div></li>
-<li class="outdoor-spot"><label class="route-pick"><input data-label="殘波岬" data-lat="26.44080" data-lng="127.71220" data-rain="1" name="d21-s2" type="radio" value="残波岬公園"/><span class="pick-body"><span class="pick-title">殘波岬短遊</span><span class="pick-note">讀谷近；公園大停車場</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%AE%8B%E6%B3%A2%E5%B2%AC%E5%85%AC%E5%9C%92&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AE%8B%E6%B3%A2%E5%B2%AC%E5%85%AC%E5%9C%92" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.vill.yomitan.okinawa.jp/soshiki/toshi_keikaku/gyomu/shisetsu/1331.html" rel="noopener" target="_blank">官網</a></div></li>
-<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d21-s2" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON／室內逛</span><span class="pick-note">雨天或太累；食品 8:00–23:00；免費停車 1,400 台</span></span></label><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.aeon-ryukyu.jp/store/aeon/aeon_nago/" rel="noopener" target="_blank">官網</a></div></li>
+<li><label class="route-pick"><input data-label="海洋博公園輕遊" data-lat="26.69420" data-lng="127.87790" data-rain="1" name="d21-s2" type="radio" value="沖縄美ら海水族館"/><span class="pick-body"><span class="pick-title">只看海豚秀／海面</span><span class="pick-note">少走路；同園區停車</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%B7%E6%B4%8B%E5%8D%9A%E5%85%AC%E5%9C%92+%E3%82%AA%E3%82%AD%E3%81%A1%E3%82%83%E3%82%93%E5%8A%87%E5%A0%B4" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 水族館內少走路路線：直接海豚秀座位區，再視體力看大水槽。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%B7%E6%B4%8B%E5%8D%9A%E5%85%AC%E5%9C%92+%E3%82%AA%E3%82%AD%E3%81%A1%E3%82%83%E3%82%93%E5%8A%87%E5%A0%B4" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://oki-park.jp/kaiyohaku/" rel="noopener" target="_blank">官網</a></div></li>
+<li class="outdoor-spot"><label class="route-pick"><input data-label="殘波岬" data-lat="26.44080" data-lng="127.71220" data-rain="1" name="d21-s2" type="radio" value="残波岬公園"/><span class="pick-body"><span class="pick-title">殘波岬短遊</span><span class="pick-note">讀谷近；公園大停車場</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AE%8B%E6%B3%A2%E5%B2%AC%E5%85%AC%E5%9C%92" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 水族館後太累可回讀谷殘波短停看海再外食。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%AE%8B%E6%B3%A2%E5%B2%AC%E5%85%AC%E5%9C%92&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%AE%8B%E6%B3%A2%E5%B2%AC%E5%85%AC%E5%9C%92" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.vill.yomitan.okinawa.jp/soshiki/toshi_keikaku/gyomu/shisetsu/1331.html" rel="noopener" target="_blank">官網</a></div></li>
+<li class="rain-prefer"><label class="route-pick"><input data-label="AEON名護" data-lat="26.59100" data-lng="127.97750" data-rain="1" name="d21-s2" type="radio" value="イオン名護店"/><span class="pick-body"><span class="pick-title">AEON／室內逛</span><span class="pick-note">雨天或太累；食品 8:00–23:00；免費停車 1,400 台</span></span></label><div class="alt-extra"><a class="alt-shot" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank"><span class="shot-label">Google 照片／街景</span></a><p class="alt-do"><strong>去做什麼</strong> · 雨天或太累改室內逛街／熟食。</p></div><div class="alt-links"><a class="chip alt-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航</a><a class="chip alt-nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a><a class="chip alt-nav" href="https://www.aeon-ryukyu.jp/store/aeon/aeon_nago/" rel="noopener" target="_blank">官網</a></div></li>
 </ul>
 </div>
 </div>
@@ -2827,9 +2930,15 @@
 </div>
 <div class="slot rain-prefer" data-drive-mins="80" data-leave-by="13:00" data-live="1" data-open-at="10:00" data-plan-mins="180" data-route-slot="d23-s1">
 <div class="time" data-base="10:00–13:00">10:00–13:00</div>
-<div><div class="slot-top"><p class="place-name">沖縄アウトレットモールあしびなー</p>
+<div><div class="slot-top"><p class="place-name">沖縄アウトレットモールあしびなー<span class="zh-gloss">（沖繩足樂 Outlet）</span></p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
+<div class="do-box"><strong>今日做什麼</strong><ul>
+<li>10:00 開門進場；1F 服務台可借輪椅／嬰兒車（先到先得）</li>
+<li>藥妝／衣服／伴手禮分組逛，設集合時間</li>
+<li>午餐在美食廣場或各品牌餐廳（素食選沙拉／麵包）</li>
+<li><strong>約 13:00 前離場</strong> → 加油 → TOMITON 還車</li>
+</ul></div>
 <div class="meta">
 <div><b>地址</b><span>豊崎1-188</span></div>
 <div><b>Mapcode</b><span class="mapcode">232 544 541*15</span></div>
@@ -2839,7 +2948,7 @@
 <p class="title">Outlet 內可簡單吃</p>
 <div class="dishes">
 <span class="dish">各品牌午餐</span>
-<span class="dish">フードテラス</span>
+<span class="dish">フードテラス<span class="zh-gloss">（美食廣場）</span></span>
 </div>
 <p class="veg-note"><strong>素食</strong>：選沙拉／義式蔬食／麵包櫃；避開沖繩そば湯麵。也可先超市買便當。</p>
 </div>
@@ -2923,7 +3032,12 @@
 <div class="grid-2">
 <article class="card"><div class="meta"><div class="park-row"><b>停車</b><span>AEON 大型免費停車場</span></div></div>
 <h3>名護</h3>
-<p class="place-name">イオン名護店</p>
+<p class="place-name">イオン名護店<span class="zh-gloss">（AEON 名護店）</span></p>
+<div class="do-box"><strong>去做什麼</strong><ul>
+<li>食品區買早餐／自煮食材；Starbucks 補咖啡</li>
+<li>藥妝／日用品；大停車場免費</li>
+<li>雨天可當半天室內基地</li>
+</ul></div>
 <p class="muted">見取川原4472 · 食品約 08:00–23:00</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
@@ -2931,6 +3045,11 @@
 <a class="chip" href="https://www.aeon-ryukyu.jp/store/aeon/aeon_nago/" rel="noopener" target="_blank">官網</a>
 </div>
 <p class="place-name" style="margin-top:.8rem">道の駅許田</p>
+<div class="do-box"><strong>去做什麼</strong><ul>
+<li>美食街吃午餐或點心；選素食友善櫃位</li>
+<li>伴手禮／農產；洗手間休息</li>
+<li>往返名護／恩納的中途補給站</li>
+</ul></div>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%E8%A8%B1%E7%94%B0" rel="noopener" target="_blank">照片</a>
@@ -2939,13 +3058,17 @@
 </article>
 <article class="card"><div class="meta"><div class="park-row"><b>停車</b><span>超市大型免費停車場</span></div></div>
 <h3>讀谷</h3>
-<p class="place-name">マックスバリュ座喜味 ★BBQ</p>
+<p class="place-name">マックスバリュ座喜味<span class="zh-gloss">（MaxValu 座喜味店）</span> ★BBQ</p>
 <p class="muted">上地205-1 · 24H · <span class="mapcode">33 823 857*36</span></p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%90%E3%83%AA%E3%83%A5%E5%BA%A7%E5%96%9C%E5%91%B3%E5%BA%97" rel="noopener" target="_blank">照片</a>
 </div>
 <p class="place-name" style="margin-top:.8rem">サンエー V21 楚辺</p>
+<div class="do-box"><strong>去做什麼</strong><ul>
+<li>大型食品館備選；可買便當／熟食</li>
+<li>與 MaxValu 二選一即可</li>
+</ul></div>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%B5%E3%83%B3%E3%82%A8%E3%83%BCV21+%E6%A5%9A%E8%BE%BA&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%B3%E3%82%A8%E3%83%BC+V21+%E6%A5%9A%E8%BE%BA%E9%A3%9F%E5%93%81%E9%A4%A8" rel="noopener" target="_blank">照片</a>
