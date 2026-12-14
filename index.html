@@ -485,6 +485,14 @@
     .meal-chip.out { background:#fff1e0; color:#8a4b08; }
     .meal-chip.none { background:#f0f0f0; color:#555; }
     .meal-chip.warn { background:#fff4e5; color:#8a4b08; }
+    .day-meals {
+      display: flex; flex-wrap: wrap; gap: .3rem; align-items: center;
+      margin: .4rem 0 .1rem; padding: .4rem .55rem;
+      background: rgba(11,110,79,.05); border: 1px solid rgba(11,110,79,.12); border-radius: 10px;
+      font-size: .78rem;
+    }
+    .day-meals .day-meals-label { color: var(--muted); font-weight: 600; margin-right: .15rem; }
+    .slot-top .meal-chip { margin-left: .35rem; vertical-align: .1em; }
     .food-card {
       margin-top: .55rem; padding: .65rem 0 0;
       background: transparent; border: 0; border-top: 1px solid #ead9c6; border-radius: 0;
@@ -1201,7 +1209,7 @@
 <span class="home-tile-day">18<small>五</small></span>
 <span class="home-tile-tag">購物</span>
 </div>
-<p class="home-tile-blurb">美國村重點逛 → ライカム晚外食／資生堂</p>
+<p class="home-tile-blurb">早自煮 → 美國村 → ライカム晚外食／資生堂</p>
 <div class="home-tile-wx" data-home-wx="d18"><span class="wx-loading">天氣…</span></div>
 <div class="home-tile-foot">
 <span class="home-tile-progress" data-home-progress="d18">0/0</span>
@@ -1225,7 +1233,7 @@
 <span class="home-tile-day">20<small>日</small></span>
 <span class="home-tile-tag">BBQ</span>
 </div>
-<p class="home-tile-blurb">陶器之里 → 漁港午餐買魚 → 採買 → 晚間 BBQ</p>
+<p class="home-tile-blurb">早自煮 → 陶器／漁港買魚 → 晚 BBQ 自煮</p>
 <div class="home-tile-wx" data-home-wx="d20"><span class="wx-loading">天氣…</span></div>
 <div class="home-tile-foot">
 <span class="home-tile-progress" data-home-progress="d20">0/0</span>
@@ -1237,7 +1245,7 @@
 <span class="home-tile-day">21<small>一</small></span>
 <span class="home-tile-tag">註冊</span>
 </div>
-<p class="home-tile-blurb">註冊 → 水族館 → 晚歸外食</p>
+<p class="home-tile-blurb">早自煮剩菜 → 註冊 → 水族館 → 晚外食</p>
 <div class="home-tile-wx" data-home-wx="d21"><span class="wx-loading">天氣…</span></div>
 <div class="home-tile-foot">
 <span class="home-tile-progress" data-home-progress="d21">0/0</span>
@@ -1249,7 +1257,7 @@
 <span class="home-tile-day">22<small>二</small></span>
 <span class="home-tile-tag">行禮</span>
 </div>
-<p class="home-tile-blurb">敬茶 → 14:00 行禮 → 晚宴外食</p>
+<p class="home-tile-blurb">早自煮輕食 → 敬茶 → 14:00 行禮 → 晚宴</p>
 <div class="home-tile-wx" data-home-wx="d22"><span class="wx-loading">天氣…</span></div>
 <div class="home-tile-foot">
 <span class="home-tile-progress" data-home-progress="d22">0/0</span>
@@ -1424,6 +1432,7 @@
 <header class="day-head">
 <p class="date">12/16（三）抵達日</p>
 <p class="summary">香港 <strong>11:50</strong>（港時）起飛 → 那霸 <strong>15:20</strong>（日時）到 → 取車 → 名護 → <strong>19:30 家守家（已預約 6 人）</strong></p>
+<div class="day-meals" aria-label="今日三餐"><span class="day-meals-label">三餐</span><span class="meal-chip none">早·飛機</span><span class="meal-chip none">午·飛機</span><span class="meal-chip out">晚·外食</span></div>
 <div class="badge-row">
 <span class="badge">HX658 15:20 到</span>
 <span class="badge home">住名護</span>
@@ -1593,6 +1602,7 @@
 <header class="day-head">
 <p class="date">12/17（四）西海岸岩岸日</p>
 <p class="summary"><strong>SABOTEN 08:00</strong> → 萬座毛 → 浜の家 → 真榮田 → Orion → AEON 採買 → <strong>晚自煮</strong></p>
+<div class="day-meals" aria-label="今日三餐"><span class="day-meals-label">三餐</span><span class="meal-chip out">早·外食</span><span class="meal-chip out">午·外食</span><span class="meal-chip cook">晚·自煮</span></div>
 <div class="badge-row">
 <span class="badge home">住名護</span>
 <span class="badge ok">看海・岩石</span>
@@ -1789,13 +1799,13 @@
 </div>
 </div></div><div class="slot rain-prefer" data-drive-mins="15" data-live="1" data-plan-mins="45" data-route-slot="d17-s5">
 <div class="time" data-base="16:45–17:30">16:45–17:30</div>
-<div><div class="slot-top"><p class="place-name">回名護收工／輕採買</p>
+<div><div class="slot-top"><p class="place-name">採買 → 晚餐｜Airbnb 自煮</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div>
 <div class="meta">
 <div><b>建議</b><span>Orion 後 AEON：買今晚自煮＋18 早（約 2 餐／6 人）。17 早已外食，不必補早餐存糧。</span></div>
 <div class="park-row"><b>停車</b><span>AEON 大型免費／住家車位</span></div></div>
-<p class="note">本日目標約 17:30 前收工。<span class="meal-chip cook">晚餐自煮</span> AEON 買米／麵、蛋白質、島豆腐（素）、菜、蛋、18 早麵包／優格。量夠 17 晚＋18 早。</p>
+<p class="note">本日目標約 17:30 前收工。<span class="meal-chip cook">晚·自煮</span> AEON 買米／麵、蛋白質、島豆腐（素）、菜、蛋、18 早麵包／優格。量夠 17 晚＋18 早。回家廚房煮晚餐。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97&amp;travelmode=driving" rel="noopener" target="_blank">導航 AEON</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E5%90%8D%E8%AD%B7%E5%BA%97" rel="noopener" target="_blank">照片</a>
@@ -1844,10 +1854,11 @@
 </div></div>
 </article>
 <!-- DAY 18 -->
-<article class="day" data-day-start="09:20" data-home="445 Yofuke, Nago, Okinawa" data-home-end="445 Yofuke, Nago, Okinawa" data-rain-hint="雨天建議：略過美國村，直接ライカム室內（資生堂＋晚餐＋超市）。" data-schedule="live" data-wx-date="2026-12-18" data-wx-label="名護" data-wx-place="nago" id="d18">
+<article class="day" data-day-start="08:15" data-home="445 Yofuke, Nago, Okinawa" data-home-end="445 Yofuke, Nago, Okinawa" data-rain-hint="雨天建議：略過美國村，直接ライカム室內（資生堂＋晚餐＋超市）。" data-schedule="live" data-wx-date="2026-12-18" data-wx-label="名護" data-wx-place="nago" id="d18">
 <header class="day-head">
 <p class="date">12/18（五）美國村 + ライカム晚外食</p>
-<p class="summary">名護看海 → 名護曲 → 美國村（重點逛）→ <strong>ライカム晚餐＋資生堂</strong> → 回名護</p>
+<p class="summary"><strong>早自煮</strong> → 名護看海 → 名護曲 → 美國村 → <strong>ライカム晚餐＋資生堂</strong> → 回名護</p>
+<div class="day-meals" aria-label="今日三餐"><span class="day-meals-label">三餐</span><span class="meal-chip cook">早·自煮</span><span class="meal-chip out">午·外食</span><span class="meal-chip out">晚·外食</span></div>
 <div class="badge-row">
 <span class="badge home">住名護</span>
 <span class="badge">購物</span>
@@ -1861,7 +1872,15 @@
 <span class="day-progress" data-progress-for="d18">0/0 完成</span>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="80" data-route-slot="d18-s1">
+<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="45">
+<div class="time" data-base="08:15–09:00">08:15–09:00</div>
+<div><div class="slot-top"><p class="place-name">早餐｜Airbnb 自煮</p>
+<label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
+</div>
+<p class="note"><span class="meal-chip cook">早·自煮</span> 用 17 晚 AEON 買的麵包／優格／蛋。吃完再出門；今晚ライカム外食，名護冰箱<strong>清空鮮食</strong>。</p>
+</div>
+</div>
+<div class="slot" data-drive-mins="15" data-live="1" data-plan-mins="80" data-route-slot="d18-s1">
 <div class="time" data-base="09:20–10:40">09:20–10:40</div>
 <div><div class="slot-top"><p class="place-name">A｜21世紀の森ビーチ → ひんぷんガジュマル</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
@@ -2090,10 +2109,11 @@
 </div>
 </article>
 <!-- DAY 19 -->
-<article class="day" data-day-start="09:00" data-home="445 Yofuke, Nago, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="雨天建議：上午改資料館室內；午餐改座喜味茶房／MaxValu；殘波岬改先入住休息。" data-schedule="live" data-wx-date="2026-12-19" data-wx-label="讀谷" data-wx-place="yomitan" id="d19">
+<article class="day" data-day-start="08:00" data-home="445 Yofuke, Nago, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="雨天建議：上午改資料館室內；午餐改座喜味茶房／MaxValu；殘波岬改先入住休息。" data-schedule="live" data-wx-date="2026-12-19" data-wx-label="讀谷" data-wx-place="yomitan" id="d19">
 <header class="day-head">
 <p class="date">12/19（六）搬家日</p>
 <p class="summary">清冰箱退房 → 座喜味 → 午餐 → 殘波 → <strong>ゆんた買新家食材</strong> → 約 17:00 入住自煮</p>
+<div class="day-meals" aria-label="今日三餐"><span class="day-meals-label">三餐</span><span class="meal-chip cook">早·自煮清冰箱</span><span class="meal-chip out">午·外食</span><span class="meal-chip cook">晚·自煮</span></div>
 <div class="badge-row">
 <span class="badge home">換住讀谷</span>
 <span class="badge ok">城跡 + 本地そば + 岩岸</span>
@@ -2106,12 +2126,20 @@
 <span class="day-progress" data-progress-for="d19">0/0 完成</span>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
+<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="40">
+<div class="time" data-base="08:00–08:40">08:00–08:40</div>
+<div><div class="slot-top"><p class="place-name">早餐｜清冰箱自煮</p>
+<label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
+</div>
+<p class="note"><span class="meal-chip cook">早·自煮</span> 把名護剩餘鮮食吃完；<strong>鮮肉／鮮魚／開封乳品不搬家</strong>。只帶調味／乾貨／未開封。</p>
+</div>
+</div>
 <div class="slot is-critical" data-critical="checkout" data-critical-label="退房時限" data-deadline="10:00" data-drive-mins="0" data-fixed-time="09:00" data-live="1" data-plan-mins="0">
 <div class="time" data-base="09:00">09:00</div>
 <div><div class="slot-top"><p class="place-name">退房出發</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div><div class="critical-tag">⚠ 關鍵 · 最遲 10:00 前退房出發</div>
-<p class="note"><strong>鮮食不搬家</strong>：名護冰箱鮮肉／鮮魚／開封乳品早餐吃完或丟；只帶調味／乾貨／未開封。今晚食材到讀谷ゆんた／MaxValu 再買。</p>
+<p class="note">早餐已清鮮食。今晚食材到讀谷ゆんた／MaxValu 再買。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;origin=445+Yofuke+Nago&amp;destination=%E5%BA%A7%E5%96%9C%E5%91%B3%E5%9F%8E%E8%B7%A1&amp;travelmode=driving" rel="noopener" target="_blank">名護→座喜味城跡（約 50 分）</a>
 </div>
@@ -2246,7 +2274,7 @@
 <div><b>買什麼</b><span>島蔬果、紅いも、天ぷら、島豆腐；供 <strong>19 晚自煮＋20 早</strong>（搬家後第一批鮮食）</span></div>
 <div class="park-row"><b>停車</b><span>免費約 100–135 台</span></div></div>
 <div class="do-box"><strong>今日做什麼</strong><ul><li>直賣所買新家第一批鮮食（今晚＋明早）</li><li>素食：島豆腐・野菜・天ぷら（確認蛋／海鮮）</li><li>不夠再停 MaxValu</li></ul></div>
-<p class="note"><span class="meal-chip cook">入住後自煮晚餐</span> 這裡才開始補鮮食。</p>
+<p class="note"><span class="meal-chip cook">晚·自煮採買</span> 這裡才開始補鮮食；入住後回家煮。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%86%E3%82%93%E3%81%9F%E5%B8%82%E5%A0%B4+%E8%AA%AD%E8%B0%B7&amp;travelmode=driving" rel="noopener" target="_blank">一鍵導航</a>
 <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%86%E3%82%93%E3%81%9F%E5%B8%82%E5%A0%B4+%E8%AA%AD%E8%B0%B7" rel="noopener" target="_blank">照片</a>
@@ -2270,11 +2298,12 @@
 </div>
 </div>
 </div>
-<div class="slot" data-drive-mins="15" data-live="1" data-plan-mins="45">
+<div class="slot" data-drive-mins="15" data-live="1" data-plan-mins="90">
 <div class="time" data-base="16:50–">16:50–</div>
-<div><div class="slot-top"><p class="place-name">讀谷 Airbnb 入住</p>
+<div><div class="slot-top"><p class="place-name">入住 → 晚餐｜Airbnb 自煮</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div><div class="meta"><div class="park-row"><b>停車</b><span>Airbnb 指定車位／門口停，入住前向房東確認</span></div></div>
+<p class="note"><span class="meal-chip cook">晚·自煮</span> 用ゆんた／MaxValu 新買鮮食做第一頓讀谷晚餐；留一點明早用。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=2753-194+Zakimi,+Yomitan&amp;travelmode=driving" rel="noopener" target="_blank">導航到住宿</a>
 </div>
@@ -2285,9 +2314,9 @@
 <div><div class="slot-top"><p class="place-name">日終 · 一鍵導航回家</p>
 </div>
 <div class="meta">
-<div><b>今晚</b><span>讀谷 Airbnb</span></div>
+<div><b>今晚</b><span>讀谷 Airbnb · 自煮</span></div>
 </div>
-<p class="note">入住讀谷新家</p>
+<p class="note">入住讀谷新家 · 自煮晚餐</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=2753-194+Zakimi%2C+Yomitan%2C+Okinawa&amp;travelmode=driving" rel="noopener" target="_blank">導航回家</a>
 </div>
@@ -2309,10 +2338,11 @@
 </div></div>
 </article>
 <!-- DAY 20 -->
-<article class="day" data-day-start="09:15" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="雨天建議：陶器之里改 Gala青い海（室內多）；午餐改座喜味茶房。採買 BBQ 本來就在超市室內。" data-schedule="live" data-wx-date="2026-12-20" data-wx-label="讀谷" data-wx-place="yomitan" id="d20">
+<article class="day" data-day-start="08:15" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="雨天建議：陶器之里改 Gala青い海（室內多）；午餐改座喜味茶房。採買 BBQ 本來就在超市室內。" data-schedule="live" data-wx-date="2026-12-20" data-wx-label="讀谷" data-wx-place="yomitan" id="d20">
 <header class="day-head">
 <p class="date">12/20（日）BBQ 準備日</p>
-<p class="summary">陶器之里 → 海人食堂＋漁協買魚 → 超市 → <strong>BBQ 自煮夜</strong></p>
+<p class="summary"><strong>早自煮</strong> → 陶器之里 → 海人食堂＋漁協買魚 → 超市 → <strong>BBQ 自煮夜</strong></p>
+<div class="day-meals" aria-label="今日三餐"><span class="day-meals-label">三餐</span><span class="meal-chip cook">早·自煮</span><span class="meal-chip out">午·外食＋買魚</span><span class="meal-chip cook">晚·BBQ 自煮</span></div>
 <div class="badge-row">
 <span class="badge home">住讀谷</span>
 <span class="badge warn">今晚大型 BBQ</span>
@@ -2325,7 +2355,15 @@
 <span class="day-progress" data-progress-for="d20">0/0 完成</span>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="90" data-route-slot="d20-s1">
+<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="45">
+<div class="time" data-base="08:15–09:00">08:15–09:00</div>
+<div><div class="slot-top"><p class="place-name">早餐｜Airbnb 自煮</p>
+<label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
+</div>
+<p class="note"><span class="meal-chip cook">早·自煮</span> 用 19 晚買剩的蛋／麵包／島豆腐。吃完再出發陶器之里。</p>
+</div>
+</div>
+<div class="slot" data-drive-mins="10" data-live="1" data-plan-mins="90" data-route-slot="d20-s1">
 <div class="time" data-base="09:15–10:45">09:15–10:45</div>
 <div><div class="slot-top"><p class="place-name">A｜やちむんの里（陶器之里）</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
@@ -2454,10 +2492,10 @@
 </div>
 <div class="slot" data-drive-mins="10" data-live="1" data-plan-mins="180">
 <div class="time" data-base="14:45–晚間">14:45–晚間</div>
-<div><div class="slot-top"><p class="place-name">回住準備／開始 BBQ</p>
+<div><div class="slot-top"><p class="place-name">晚餐｜BBQ 自煮</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div><div class="meta"><div class="park-row"><b>停車</b><span>住家車位</span></div></div>
-<p class="note"><span class="meal-chip cook">BBQ 自煮晚餐</span> 本日例外可做到晚間。外出約 14:30 收；漁港魚＋超市肉菜一起烤。剩菜留 21 早。</p>
+<p class="note"><span class="meal-chip cook">晚·BBQ 自煮</span> 本日例外可做到晚間。外出約 14:30 收；漁港魚＋超市肉菜一起烤。剩菜留 21 早。</p>
 <div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=2753-194+Zakimi,+Yomitan&amp;travelmode=driving" rel="noopener" target="_blank">導航回家</a>
 </div>
@@ -2492,10 +2530,11 @@
 </div></div>
 </article>
 <!-- DAY 21 -->
-<article class="day" data-day-start="10:00" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="雨天建議：水族館本身室內，可照去；若風大浪大或太累，改 AEON／讀谷近處室內。" data-schedule="live" data-wx-date="2026-12-21" data-wx-label="讀谷／本部" data-wx-place="yomitan" id="d21">
+<article class="day" data-day-start="08:30" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="雨天建議：水族館本身室內，可照去；若風大浪大或太累，改 AEON／讀谷近處室內。" data-schedule="live" data-wx-date="2026-12-21" data-wx-label="讀谷／本部" data-wx-place="yomitan" id="d21">
 <header class="day-head">
 <p class="date">12/21（一）註冊日 · 兩家同遊</p>
-<p class="summary">10:00 註冊 → 水族館至約 17:00 → 晚歸 <strong>外食不自煮</strong></p>
+<p class="summary"><strong>早自煮（BBQ 剩菜）</strong> → 10:00 註冊 → 水族館 → 晚歸 <strong>外食不自煮</strong></p>
+<div class="day-meals" aria-label="今日三餐"><span class="day-meals-label">三餐</span><span class="meal-chip cook">早·自煮剩菜</span><span class="meal-chip out">午·水族館外食</span><span class="meal-chip out">晚·外食</span></div>
 <div class="badge-row">
 <span class="badge home">住讀谷</span>
 <span class="badge ok">註冊優先</span>
@@ -2514,7 +2553,15 @@
 <button class="btn btn-ghost" data-open-wc-drawer="" type="button">打開輪椅抽屜</button>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
-<div class="slot is-critical" data-critical="register" data-critical-label="註冊準時" data-drive-mins="0" data-fixed-time="10:00" data-live="1" data-plan-mins="90" data-route-slot="d21-s1">
+<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="40">
+<div class="time" data-base="08:30–09:10">08:30–09:10</div>
+<div><div class="slot-top"><p class="place-name">早餐｜BBQ 剩菜自煮</p>
+<label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
+</div>
+<p class="note"><span class="meal-chip cook">早·自煮</span> 吃完昨晚 BBQ 剩菜／輕食；預留時間 10:00 準時到役場。</p>
+</div>
+</div>
+<div class="slot is-critical" data-critical="register" data-critical-label="註冊準時" data-drive-mins="15" data-fixed-time="10:00" data-live="1" data-plan-mins="90" data-route-slot="d21-s1">
 <div class="time" data-base="10:00–11:30">10:00–11:30</div>
 <div><div class="slot-top"><p class="place-name">讀谷役所｜結婚註冊</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
@@ -2608,10 +2655,11 @@
 </div></div>
 </article>
 <!-- DAY 22 -->
-<article class="day" data-day-start="12:00" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="婚禮日：Alivila 室內為主，照時間軸；雨天注意下車點與室內動線，輪椅請先預約。" data-schedule="live" data-wx-date="2026-12-22" data-wx-label="讀谷" data-wx-place="yomitan" id="d22">
+<article class="day" data-day-start="09:00" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="2753-194 Zakimi, Yomitan, Okinawa" data-rain-hint="婚禮日：Alivila 室內為主，照時間軸；雨天注意下車點與室內動線，輪椅請先預約。" data-schedule="live" data-wx-date="2026-12-22" data-wx-label="讀谷" data-wx-place="yomitan" id="d22">
 <header class="day-head">
 <p class="date">12/22（二）婚禮當天</p>
-<p class="summary">約 12:00 敬茶 → 14:00 行禮＠Lazor Garden Alivila → 約 18:00 雙方親友晚宴</p>
+<p class="summary"><strong>早自煮輕食</strong> → 約 12:00 敬茶 → 14:00 行禮＠Alivila → 約 18:00 雙方親友晚宴</p>
+<div class="day-meals" aria-label="今日三餐"><span class="day-meals-label">三餐</span><span class="meal-chip cook">早·自煮輕食</span><span class="meal-chip out">午·輕食／外食</span><span class="meal-chip out">晚·婚禮晚宴</span></div>
 <div class="badge-row">
 <span class="badge home">住讀谷</span>
 <span class="badge warn">行禮日</span>
@@ -2630,6 +2678,14 @@
 <button class="btn btn-ghost" data-open-wc-drawer="" type="button">打開輪椅抽屜</button>
 </div>
 </header><div class="day-split"><div class="day-main"><div class="day-body">
+<div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="40">
+<div class="time" data-base="09:00–09:40">09:00–09:40</div>
+<div><div class="slot-top"><p class="place-name">早餐｜Airbnb 自煮輕食</p>
+<label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
+</div>
+<p class="note"><span class="meal-chip cook">早·自煮</span> 簡單麵包／蛋／優格即可；勿囤鮮食。之後更衣準備敬茶。</p>
+</div>
+</div>
 <div class="slot" data-drive-mins="0" data-live="1" data-plan-mins="60">
 <div class="time" data-base="~12:00">~12:00</div>
 <div><div class="slot-top"><p class="place-name">敬茶給長輩</p>
@@ -2726,7 +2782,8 @@
 <article class="day" data-day-start="08:30" data-deadline="14:15" data-fixed-mid="豊崎1-411 TOMITON" data-home="2753-194 Zakimi, Yomitan, Okinawa" data-home-end="Naha Airport" data-rain-hint="雨天建議：あしびなー Outlet 本身室內，適合回程逛街；準時還車去機場即可。" data-schedule="live" data-wx-date="2026-12-23" data-wx-label="那霸／豊崎" data-wx-place="naha" id="d23">
 <header class="day-head">
 <p class="date">12/23（三）回程</p>
-<p class="summary">清冰箱退房 → <strong>あしびなー</strong>（午餐／藥妝）→ 還車 → HX657 <strong>16:20</strong></p>
+<p class="summary">清冰箱輕食 → 退房 → <strong>あしびなー</strong>（午餐／藥妝）→ 還車 → HX657 <strong>16:20</strong></p>
+<div class="day-meals" aria-label="今日三餐"><span class="day-meals-label">三餐</span><span class="meal-chip cook">早·輕食／自煮</span><span class="meal-chip out">午·あしびなー</span><span class="meal-chip none">晚·飛機</span></div>
 <div class="badge-row">
 <span class="badge">HX657 16:20 飛</span>
 <span class="badge warn">最遲約 14:15 到機場</span>
@@ -2760,10 +2817,10 @@
 </header><div class="day-split"><div class="day-main"><div class="day-body">
 <div class="slot is-critical" data-critical="checkout" data-critical-label="退房出發" data-deadline="10:00" data-drive-mins="0" data-live="1" data-plan-mins="20">
 <div class="time" data-base="08:30">08:30</div>
-<div><div class="slot-top"><p class="place-name">讀谷退房南下</p>
+<div><div class="slot-top"><p class="place-name">清冰箱輕食 → 退房南下</p>
 <label class="done-check no-print"><input class="stop-done" type="checkbox"/> 完成</label>
 </div><div class="critical-tag">⚠ 建議早退房 · 可多留時間逛街</div>
-<p class="note">可更早收拾出發；あしびなー <strong>10:00</strong> 才開門，太早到就在附近加油／早餐。</p><div class="links">
+<p class="note"><span class="meal-chip cook">早·輕食／自煮</span> 退房前清空冰箱；可略過正餐。あしびなー <strong>10:00</strong> 才開門，太早到就在附近加油／補點心。</p><div class="links">
 <a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;origin=2753-194+Zakimi+Yomitan&amp;destination=%E6%B2%96%E7%B8%84%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88%E3%83%A2%E3%83%BC%E3%83%AB%E3%81%82%E3%81%97%E3%81%B3%E3%81%AA%E3%83%BC&amp;travelmode=driving" rel="noopener" target="_blank">讀谷→あしびなー</a>
 </div>
 </div>
