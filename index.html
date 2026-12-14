@@ -471,6 +471,11 @@
     .meal-plan .cook { color:#0b6e4f; font-weight:600; }
     .meal-plan .out { color:#8a4b08; font-weight:600; }
     .meal-plan .warn-cell { background:#fff4e5; }
+    .day-end-home {
+      background: rgba(42,111,106,.07);
+      border-top: 2px solid rgba(42,111,106,.25);
+    }
+    .day-end-home .btn-nav { font-weight: 700; }
     .do-box { margin:.45rem 0 .55rem; padding:.55rem .65rem; border-left:3px solid var(--accent, #2a6f6a); background:rgba(42,111,106,.06); border-radius:0 8px 8px 0; font-size:.82rem; }
     .do-box strong { display:block; margin-bottom:.25rem; }
     .do-box ul { margin:.2rem 0 0; padding-left:1.1rem; }
@@ -1164,7 +1169,7 @@
 <button aria-pressed="false" class="mode-toggle" id="mode-rain" title="開啟後會改選室內備選，並在地圖更新車程" type="button">雨天模式</button>
 <button aria-pressed="false" class="mode-toggle" id="mode-remind" title="截止前 15 分鐘推播提醒（需允許通知；iPhone/iPad 建議加到主畫面）" type="button">提前提醒</button>
 <p class="remind-hint no-print" data-remind-hint="" hidden="">提醒已開：每個時段／關鍵截止前約 15 分鐘通知。iPhone／iPad 請用 Safari「分享 → 加到主畫面」後從圖示開啟，並允許通知。</p>
-<p class="updated home-updated">最後更新：<strong>2026-12-14 10:20</strong>（香港時間）</p>
+<p class="updated home-updated">最後更新：<strong>2026-12-14 10:25</strong>（香港時間）</p>
 </div>
 <div class="home-days" id="home-days">
 <a class="home-tile" data-home-day="d16" href="#d16">
@@ -1349,7 +1354,7 @@
 <div class="home-drawer-block" id="overview">
 <h2 class="section-title">整趟路線</h2>
 <div class="route-visual">
-<p class="updated">最後更新：<strong>2026-12-14 10:20</strong>（香港時間）</p>
+<p class="updated">最後更新：<strong>2026-12-14 10:25</strong>（香港時間）</p>
 <p class="muted" style="margin:.2rem 0 .55rem;font-size:.82rem">依日程順序：抵達取車 → 名護 → 西海岸／美國村 → 讀谷 → 水族館／行禮 → Outlet 還車飛回</p>
 <div class="route-track">
 <div class="route-node">那霸機場<small>16 到</small></div>
@@ -1415,7 +1420,7 @@
 </details>
 </section>
 <!-- DAY 16 -->
-<article class="day" data-day-start="11:50" data-fixed-start="Naha Airport|豊崎1-411 TOMITON|445 Yofuke, Nago, Okinawa" data-home="" data-home-end="" data-rain-hint="雨天建議：晚餐改 AEON 名護 food court／超市熟食，少走路、可順便買明早食材。" data-schedule="live" data-wx-date="2026-12-16" data-wx-label="名護" data-wx-place="nago" id="d16">
+<article class="day" data-day-start="11:50" data-fixed-start="Naha Airport|豊崎1-411 TOMITON|445 Yofuke, Nago, Okinawa" data-home="445 Yofuke, Nago, Okinawa" data-home-end="445 Yofuke, Nago, Okinawa" data-rain-hint="雨天建議：晚餐改 AEON 名護 food court／超市熟食，少走路、可順便買明早食材。" data-schedule="live" data-wx-date="2026-12-16" data-wx-label="名護" data-wx-place="nago" id="d16">
 <header class="day-head">
 <p class="date">12/16（三）抵達日</p>
 <p class="summary">香港 <strong>11:50</strong>（港時）起飛 → 那霸 <strong>15:20</strong>（日時）到 → 取車 → 名護 → <strong>19:30 家守家（已預約 6 人）</strong></p>
@@ -1555,7 +1560,20 @@
 </div>
 </div>
 </div>
-</div></div><div class="day-map no-print">
+</div></div><div class="slot day-end-home no-print">
+<div class="time" data-base="回住">回住</div>
+<div><div class="slot-top"><p class="place-name">日終 · 一鍵導航回家</p>
+</div>
+<div class="meta">
+<div><b>今晚</b><span>名護 Airbnb</span></div>
+</div>
+<p class="note">今晚入住名護</p>
+<div class="links">
+<a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=445+Yofuke%2C+Nago%2C+Okinawa&amp;travelmode=driving" rel="noopener" target="_blank">導航回家</a>
+</div>
+</div>
+</div>
+<div class="day-map no-print">
 <p class="day-map-title">今日路線 · 左欄選點，地圖即時更新</p>
 <p class="day-route-text" data-route-text="">載入中…</p>
 <div aria-live="polite" class="day-timing no-print" data-day-timing="">
@@ -1794,6 +1812,19 @@
 </div>
 </div>
 </div>
+<div class="slot day-end-home no-print">
+<div class="time" data-base="回住">回住</div>
+<div><div class="slot-top"><p class="place-name">日終 · 一鍵導航回家</p>
+</div>
+<div class="meta">
+<div><b>今晚</b><span>名護 Airbnb</span></div>
+</div>
+<p class="note">回名護住</p>
+<div class="links">
+<a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=445+Yofuke%2C+Nago%2C+Okinawa&amp;travelmode=driving" rel="noopener" target="_blank">導航回家</a>
+</div>
+</div>
+</div>
 <div class="day-map no-print">
 <p class="day-map-title">今日路線 · 左欄選點，地圖即時更新</p>
 <p class="day-route-text" data-route-text="">載入中…</p>
@@ -2026,6 +2057,19 @@
 </div>
 </div>
 </div>
+<div class="slot day-end-home no-print">
+<div class="time" data-base="回住">回住</div>
+<div><div class="slot-top"><p class="place-name">日終 · 一鍵導航回家</p>
+</div>
+<div class="meta">
+<div><b>今晚</b><span>名護 Airbnb</span></div>
+</div>
+<p class="note">回名護住（明天搬家，勿囤鮮食）</p>
+<div class="links">
+<a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=445+Yofuke%2C+Nago%2C+Okinawa&amp;travelmode=driving" rel="noopener" target="_blank">導航回家</a>
+</div>
+</div>
+</div>
 <div class="day-map no-print">
 <p class="day-map-title">今日路線 · 左欄選點，地圖即時更新</p>
 <p class="day-route-text" data-route-text="">載入中…</p>
@@ -2233,7 +2277,20 @@
 </div>
 </div>
 </div>
-</div></div><div class="day-map no-print">
+</div></div><div class="slot day-end-home no-print">
+<div class="time" data-base="回住">回住</div>
+<div><div class="slot-top"><p class="place-name">日終 · 一鍵導航回家</p>
+</div>
+<div class="meta">
+<div><b>今晚</b><span>讀谷 Airbnb</span></div>
+</div>
+<p class="note">入住讀谷新家</p>
+<div class="links">
+<a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=2753-194+Zakimi%2C+Yomitan%2C+Okinawa&amp;travelmode=driving" rel="noopener" target="_blank">導航回家</a>
+</div>
+</div>
+</div>
+<div class="day-map no-print">
 <p class="day-map-title">今日路線 · 左欄選點，地圖即時更新</p>
 <p class="day-route-text" data-route-text="">載入中…</p>
 <div aria-live="polite" class="day-timing no-print" data-day-timing="">
@@ -2403,7 +2460,20 @@
 </div>
 </div>
 </div>
-</div></div><div class="day-map no-print">
+</div></div><div class="slot day-end-home no-print">
+<div class="time" data-base="回住">回住</div>
+<div><div class="slot-top"><p class="place-name">日終 · 一鍵導航回家</p>
+</div>
+<div class="meta">
+<div><b>今晚</b><span>讀谷 Airbnb</span></div>
+</div>
+<p class="note">回讀谷住 · BBQ</p>
+<div class="links">
+<a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=2753-194+Zakimi%2C+Yomitan%2C+Okinawa&amp;travelmode=driving" rel="noopener" target="_blank">導航回家</a>
+</div>
+</div>
+</div>
+<div class="day-map no-print">
 <p class="day-map-title">今日路線 · 左欄選點，地圖即時更新</p>
 <p class="day-route-text" data-route-text="">載入中…</p>
 <div aria-live="polite" class="day-timing no-print" data-day-timing="">
@@ -2506,7 +2576,20 @@
 </div>
 </div>
 </div>
-</div></div><div class="day-map no-print">
+</div></div><div class="slot day-end-home no-print">
+<div class="time" data-base="回住">回住</div>
+<div><div class="slot-top"><p class="place-name">日終 · 一鍵導航回家</p>
+</div>
+<div class="meta">
+<div><b>今晚</b><span>讀谷 Airbnb</span></div>
+</div>
+<p class="note">晚歸回讀谷</p>
+<div class="links">
+<a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=2753-194+Zakimi%2C+Yomitan%2C+Okinawa&amp;travelmode=driving" rel="noopener" target="_blank">導航回家</a>
+</div>
+</div>
+</div>
+<div class="day-map no-print">
 <p class="day-map-title">今日路線 · 左欄選點，地圖即時更新</p>
 <p class="day-route-text" data-route-text="">載入中…</p>
 <div aria-live="polite" class="day-timing no-print" data-day-timing="">
@@ -2608,7 +2691,20 @@
 </div>
 </div>
 </div>
-</div></div><div class="day-map no-print">
+</div></div><div class="slot day-end-home no-print">
+<div class="time" data-base="回住">回住</div>
+<div><div class="slot-top"><p class="place-name">日終 · 一鍵導航回家</p>
+</div>
+<div class="meta">
+<div><b>今晚</b><span>讀谷 Airbnb</span></div>
+</div>
+<p class="note">晚宴後回讀谷</p>
+<div class="links">
+<a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=2753-194+Zakimi%2C+Yomitan%2C+Okinawa&amp;travelmode=driving" rel="noopener" target="_blank">導航回家</a>
+</div>
+</div>
+</div>
+<div class="day-map no-print">
 <p class="day-map-title">今日路線 · 行禮場地已鎖定</p>
 <p class="day-route-text" data-route-text="">載入中…</p>
 <div aria-live="polite" class="day-timing no-print" data-day-timing="">
@@ -2734,7 +2830,20 @@
 </div>
 </div>
 </div>
-</div></div><div class="day-map no-print">
+</div></div><div class="slot day-end-home no-print">
+<div class="time" data-base="機場">機場</div>
+<div><div class="slot-top"><p class="place-name">日終 · 一鍵導航到機場</p>
+</div>
+<div class="meta">
+<div><b>今晚</b><span>那霸機場</span></div>
+</div>
+<p class="note">回程終點：機場（非住宿）</p>
+<div class="links">
+<a class="btn-nav" href="https://www.google.com/maps/dir/?api=1&amp;destination=Naha+Airport&amp;travelmode=driving" rel="noopener" target="_blank">導航到機場</a>
+</div>
+</div>
+</div>
+<div class="day-map no-print">
 <p class="day-map-title">今日路線 · 左欄選點，地圖即時更新</p>
 <p class="day-route-text" data-route-text="">載入中…</p>
 <div aria-live="polite" class="day-timing no-print" data-day-timing="">
@@ -2805,7 +2914,7 @@
 <div><b>レストラン海洋</b><span><a class="tel" href="tel:0980530832">0980-53-0832</a></span></div>
 </div>
 </section>
-<p class="footer">沖繩家族行 · 最後更新 2026-12-14 10:20（香港時間）</p>
+<p class="footer">沖繩家族行 · 最後更新 2026-12-14 10:25（香港時間）</p>
 </main>
 <script>
   (function () {
