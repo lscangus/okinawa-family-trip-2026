@@ -481,30 +481,60 @@
       overflow-wrap: anywhere;
     }
 
-    .slot-drive {
-      display: inline-flex;
+    /* Legacy in-slot chip — replaced by between-stop .drive-leg bars */
+    .slot-drive { display: none !important; }
+
+    .drive-leg {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: .28rem;
-      margin: .2rem 0 .35rem;
-      padding: .22rem .55rem;
-      border-radius: 999px;
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .01em;
-      color: var(--sea-deep);
-      background: #e8f4f8;
-      border: 1px solid #c5dde6;
-      width: fit-content;
-      max-width: 100%;
+      gap: .45rem;
+      margin: .05rem .7rem;
+      padding: .2rem 0;
     }
-    .slot-drive[data-drive-kind="live"] {
-      background: #e7f6ef;
-      border-color: #b7e0cb;
+    .drive-leg[hidden] { display: none !important; }
+    .drive-leg-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(11, 95, 122, .28), transparent);
+    }
+    .drive-leg-pill {
+      display: grid;
+      gap: .12rem;
+      justify-items: center;
+      padding: .42rem .85rem;
+      border-radius: 999px;
+      background: #eaf5f8;
+      border: 1px dashed rgba(11, 95, 122, .28);
+      color: var(--sea-deep);
+      text-align: center;
+      max-width: min(100%, 26rem);
+      box-shadow: 0 1px 0 rgba(255,255,255,.8);
+    }
+    .drive-leg.is-live .drive-leg-pill {
+      background: #e8f7ef;
+      border-color: rgba(15, 107, 72, .35);
+      border-style: solid;
       color: #0b6e4f;
     }
-    .slot-drive[data-drive-kind="none"],
-    .slot-drive[hidden] { display: none; }
-    .slot-drive .drive-label { opacity: .75; font-weight: 650; }
+    .drive-leg-route {
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .drive-leg-meta {
+      font-size: .7rem;
+      font-weight: 650;
+      opacity: .88;
+      line-height: 1.25;
+    }
+    @media (min-width: 768px) {
+      .drive-leg { margin: .1rem .95rem .1rem 6.5rem; }
+      .drive-leg-pill { padding: .48rem 1rem; }
+      .drive-leg-route { font-size: .78rem; }
+      .drive-leg-meta { font-size: .72rem; }
+    }
 
     .route-pick-main {
       margin: .55rem 0 .2rem;
@@ -3212,58 +3242,130 @@
       return data.routes[0];
     }
 
-    function ensureSlotDriveEl(slot) {
-      let el = slot.querySelector('.slot-drive');
-      if (el) return el;
-      el = document.createElement('p');
-      el.className = 'slot-drive';
-      el.setAttribute('data-drive-kind', 'plan');
-      // Keep .slot's 2-col grid intact: time | body. Badge lives inside body.
-      const body = slot.querySelector(':scope > div:not(.time)') || slot;
-      const slotTop = body.querySelector('.slot-top');
-      if (slotTop) slotTop.after(el);
-      else body.prepend(el);
-      return el;
+    function slotShortLabel(slot) {
+      if (!slot) return '出發';
+      if (slot.classList.contains('day-end-home')) {
+        const t = slot.querySelector('.place-name')?.textContent || '';
+        if (t.includes('機場')) return '機場';
+        return '回住';
+      }
+      const name = slot.querySelector('.place-name');
+      if (!name) return '下一站';
+      const gloss = name.querySelector('.zh-gloss');
+      let raw = '';
+      name.childNodes.forEach((n) => {
+        if (n === gloss) return;
+        if (n.nodeType === 3) raw += n.textContent;
+        else if (n.nodeType === 1 && !n.classList?.contains('zh-gloss')) raw += n.textContent;
+      });
+      raw = raw.replace(/\s+/g, ' ').trim() || name.textContent.replace(/\s+/g, ' ').trim();
+      raw = raw
+        .replace(/^[A-Z]\s*[｜|]\s*/, '')
+        .replace(/^(早餐｜|午餐｜|晚餐｜|採買\s*→\s*晚餐｜)/, '');
+      if (raw.length > 16) raw = raw.slice(0, 15) + '…';
+      return raw || '下一站';
     }
 
-    function setSlotDriveUI(slot, mins, kind, km) {
-      const el = ensureSlotDriveEl(slot);
-      if (slot.classList.contains('day-end-home') && (!mins || mins <= 0) && kind !== 'live') {
-        el.hidden = true;
-        el.dataset.driveKind = 'none';
+    function drivePeriod(fromSlot, toSlot) {
+      const fromT = fromSlot?.querySelector('.time')?.textContent || '';
+      const toT = toSlot?.querySelector('.time')?.textContent || '';
+      const end = fromT.match(/[–\-〜~]\s*(\d{1,2}:\d{2})/);
+      const start = toT.match(/(\d{1,2}:\d{2})/);
+      const leaveBy = fromSlot?.dataset.leaveBy;
+      const fixed = toSlot?.dataset.fixedTime;
+      if (end && start) return `${end[1]}–${start[1]}`;
+      if (leaveBy && fixed) return `${leaveBy}–${fixed}`;
+      if (start) return `${start[1]} 前出發`;
+      return '';
+    }
+
+    function inferredDriveMins(fromSlot, toSlot) {
+      const planned = slotDrive(toSlot);
+      if (planned > 0) return planned;
+      if (!fromSlot) return 0;
+      const fromT = fromSlot.querySelector('.time')?.textContent || '';
+      const toT = toSlot.querySelector('.time')?.textContent || '';
+      const endM = parseHM((fromT.match(/[–\-〜~]\s*(\d{1,2}:\d{2})/) || [])[1] || '');
+      const startM = parseHM((toT.match(/(\d{1,2}:\d{2})/) || [])[1] || '');
+      if (endM != null && startM != null && startM > endM) return startM - endM;
+      const leaveBy = parseHM(fromSlot.dataset.leaveBy || '');
+      const fixed = parseHM(toSlot.dataset.fixedTime || '');
+      if (leaveBy != null && fixed != null && fixed > leaveBy) return fixed - leaveBy;
+      return 0;
+    }
+
+    function homeStartLabel(day) {
+      const h = day.dataset.home || '';
+      if (day.id === 'd16') return '機場／取車';
+      if (h.includes('Yomitan') || h.includes('Zakimi')) return '讀谷住';
+      if (h.includes('Nago') || h.includes('Yofuke')) return '名護住';
+      return '出發';
+    }
+
+    function ensureDriveLegBefore(slot) {
+      let leg = slot.previousElementSibling;
+      if (leg && leg.classList.contains('drive-leg')) return leg;
+      leg = document.createElement('div');
+      leg.className = 'drive-leg no-print';
+      leg.setAttribute('aria-label', '車程');
+      leg.innerHTML = '<span class="drive-leg-line" aria-hidden="true"></span><div class="drive-leg-pill"><span class="drive-leg-route"></span><span class="drive-leg-meta"></span></div><span class="drive-leg-line" aria-hidden="true"></span>';
+      slot.before(leg);
+      return leg;
+    }
+
+    function setDriveLeg(day, fromSlot, toSlot, mins, kind, km) {
+      const leg = ensureDriveLegBefore(toSlot);
+      const useMins = mins != null ? mins : inferredDriveMins(fromSlot, toSlot);
+      if (!useMins || useMins <= 0) {
+        leg.hidden = true;
         return;
       }
-      if ((!mins || mins <= 0) && kind !== 'live') {
-        // flights / stay-put: hide unless live says otherwise
-        if (slot.dataset.critical === 'flight' || slot.dataset.driveMins === '0') {
-          el.hidden = true;
-          el.dataset.driveKind = 'none';
-          return;
-        }
-      }
-      el.hidden = false;
-      el.dataset.driveKind = kind || 'plan';
-      const label = kind === 'live' ? '預估車程' : '計劃車程';
-      const kmBit = km != null ? ` · ${formatKm(km)}` : '';
-      el.innerHTML = `<span class="drive-label">${label}</span> 約 ${mins} 分${kmBit}`;
+      leg.hidden = false;
+      leg.classList.toggle('is-live', kind === 'live');
+      const fromL = fromSlot ? slotShortLabel(fromSlot) : homeStartLabel(day);
+      const toL = slotShortLabel(toSlot);
+      leg.querySelector('.drive-leg-route').textContent = `${fromL} → ${toL}`;
+      const parts = [];
+      parts.push(kind === 'live' ? `預估 ${useMins} 分` : `計劃 ${useMins} 分`);
+      if (km != null) parts.push(formatKm(km));
+      const period = drivePeriod(fromSlot, toSlot);
+      if (period) parts.push(period);
+      leg.querySelector('.drive-leg-meta').textContent = parts.join(' · ');
+    }
+
+    function paintDriveLegs(day) {
+      const live = day._liveDrives instanceof Map ? day._liveDrives : null;
+      const slots = [...day.querySelectorAll('.day-body > .slot')];
+      slots.forEach((slot, i) => {
+        const from = i === 0 ? null : slots[i - 1];
+        const L = live?.get(slot);
+        setDriveLeg(
+          day,
+          from,
+          slot,
+          L ? L.mins : inferredDriveMins(from, slot),
+          L ? 'live' : 'plan',
+          L ? L.km : null
+        );
+      });
     }
 
     function paintPlannedSlotDrives(day) {
-      day.querySelectorAll('.day-body > .slot').forEach((slot) => {
-        const mins = slotDrive(slot);
-        setSlotDriveUI(slot, mins, 'plan');
-      });
+      paintDriveLegs(day);
     }
 
     function applyLiveSlotDrives(day, dp, legs) {
-      paintPlannedSlotDrives(day);
-      if (!legs || !legs.length) return;
-      legs.forEach((leg, i) => {
+      const live = new Map();
+      (legs || []).forEach((leg, i) => {
         const dest = dp.slots?.[i + 1];
         if (!dest) return;
-        const mins = Math.max(1, Math.round(leg.duration / 60));
-        setSlotDriveUI(dest, mins, 'live', leg.distance);
+        live.set(dest, {
+          mins: Math.max(1, Math.round(leg.duration / 60)),
+          km: leg.distance
+        });
       });
+      day._liveDrives = live;
+      paintDriveLegs(day);
     }
 
     async function updateTiming(day) {
@@ -3562,6 +3664,7 @@
           status.classList.remove('is-warn', 'is-ok');
           status.textContent = '勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。';
         }
+        paintPlannedSlotDrives(day);
         return;
       }
 
@@ -3680,12 +3783,13 @@
           status.textContent = '進度偏緊：後面時段已壓縮；請優先保住紅標關鍵節點（退房／機場／航班）。';
           status.classList.add('is-warn');
         } else if (adjusted) {
-          status.textContent = '已依完成進度重排後面時段（標「動態」）。紅標關鍵節點時間不變。取消勾選可回到原計劃。';
+          status.textContent = '已依完成進度重排後面時段（標「動態」）。紅標為不可錯過節點。取消勾選可回到原計劃。';
           status.classList.add('is-ok');
         } else {
           status.textContent = '勾「完成」後，後面非關鍵時段會自動重排；紅標為不可錯過節點。';
         }
       }
+      paintPlannedSlotDrives(day);
     }
 
     function stampDoneAt(day, idx, checked) {
